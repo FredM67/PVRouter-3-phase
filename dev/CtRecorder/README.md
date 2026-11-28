@@ -46,6 +46,8 @@ pip install -r analysis/ct_recorder/requirements.txt
    cd ../..
    ```
 
+   Le croquis est téléversé une fois. Chaque capture lui parle ensuite par le port série : le script de capture envoie le filtre (`--filter`) et le motif d'impulsions (`--pattern`) sous forme de commandes, puis la commande d'enregistrement, et sauve ce que le croquis renvoie. Rien n'est téléversé à nouveau entre deux captures. Sans `--pattern`, le croquis utilise son motif par défaut : 5, 10, 25 et 50 cycles secteur en marche, chacun suivi de 150 à l'arrêt. Un motif envoyé reste en place jusqu'à la réinitialisation de la carte.
+
 2. **Enregistrer sans filtre**, au moins 3 minutes (180 s) avec le motif d'impulsions par défaut :
 
    ```bash
