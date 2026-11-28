@@ -2771,6 +2771,51 @@
     "fastdivision: divu10(12345) per call": 41.01,
     "fastdivision: divmod10(12345678) per call": 130.05
    }
+  },
+  {
+   "commit": "84cf2e3b55c6245743040091ecd8c0ed2d47e417",
+   "date": "2026-11-29T00:01:50+01:00",
+   "message": "feat: the CT recorder, the same in both repositories, names the settings it recorded (#279)\n\n* docs: design of the CT recorder in PVRouter-1-phase\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n* docs: plan of the CT recorder in PVRouter-1-phase\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n* feat: the CT recorder's analysis names the settings of the recorded firmware and CT\n\nThe analysis printed the 3-phase names, lpf_gain and alpha, whatever it\nrecorded. It now reads router, board and pair from the recording's header:\nthe 3-phase names, lpf_gainOldBoard/alphaOldBoard or lpf_gainNewBoard/\nalphaNewBoard on the single-phase router's CT1, and for its CT2, which the\nfirmware does not filter, the filter found for information only, without\ncalibration.h lines. A recording without these lines keeps the 3-phase\nnames. The synthetic recordings write the strings the sketch writes.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n* refactor: the CT recorder's shared files name no repository\n\nThe golden program of the Python tests built against Mk2_3phase_RFdatalog_temp\nby name. conftest.py now finds the router firmware's folder by the pattern\nMk2_*phase_RFdatalog_temp, and refuses when none or several match, so the\nsame files run in PVRouter-1-phase. The comments of main.cpp, sample_path.h\nand golden_main.cpp name the router firmware rather than one folder.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n* chore: the CT recorder's single-phase builds move to PVRouter-1-phase\n\nPVRouter-1-phase gets the same recorder, with builds for CT1 and CT2. Here,\nplatformio.ini and the ct-recorder CI job keep the two 3-phase builds; the\nsingle-phase chain layout keeps its native tests, since the shared code\nstill knows both routers. The READMEs point single-phase users to\nPVRouter-1-phase and list the files kept identical in both repositories.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n* docs: the CT recorder includes load_map.h, not mult_asm.h; CI comment counts two builds\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n* fix: the CT recorder drives D4 on the 7-segment board, CTR_LOAD_PIN\n\nThe sketch always drove D5. On the 7-segment board (PcbVersion::OLD_SEG), D5\nto D9 drive the display and the triac trigger is D4 (Robin's\nMk2_fasterControl_Full): the load never switched, and the analysis refused for\nwant of bursts with current. The load pin is now CTR_LOAD_PIN, D5 by default,\nchecked at compile time (D2 to D13, not a pin held OFF). The README says how to\nmove it.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+   "url": "https://github.com/FredM67/PVRouter-3-phase/commit/84cf2e3b55c6245743040091ecd8c0ed2d47e417",
+   "sizes": {
+    "basic": {
+     "flash": 7924,
+     "ram": 414
+    },
+    "basic, remote loads": {
+     "flash": 12282,
+     "ram": 511
+    },
+    "basic, IoT": {
+     "flash": 7924,
+     "ram": 414
+    },
+    "basic, HumanReadable": {
+     "flash": 7798,
+     "ram": 396
+    }
+   },
+   "speed": {
+    "mult_asm: multS16x16_to32 per op": 44.58,
+    "mult_asm: multU16x16_to32 per op": 42.33,
+    "mult_asm: mult16x8_q8 per op": 27.16,
+    "mult_asm: ISR simulation per sample": 132.09,
+    "datalog: isqrt avg": 414,
+    "datalog: isqrt max": 420,
+    "datalog: sqrtScaled avg": 446,
+    "datalog: sqrtScaled max": 513,
+    "datalog: vrms avg": 568,
+    "datalog: vrms max": 652,
+    "datalog: watts avg": 156,
+    "datalog: watts max": 158,
+    "fastdivision: divu10 small per call": 41.02,
+    "fastdivision: divu10 medium per call": 42.02,
+    "fastdivision: divu10 large per call": 40.02,
+    "fastdivision: divmod10 small per call": 141.08,
+    "fastdivision: divmod10 large per call": 141.08,
+    "fastdivision: divu10(12345) per call": 41.01,
+    "fastdivision: divmod10(12345678) per call": 130.05
+   }
   }
  ]
 }
