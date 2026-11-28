@@ -27,7 +27,7 @@
 #include "ring_buffer.h"
 #include "sample_path.h"
 
-#include "ct_filter.h"  // the firmware's, from -I ../../Mk2_3phase_RFdatalog_temp
+#include "ct_filter.h"  // the router firmware's, from -I in platformio.ini
 #include "load_map.h"   // LoadStates
 
 #ifndef CTR_ROUTER
