@@ -11,7 +11,7 @@ A standalone sketch that records the router's own ADC chain (one voltage and one
 ## Wiring
 
 - Only the load of the recorded pair is connected and driven. The other loads are off.
-- The load is driven by pin 5 (the first load of both shipped configurations), through the router's zero-crossing triac or SSR output, not a relay. Pins 6 and 7 are held OFF.
+- The load is driven by pin 5 (the first load of both shipped configurations), through the router's zero-crossing triac or SSR output, not a relay. Pins 6 and 7 are held OFF. For another pin, add `-D CTR_LOAD_PIN=<pin>` to the environment in `platformio.ini` (D2 to D13, not D6 or D7).
 - A resistive load (water heater) is the reference.
 - The recorded pair is V1/I1. The single-phase router's recorder, with builds for CT1 and CT2, is in [PVRouter-1-phase](https://github.com/FredM67/PVRouter-1-phase/tree/dev/dev/CtRecorder).
 - The recorded CT must see the load's current only. I1 is a grid CT: it sees the whole house and the PV export. Clamp the CT around the water heater's supply cable only. Otherwise, record with everything else off and no PV (at night, for instance).

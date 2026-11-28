@@ -51,9 +51,16 @@ constexpr uint8_t RING_SIZE{ 128 };
 static_assert((RING_SIZE & (RING_SIZE - 1)) == 0, "the ring buffer size is a power of two");
 static_assert(sizeof(FrameData) == 7, "a frame in the ring takes 7 bytes");
 
-// load pins: the first load of both shipped configs is driven by the pattern, the others are held OFF
-constexpr uint8_t LOAD_PIN{ 5 };
+// load pins: the load on CTR_LOAD_PIN is driven by the pattern, the others are held OFF. D5 by default (the first
+// load of the shipped configurations); -D CTR_LOAD_PIN in platformio.ini for another one (D4, the triac trigger of
+// the 7-segment board, whose display uses D5 to D9)
+#ifndef CTR_LOAD_PIN
+#define CTR_LOAD_PIN 5
+#endif
+constexpr uint8_t LOAD_PIN{ CTR_LOAD_PIN };
 constexpr uint8_t OTHER_LOAD_PINS[]{ 6, 7 };
+static_assert(LOAD_PIN >= 2 && LOAD_PIN <= 13, "CTR_LOAD_PIN: D2 to D13 (D0 and D1 are the serial port, no feature on pins 14 and above)");
+static_assert(LOAD_PIN != OTHER_LOAD_PINS[0] && LOAD_PIN != OTHER_LOAD_PINS[1], "CTR_LOAD_PIN: not a pin held OFF (D6, D7)");
 constexpr uint8_t LEVEL_ON{ static_cast< uint8_t >(LoadStates::LOAD_ON) };
 constexpr uint8_t LEVEL_OFF{ static_cast< uint8_t >(LoadStates::LOAD_OFF) };
 
