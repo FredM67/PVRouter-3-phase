@@ -46,6 +46,8 @@ pip install -r analysis/ct_recorder/requirements.txt
    cd ../..
    ```
 
+   The sketch is uploaded once. Each capture then talks to it over the serial port: the capture script sends the filter (`--filter`) and the burst pattern (`--pattern`) as commands, then the command to record, and saves what the sketch sends back. Nothing is uploaded again between captures. Without `--pattern`, the sketch uses its default: 5, 10, 25 and 50 mains cycles ON, each followed by 150 OFF. A pattern that was sent lasts until the board resets.
+
 2. **Record with the filter off**, at least 3 minutes (180 s) with the default burst pattern:
 
    ```bash
