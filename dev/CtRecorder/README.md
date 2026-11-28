@@ -101,7 +101,7 @@ L'analyse mesure l'erreur d'énergie sur les cycles ON de chaque impulsion. Pour
 - `main.cpp` : le croquis (commandes `F` filtre, `B` motif, `R` durée, lignes d'en-tête, `#BEGIN`/`#END`).
 - `sample_path.h`, `chain_layout.h`, `burst_pattern.h`, `frame.h`, `ring_buffer.h` : la chaîne d'échantillons comme le firmware, la disposition des voies, le motif, le format des trames, le tampon.
 - `test/` : tests natifs (`pio test -e native`).
-- Le firmware n'est pas modifié : le croquis inclut `ct_filter.h` et `mult_asm.h` de `Mk2_3phase_RFdatalog_temp/`.
+- Le firmware n'est pas modifié : le croquis inclut `ct_filter.h` et `load_map.h` de `Mk2_3phase_RFdatalog_temp/`.
 
 ## Partagé avec PVRouter-1-phase
 

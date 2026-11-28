@@ -101,7 +101,7 @@ The analysis measures the energy error over the ON cycles of each burst. For a l
 - `main.cpp`: the sketch (commands `F` filter, `B` pattern, `R` duration, header lines, `#BEGIN`/`#END`).
 - `sample_path.h`, `chain_layout.h`, `burst_pattern.h`, `frame.h`, `ring_buffer.h`: the sample path as the firmware runs it, the channel layouts, the pattern, the frame format, the buffer.
 - `test/`: native tests (`pio test -e native`).
-- The firmware is not modified: the sketch includes `ct_filter.h` and `mult_asm.h` from `Mk2_3phase_RFdatalog_temp/`.
+- The firmware is not modified: the sketch includes `ct_filter.h` and `load_map.h` from `Mk2_3phase_RFdatalog_temp/`.
 
 ## Shared with PVRouter-1-phase
 

@@ -194,7 +194,7 @@ jobs:
       - name: Run native tests
         run: pio test --project-dir ${{ env.PROJECT_DIR }} -e native
 
-  # The CT recorder (dev/CtRecorder, analysis/ct_recorder): the sketch on its five environments,
+  # The CT recorder (dev/CtRecorder, analysis/ct_recorder): the sketch on its two environments,
   # its native tests, and the Python tool's tests (the golden ones build a C++ program with g++).
   ct-recorder:
     name: CT recorder
