@@ -2726,6 +2726,51 @@
     "fastdivision: divu10(12345) per call": 41.01,
     "fastdivision: divmod10(12345678) per call": 130.05
    }
+  },
+  {
+   "commit": "da4215c495db05eb67dcb28cdbda901817487e4f",
+   "date": "2026-11-28T22:35:35+01:00",
+   "message": "chore: workspace and .gitignore cleanup; the raw sample tools move to obsolete/ (#277)\n\n* chore: the VS Code workspace shows the CT recorder\n\ndev/CtRecorder is a PlatformIO project of its own, built by the\nct-recorder CI job; PlatformIO lists its environments only when it is a\nfolder of the workspace.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n* chore: Robin's raw sample tools move to obsolete/\n\ndev/RST_3phase_free_dev and dev/RST_375us_dev captured raw V and I samples\nto study the CT's distortion; the CT recorder (dev/CtRecorder and\nanalysis/ct_recorder) does that now, through the router's ADC chain. No\nCI job, test or doc used them: they move to obsolete/, kept for\nreference, and RST_3phase_free_dev leaves the VS Code workspace. NOTICE\nfollows, and no longer lists dev/blink_dig4, removed in #266.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n* chore: one .gitignore for the PlatformIO projects\n\nFive PlatformIO projects (router, receiver, CtRecorder, MathPerfTests,\nthe obsolete RST tool) had the same generated .gitignore, of which the\nroot one already covered c_cpp_properties.json. Its other patterns move\nto the root, written to match in any folder (.pio/, .vscode/launch.json,\nthe IntelliSense database and ipch), and the five copies go. The root's\nduplicate build/ goes too (build covers it). sim/.gitignore stays: its\n*.o and out/ are the simulator's own.\n\nChecked with git check-ignore: the 169 files ignored in a working\ncheckout, and test paths for each pattern in each project folder, are\nignored as before; no tracked file is ignored.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+   "url": "https://github.com/FredM67/PVRouter-3-phase/commit/da4215c495db05eb67dcb28cdbda901817487e4f",
+   "sizes": {
+    "basic": {
+     "flash": 7924,
+     "ram": 414
+    },
+    "basic, remote loads": {
+     "flash": 12282,
+     "ram": 511
+    },
+    "basic, IoT": {
+     "flash": 7924,
+     "ram": 414
+    },
+    "basic, HumanReadable": {
+     "flash": 7798,
+     "ram": 396
+    }
+   },
+   "speed": {
+    "mult_asm: multS16x16_to32 per op": 44.58,
+    "mult_asm: multU16x16_to32 per op": 42.33,
+    "mult_asm: mult16x8_q8 per op": 27.16,
+    "mult_asm: ISR simulation per sample": 132.09,
+    "datalog: isqrt avg": 414,
+    "datalog: isqrt max": 420,
+    "datalog: sqrtScaled avg": 446,
+    "datalog: sqrtScaled max": 513,
+    "datalog: vrms avg": 568,
+    "datalog: vrms max": 652,
+    "datalog: watts avg": 156,
+    "datalog: watts max": 158,
+    "fastdivision: divu10 small per call": 41.02,
+    "fastdivision: divu10 medium per call": 42.02,
+    "fastdivision: divu10 large per call": 40.02,
+    "fastdivision: divmod10 small per call": 141.08,
+    "fastdivision: divmod10 large per call": 141.08,
+    "fastdivision: divu10(12345) per call": 41.01,
+    "fastdivision: divmod10(12345678) per call": 130.05
+   }
   }
  ]
 }
