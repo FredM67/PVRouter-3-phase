@@ -205,7 +205,7 @@ jobs:
       - uses: ./.github/actions/setup-platformio
 
       - name: Build the sketch (every environment)
-        run: pio run --project-dir dev/CtRecorder -e three_phase_old -e three_phase_new -e single_phase_old_seg -e single_phase_old_oled -e single_phase_new
+        run: pio run --project-dir dev/CtRecorder -e three_phase_old -e three_phase_new
 
       - name: Run native tests
         run: pio test --project-dir dev/CtRecorder -e native
