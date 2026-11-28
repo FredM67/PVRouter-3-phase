@@ -27,6 +27,10 @@
 			"name": "MathPerfTests",
 			"path": "dev/MathPerfTests"
 		},
+		{
+			"name": "CT recorder",
+			"path": "dev/CtRecorder"
+		},
 	],
 	"settings": {
 		"files.associations": {
