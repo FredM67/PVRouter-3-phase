@@ -5,6 +5,12 @@ logs
 docs/.$*.drawio.*
 *.res.txt
 
+# PlatformIO and VS Code, in every project folder
+.pio/
+**/.vscode/.browse.c_cpp.db*
+**/.vscode/launch.json
+**/.vscode/ipch/
+
 # Backups of the configurator's "save into the firmware folder"
 configurator-backup/
 
@@ -14,7 +20,6 @@ __pycache__/
 *$py.class
 *.so
 .Python
-build/
 develop-eggs/
 dist/
 downloads/
