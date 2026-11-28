@@ -12,10 +12,6 @@
 			"path": "RemoteLoadReceiver"
 		},
 		{
-			"name": "CT Analyzer free-running",
-			"path": "dev/RST_3phase_free_dev"
-		},
-		{
 			"name": "Transformer checker",
 			"path": "dev/Transformer_Checker"
 		},
