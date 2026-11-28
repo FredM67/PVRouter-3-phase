@@ -11,22 +11,19 @@ Un croquis autonome qui enregistre la chaîne ADC du routeur (une tension et un 
 ## Câblage
 
 - Seule la charge de la paire enregistrée est branchée et pilotée. Les autres charges sont éteintes.
-- La charge est pilotée par la broche 5 (la première charge des deux configurations livrées), à travers la sortie triac ou SSR à passage par zéro du routeur, pas un relais. Les broches 6 et 7 restent à l'état OFF.
+- La charge est pilotée par la broche 5 (la première charge des deux configurations livrées), à travers la sortie triac ou SSR à passage par zéro du routeur, pas un relais. Les broches 6 et 7 restent à l'état OFF. Pour une autre broche, ajoutez `-D CTR_LOAD_PIN=<broche>` à l'environnement dans `platformio.ini` (D2 à D13, ni D6 ni D7).
 - Une charge résistive (chauffe-eau) sert de référence.
-- La paire enregistrée est V1/I1 en triphasé, V/CT1 en monophasé (`CTR_PAIR=GRID`). Pour V/CT2, mettez `CTR_PAIR=DIVERTED` dans `platformio.ini`.
-- Le TC enregistré ne doit voir que le courant de la charge. I1 et CT1 sont les TC du réseau : ils voient toute la maison et l'export du PV. Placez le TC autour du seul câble d'alimentation du chauffe-eau. Sinon, enregistrez avec tout le reste éteint et sans PV (la nuit, par exemple). CT2 (`DIVERTED`) ne voit normalement que la charge routée.
+- La paire enregistrée est V1/I1. L'enregistreur du routeur monophasé, avec des environnements pour CT1 et CT2, est dans [PVRouter-1-phase](https://github.com/FredM67/PVRouter-1-phase/tree/dev/dev/CtRecorder).
+- Le TC enregistré ne doit voir que le courant de la charge. I1 est un TC du réseau : il voit toute la maison et l'export du PV. Placez le TC autour du seul câble d'alimentation du chauffe-eau. Sinon, enregistrez avec tout le reste éteint et sans PV (la nuit, par exemple).
 
 ## Choisir l'environnement
 
-Un environnement par type de routeur et de carte (dossier `dev/CtRecorder`) :
+Un environnement par type de carte (dossier `dev/CtRecorder`) :
 
 | Environnement | Routeur | Carte | Écart entre échantillons |
 |---|---|---|---|
 | `three_phase_old` | triphasé | ancienne | 624 µs |
 | `three_phase_new` | triphasé | nouvelle | 624 µs |
-| `single_phase_old_seg` | monophasé | ancienne, afficheur 7 segments | 312 µs |
-| `single_phase_old_oled` | monophasé | ancienne, OLED | 312 µs |
-| `single_phase_new` | monophasé | nouvelle | 312 µs |
 
 Il faut un jeu de valeurs par type de TC et par écart entre échantillons.
 
@@ -76,7 +73,7 @@ pip install -r analysis/ct_recorder/requirements.txt
 
 ## Règles à respecter
 
-- Le croquis refuse d'enregistrer (`#ERR warming up`) pendant les 120 premières secondes après la mise sous tension ou une réinitialisation. L'ouverture du port série peut réinitialiser la carte (selon la carte et le pilote). Le filtre de décalage continu du firmware se stabilise avec une constante de temps d'environ 20 s en triphasé (environ 10 s en monophasé). La capture attend et réessaie, sauf avec `--no-wait`.
+- Le croquis refuse d'enregistrer (`#ERR warming up`) pendant les 120 premières secondes après la mise sous tension ou une réinitialisation. L'ouverture du port série peut réinitialiser la carte (selon la carte et le pilote). Le filtre de décalage continu du firmware se stabilise avec une constante de temps d'environ 20 s. La capture attend et réessaie, sauf avec `--no-wait`.
 - Enregistrez au moins 3 minutes avec le motif par défaut (au moins 10 impulsions environ). Avec moins, l'estimation de la constante de temps du TC n'est pas fiable.
 - Les commandes ne sont pas lues pendant un enregistrement (tampon d'entrée série de 64 octets).
 
@@ -104,4 +101,8 @@ L'analyse mesure l'erreur d'énergie sur les cycles ON de chaque impulsion. Pour
 - `main.cpp` : le croquis (commandes `F` filtre, `B` motif, `R` durée, lignes d'en-tête, `#BEGIN`/`#END`).
 - `sample_path.h`, `chain_layout.h`, `burst_pattern.h`, `frame.h`, `ring_buffer.h` : la chaîne d'échantillons comme le firmware, la disposition des voies, le motif, le format des trames, le tampon.
 - `test/` : tests natifs (`pio test -e native`).
-- Le firmware n'est pas modifié : le croquis inclut `ct_filter.h` et `mult_asm.h` de `Mk2_3phase_RFdatalog_temp/`.
+- Le firmware n'est pas modifié : le croquis inclut `ct_filter.h` et `load_map.h` de `Mk2_3phase_RFdatalog_temp/`.
+
+## Partagé avec PVRouter-1-phase
+
+Les mêmes fichiers sont dans [PVRouter-1-phase](https://github.com/FredM67/PVRouter-1-phase) : `main.cpp`, `burst_pattern.h`, `chain_layout.h`, `frame.h`, `ring_buffer.h`, `sample_path.h`, `test/` et `analysis/ct_recorder/`. Seuls `platformio.ini` et les README diffèrent. Une modification de l'un de ces fichiers va dans les deux dépôts. L'analyse lit le routeur, la carte et le TC enregistré dans l'en-tête de l'enregistrement, et donne les réglages de ce firmware : ici `lpf_gain` et `alpha`.

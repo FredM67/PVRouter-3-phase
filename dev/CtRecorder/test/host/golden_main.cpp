@@ -10,7 +10,7 @@
  * filters before pair N (what the sketch snapshots at the start of a recording: dc offset, integrator, confirmed,
  * last confirmed, persistence count, lpfX64, lpfLowBits) and the output goes on with the remaining pairs.
  *
- * Build: g++ -std=c++17 -I dev/CtRecorder -I Mk2_3phase_RFdatalog_temp dev/CtRecorder/test/host/golden_main.cpp
+ * Build: g++ -std=c++17 -I dev/CtRecorder -I <the firmware folder> dev/CtRecorder/test/host/golden_main.cpp
  */
 
 #include <stdint.h>

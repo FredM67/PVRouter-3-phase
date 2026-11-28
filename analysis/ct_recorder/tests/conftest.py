@@ -9,6 +9,15 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[3]
 GOLDEN_SRC = REPO / "dev" / "CtRecorder" / "test" / "host" / "golden_main.cpp"
+FIRMWARE_PATTERN = "Mk2_*phase_RFdatalog_temp"
+
+
+def firmware_dir(repo):
+    """The router firmware's folder at the root of repo (PVRouter-3-phase or PVRouter-1-phase), for ct_filter.h."""
+    found = sorted(p for p in Path(repo).glob(FIRMWARE_PATTERN) if p.is_dir())
+    if len(found) != 1:
+        raise RuntimeError(f"{len(found)} folders match {FIRMWARE_PATTERN} in {repo}: one expected")
+    return found[0]
 
 
 @pytest.fixture(scope="session")
@@ -23,7 +32,7 @@ def golden(tmp_path_factory):
     exe = tmp_path_factory.mktemp("golden") / "golden"
     cmd = [
         "g++", "-std=c++17", "-O1", "-I", str(REPO / "dev" / "CtRecorder"),
-        "-I", str(REPO / "Mk2_3phase_RFdatalog_temp"), str(GOLDEN_SRC), "-o", str(exe),
+        "-I", str(firmware_dir(REPO)), str(GOLDEN_SRC), "-o", str(exe),
     ]
     done = subprocess.run(cmd, capture_output=True, text=True)
     assert done.returncode == 0, done.stderr
