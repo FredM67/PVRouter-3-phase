@@ -2816,6 +2816,51 @@
     "fastdivision: divu10(12345) per call": 41.01,
     "fastdivision: divmod10(12345678) per call": 130.05
    }
+  },
+  {
+   "commit": "7f7f2a8a5d6f7da58c07308526928d5cd7a358c6",
+   "date": "2026-11-29T15:50:39+01:00",
+   "message": "docs: export PVR_SIM_BUILD in the simulator build commands; no overruns on dev (#280)\n\nPVR_SIM_BUILD is read by inject_sketch_name.py during pio run, not by\nsim_config.sh: 'PVR_SIM_BUILD=1 sh sim/configs/sim_config.sh' set it for\nthe script only, so the build that followed did not see it. CLAUDE.md,\ndocs/testing.md and the patch headers now export it, as sim/README.md\ndoes. The comment of surplus_step.scn said dev has a handful of ISR\noverruns per minute: it has none (make check and check-new, 0 calls over\n1664 cycles).\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+   "url": "https://github.com/FredM67/PVRouter-3-phase/commit/7f7f2a8a5d6f7da58c07308526928d5cd7a358c6",
+   "sizes": {
+    "basic": {
+     "flash": 7924,
+     "ram": 414
+    },
+    "basic, remote loads": {
+     "flash": 12282,
+     "ram": 511
+    },
+    "basic, IoT": {
+     "flash": 7924,
+     "ram": 414
+    },
+    "basic, HumanReadable": {
+     "flash": 7798,
+     "ram": 396
+    }
+   },
+   "speed": {
+    "mult_asm: multS16x16_to32 per op": 44.58,
+    "mult_asm: multU16x16_to32 per op": 42.33,
+    "mult_asm: mult16x8_q8 per op": 27.16,
+    "mult_asm: ISR simulation per sample": 132.09,
+    "datalog: isqrt avg": 414,
+    "datalog: isqrt max": 420,
+    "datalog: sqrtScaled avg": 446,
+    "datalog: sqrtScaled max": 513,
+    "datalog: vrms avg": 568,
+    "datalog: vrms max": 652,
+    "datalog: watts avg": 156,
+    "datalog: watts max": 158,
+    "fastdivision: divu10 small per call": 41.02,
+    "fastdivision: divu10 medium per call": 42.02,
+    "fastdivision: divu10 large per call": 40.02,
+    "fastdivision: divmod10 small per call": 141.08,
+    "fastdivision: divmod10 large per call": 141.08,
+    "fastdivision: divu10(12345) per call": 41.01,
+    "fastdivision: divmod10(12345678) per call": 130.05
+   }
   }
  ]
 }
