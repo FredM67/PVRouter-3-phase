@@ -30,7 +30,7 @@ pio test -e native               # native unit tests (needs gcc)
 bash scripts/ci/compile-fail.sh
 
 # Grid simulator (Linux/WSL, needs simavr): see sim/README.md
-PVR_SIM_BUILD=1 sh sim/configs/sim_config.sh   # before every firmware build for the simulator
+export PVR_SIM_BUILD=1; sh sim/configs/sim_config.sh   # before every firmware build for the simulator
 make -C sim check                # also check-new, check-new20, check-relays, check-rf
 
 # Configurator
