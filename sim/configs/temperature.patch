@@ -5,7 +5,7 @@ in the board files of these targets): each reset and each 0 written keeps interr
 1-Wire time slot (70 and 65 us), which these builds measure against the ADC interrupt's deadline,
 and the datalog must report both temperatures.
 
-  PVR_SIM_BUILD=1 sh sim/configs/sim_config.sh NEW          # or without NEW, for check-temp
+  export PVR_SIM_BUILD=1; sh sim/configs/sim_config.sh NEW          # or without NEW, for check-temp
   git apply --unidiff-zero sim/configs/temperature.patch
   PLATFORMIO_BUILD_DIR=.pio/build-new-temp pio run --project-dir Mk2_3phase_RFdatalog_temp -e basic    # build-temp for the old board
   git checkout Mk2_3phase_RFdatalog_temp/config.h

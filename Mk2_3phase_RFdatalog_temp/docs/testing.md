@@ -47,7 +47,7 @@ the build must stop on; an empty `expect` is a build that must succeed. A new ch
 ## Grid simulator
 
 ```bash
-PVR_SIM_BUILD=1 sh sim/configs/sim_config.sh   # before every firmware build for the simulator
+export PVR_SIM_BUILD=1; sh sim/configs/sim_config.sh   # before every firmware build for the simulator
 (cd Mk2_3phase_RFdatalog_temp && pio run -e basic)
 make -C sim check                              # also check-new, check-new20, check-relays, check-rf...
 ```
