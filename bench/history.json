@@ -2906,6 +2906,51 @@
     "fastdivision: divu10(12345) per call": 41.01,
     "fastdivision: divmod10(12345678) per call": 130.05
    }
+  },
+  {
+   "commit": "12c9034da1b3cc83b5b88c6421abc4b2dee00dfe",
+   "date": "2026-12-01T21:18:12+01:00",
+   "message": "feat: ct_recorder.leak measures the voltage leaking into a shorted current input (#282)\n\n* feat: ct_recorder.leak measures the voltage leaking into a shorted current input\n\nWith CT3 shorted, a new board shows P3 = -1 W. ct_recorder.leak reads a recording\nmade with the CT input shorted and prints the power the firmware computes from it,\nthe leak ratio of V into I and the current codes, split by the load state. It takes\nthe sample spacing from the header, so it works for both routers.\n\nanalysis/shorted_ct_leak/ records the case: the recorder reproduces the -1 W; I1 and\nI2 show a proportional leak of about 9e-5 of their voltage, mostly hidden by the ADC\nbecause their bias sits mid-code; I3 is not proportional to V3 (jumps at the zero\ncrossings, a drop in the negative half), cause still open. About 1 W per phase:\nnothing to correct in the firmware.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* docs: where I3's reading with a shorted CT comes from\n\nA second chip and three more recordings separate the parts of I3's reading:\nADC carry-over from V3 (about 60 % of V3's part, gone when I3 is converted\nbefore V3), a leak from V3 through the board (40 %), the CPU processing V3\nwhile I3 is sampled (the jumps at the zero crossings and the lower negative\nhalf, which the earlier version put on the board), and a small part from the\nL1 side. New figure: I3 over the cycle in the four tests.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* fix: ct_recorder.leak averages V x I over the samples, as the datalog does\n\nmean_vi was the mean of the cycle means, each cycle weighted the same whether it\nhad 32 or 33 samples; the datalog divides its sum by the sample sets, and the leak\nratio already averaged over the samples. The cycle means still give the standard\nerror. On the recordings of the shorted CT the change is below 2 % of that error\n(I3: +0.802 W becomes +0.803 W). Reported by the Graphify review of #282.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+   "url": "https://github.com/FredM67/PVRouter-3-phase/commit/12c9034da1b3cc83b5b88c6421abc4b2dee00dfe",
+   "sizes": {
+    "basic": {
+     "flash": 7924,
+     "ram": 414
+    },
+    "basic, remote loads": {
+     "flash": 12282,
+     "ram": 511
+    },
+    "basic, IoT": {
+     "flash": 7924,
+     "ram": 414
+    },
+    "basic, HumanReadable": {
+     "flash": 7798,
+     "ram": 396
+    }
+   },
+   "speed": {
+    "mult_asm: multS16x16_to32 per op": 44.58,
+    "mult_asm: multU16x16_to32 per op": 42.33,
+    "mult_asm: mult16x8_q8 per op": 27.16,
+    "mult_asm: ISR simulation per sample": 132.09,
+    "datalog: isqrt avg": 414,
+    "datalog: isqrt max": 420,
+    "datalog: sqrtScaled avg": 446,
+    "datalog: sqrtScaled max": 513,
+    "datalog: vrms avg": 568,
+    "datalog: vrms max": 652,
+    "datalog: watts avg": 156,
+    "datalog: watts max": 158,
+    "fastdivision: divu10 small per call": 41.02,
+    "fastdivision: divu10 medium per call": 42.02,
+    "fastdivision: divu10 large per call": 40.02,
+    "fastdivision: divmod10 small per call": 141.08,
+    "fastdivision: divmod10 large per call": 141.08,
+    "fastdivision: divu10(12345) per call": 41.01,
+    "fastdivision: divmod10(12345678) per call": 130.05
+   }
   }
  ]
 }
