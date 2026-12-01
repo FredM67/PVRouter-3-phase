@@ -64,3 +64,15 @@ def test_cycles_with_an_overrun_are_left_out():
     assert len(cycles) == len(whole_cycles(shorted_recording(0.0))) - 2
     for a, b in cycles:
         assert not rec.overrun[a + 1 : b + 1].any()
+
+
+def test_mean_vi_weights_each_sample():
+    # two cycles of 2 and 4 samples: per sample, (V - mean) x (I - mean) averages 2/3; the mean of the two
+    # cycle means would be 1
+    v = np.array([0, 4, 0, 4, 0, 4])
+    i = np.array([0, 2, 1, 1, 1, 1])
+    result = measure(v, i, [(0, 2), (2, 6)])
+    dv = v - v.mean()
+    di = i - i.mean()
+    assert result.mean_vi == pytest.approx((dv * di).mean())
+    assert result.leak == pytest.approx(result.mean_vi / (dv**2).mean())

@@ -53,6 +53,7 @@ def measure(v_raw, i_raw, cycles):
     dv = v - v.mean()
     di = i - i.mean()
     vi = dv * di
+    mean_vi = vi.mean()  # per sample, as the datalog averages over its sample sets
     # one mean per cycle: their spread gives the uncertainty
     ends = np.cumsum([b - a for a, b in cycles])
     per_cycle = np.array([chunk.mean() for chunk in np.split(vi, ends[:-1])])
@@ -65,9 +66,9 @@ def measure(v_raw, i_raw, cycles):
         i_mean=i.mean(),
         i_rms=float(np.sqrt((di**2).mean())),
         i_codes={int(c): n / len(idx) for c, n in zip(codes, counts)},
-        mean_vi=per_cycle.mean(),
+        mean_vi=mean_vi,
         mean_vi_err=per_cycle.std(ddof=1) / np.sqrt(len(per_cycle)),
-        leak=vi.mean() / (dv**2).mean(),
+        leak=mean_vi / (dv**2).mean(),
     )
 
 

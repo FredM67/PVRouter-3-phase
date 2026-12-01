@@ -81,7 +81,7 @@ sampled).
 | --- | --- | --- | --- | --- |
 | I1 | 510: 98.5 %, 511: 1.1 %, 509: 0.4 % | +1.84×10⁻⁵ | +0.188 ± 0.009 W | −0.19 W → 0 W |
 | I2 | 509: 98.5 %, 508: 1.4 %, 510: 0.1 % | +1.85×10⁻⁵ | +0.189 ± 0.009 W | −0.19 W → 0 W |
-| I3 | 511: 76.9 %, 510: 23.1 % | +7.86×10⁻⁵ | +0.802 ± 0.030 W | −0.80 W → **−1 W** |
+| I3 | 511: 76.9 %, 510: 23.1 % | +7.86×10⁻⁵ | +0.803 ± 0.030 W | −0.80 W → **−1 W** |
 
 - **Sign.** The datalog shows import as positive: it takes the opposite of the ISR's sum
   (`main.cpp`, `updatePowerAndVoltageData()`). The script keeps the ISR's sign. The datalog rounds
