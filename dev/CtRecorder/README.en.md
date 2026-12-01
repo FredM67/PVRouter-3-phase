@@ -96,6 +96,17 @@ The analysis measures the energy error over the ON cycles of each burst. For a l
 - A note says when the end of the CT tail cannot be confirmed at 10 bits (tail too short against the resolution).
 - Bursts in the first 10 s, with a buffer overrun, or without current (the water heater's thermostat cut out), are left out and listed. With fewer than 4 bursts left, the analysis refuses.
 
+## Shorted CT: the leak of V into I
+
+With a CT input shorted, the datalog should show 0 W; a watt or so means a little of the voltage reaches the current input. `ct_recorder.leak` measures it from a recording made with the CT input shorted:
+
+```bash
+cd analysis
+python -m ct_recorder.leak shorted.ctr --powercal 0.14794
+```
+
+It prints the power the firmware computes from the samples (with the ISR's sign: the datalog shows the opposite), the leak ratio of V into I, and the current codes seen, for all cycles and split by the state of the load. The recorder records V1/I1; another phase needs other indices in `chain_layout.h` (not committed). A worked case, with the three phases of a new board: [`analysis/shorted_ct_leak/`](../../analysis/shorted_ct_leak/README.md).
+
 ## Files
 
 - `main.cpp`: the sketch (commands `F` filter, `B` pattern, `R` duration, header lines, `#BEGIN`/`#END`).
