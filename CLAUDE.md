@@ -12,6 +12,7 @@ own, more detailed guide: [`Mk2_3phase_RFdatalog_temp/CLAUDE.md`](Mk2_3phase_RFd
 | `sim/` | `grid_sim`: the unmodified firmware in simavr on a simulated grid, with scenarios and CI targets ([README](sim/README.md)) |
 | `scripts/ci/` | CI helpers: `compile-fail.sh` (settings that must be refused by a `static_assert`), benchmark reports |
 | `scripts/` | Git hooks (pre-commit framework or plain hooks, [README](scripts/README.md)) |
+| `graphify-out/graph.json` | graphify code graph, rebuilt by the pre-commit hook; the rest of `graphify-out/` is local ([README](scripts/README.md#code-graph-graphify-optional)) |
 | `configurator/` | Browser configurator that writes `config.h` (plain JS, Node tests) |
 | `analysis/`, `dev/` | Measurement analysis and development sketches; not part of the build |
 | `dev/CtRecorder/`, `analysis/ct_recorder/` | CT recorder: a sketch recording the ADC chain (own PlatformIO envs and native tests) and the Python tool that finds the CT filter ([README](dev/CtRecorder/README.en.md)); built and tested by the `ct-recorder` CI job |
@@ -29,7 +30,7 @@ pio test -e native               # native unit tests (needs gcc)
 bash scripts/ci/compile-fail.sh
 
 # Grid simulator (Linux/WSL, needs simavr): see sim/README.md
-PVR_SIM_BUILD=1 sh sim/configs/sim_config.sh   # before every firmware build for the simulator
+export PVR_SIM_BUILD=1; sh sim/configs/sim_config.sh   # before every firmware build for the simulator
 make -C sim check                # also check-new, check-new20, check-relays, check-rf
 
 # Configurator
@@ -66,3 +67,6 @@ no gcc and no simavr.
   gets a case in `scripts/ci/compile-fail/`. A setting users see also needs its page in the
   documentation repository (FredM67/Mk2PVRouter, French docs), in a PR there or an issue that
   the PR links to.
+- **Single-phase parity:** `Mk2_1phase_RFdatalog_temp` of PVRouter-1-phase derives from this
+  firmware, with the same setting names, meaning and syntax; keep them aligned, and say in the PR
+  when a change is not ported (or not portable) to the other repository.

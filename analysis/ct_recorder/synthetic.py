@@ -93,6 +93,9 @@ def make_recording(
     uptime_s=600,
     seed=1,
     current_off_s=None,
+    router=None,
+    board="OLD",
+    pair="GRID",
 ):
     """Writes a recording to path and returns path: 3-phase (V1/I1) at 624 us, single-phase at another spacing.
 
@@ -163,9 +166,9 @@ def make_recording(
 
     header = {
         "version": "1.0",
-        "router": "3-phase" if spacing_us == 624 else "single-phase",
-        "board": "OLD",
-        "pair": "1",
+        "router": router or ("THREE_PHASE" if spacing_us == 624 else "SINGLE_PHASE"),
+        "board": board,
+        "pair": pair,
         "conversions": 6 if spacing_us == 624 else 3,
         "spacing_us": spacing_us,
         "measured_spacing_us": spacing_us,

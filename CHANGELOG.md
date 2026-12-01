@@ -90,6 +90,9 @@ If you keep your own `config.h`, check these points:
   by 16 when the period needs it (from 10 s on), as the voltage already was, and scaled back up
   for the average. A period over 30 s stops the build with *Data log duration is too
   long*; the configurator refuses it too ([#259]).
+- **Relay filter:** at most 255 datalog periods, 21 minutes at the default 5 s. A longer one
+  built, but with a much shorter filter (its count wrapped in 8 bits); it now stops the build with
+  *RELAY_FILTER_DELAY too long for DATALOG_PERIOD_IN_SECONDS*, and the configurator refuses it too.
 
 No change needed for: `f_phaseCal`, which keeps its meaning ([#127], [#163]),
 and load pin lists such as `{ 5, 6, 7 }`, which are still
@@ -195,6 +198,19 @@ valid load maps ([#160]).
 
 ### Fixed
 
+- **Relay filter longer than 255 datalog periods:** the build refuses it. The relay filter counts
+  `RELAY_FILTER_DELAY * 60 / DATALOG_PERIOD_IN_SECONDS` datalog periods in 8 bits: 22 minutes or
+  more at 5 s built silently with a much shorter filter (25 minutes gave 44 periods, under
+  4 minutes). Both bounds (5 and 255 periods) now apply to the delay that `relays` carries, also
+  when it differs from `RELAY_FILTER_DELAY` or is the default 10 minutes; the configurator
+  refuses a filter over 255 periods too (5 minutes or more with a 1 s datalog period).
+
+- **Start-up banner:** the calibration of each phase is printed as `calibration.h` has it, under
+  its names there: `f_ctRating`, `f_powerCalPerAmp` and `f_voltageCalNewBoard` on the new board,
+  `f_powerCalOldBoard` and `f_voltageCalOldBoard` on the old one, the voltage with 6 decimals
+  instead of 5. The banner printed `f_powerCal`, which the router computes (on the new board, from
+  the CT rating), and which could not be compared with `calibration.h`.
+
 - **IoT output:** the voltage of each phase (`V1` to `V3`) and the count of seconds without
   diverted energy (`N`) go out unsigned. `V` was read as a signed number, negative above 327.67 V;
   `N` turned negative after 9.1 hours without diverted energy.
@@ -277,6 +293,10 @@ valid load maps ([#160]).
 
 ### Development
 
+- **Code graph:** `graphify-out/graph.json`, a [graphify](https://docs.graphify.com/cookbooks/shared-team-graph)
+  graph of the code (functions, files, calls, includes), built locally without an LLM. The pre-commit
+  hook rebuilds it on commits that change code, and skips when graphify is not installed; a merge
+  driver merges it instead of a conflict. Setup in `scripts/README.md`.
 - **GitHub Pages** ([fredm67.github.io/PVRouter-3-phase](https://fredm67.github.io/PVRouter-3-phase/)):
   a landing page to the code documentation (now in `doc/`) and the **firmware size history**,
   the flash and RAM of every build configuration on two charts, recorded on each push to `dev`.

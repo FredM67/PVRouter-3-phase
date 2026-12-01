@@ -5,6 +5,12 @@ logs
 docs/.$*.drawio.*
 *.res.txt
 
+# PlatformIO and VS Code, in every project folder
+.pio/
+**/.vscode/.browse.c_cpp.db*
+**/.vscode/launch.json
+**/.vscode/ipch/
+
 # Backups of the configurator's "save into the firmware folder"
 configurator-backup/
 
@@ -14,7 +20,6 @@ __pycache__/
 *$py.class
 *.so
 .Python
-build/
 develop-eggs/
 dist/
 downloads/
@@ -53,3 +58,9 @@ analysis/temp/
 # Generated plots (keep versioned ones in analysis/plots/)
 temp_*.png
 test_*.png
+
+# graphify: only the shared code graph is versioned, the rest is rebuilt on each machine.
+# !graphify-out/ re-includes the folder for clones that ignore it globally.
+!graphify-out/
+graphify-out/*
+!graphify-out/graph.json
