@@ -1,7 +1,11 @@
-"""The figures of README.md, from the three recordings of a shorted CT (not in the repository).
+"""The figures of README.md, from the recordings of a shorted CT (not in the repository).
 
     cd analysis
-    python shorted_ct_leak/figures.py DIR   # DIR holds v1i1_shorted.ctr, v2i2_shorted.ctr, v3i3_shorted.ctr
+    python shorted_ct_leak/figures.py DIR
+
+DIR holds the seven recordings: v1i1_shorted.ctr, v2i2_shorted.ctr, v3i3_shorted.ctr (first chip),
+v3i3_shorted_chip2.ctr, v1i3_shorted_chip2.ctr, v1i3_shorted_chip2_i3first.ctr and
+v1i3_shorted_chip2_l3open.ctr (second chip).
 
 Writes the PNG files to shorted_ct_leak/img/ and prints the figures quoted in README.md.
 """
@@ -123,7 +127,7 @@ rows = {"L1": 2, "L2": 1, "L3": 0}
 for ph, y in rows.items():
     seen = data[ph]["leak"] * 1e5
     if ph == "L3":
-        real_txt = "not proportional to V3: no estimate"; rx = seen + 0.3
+        real_txt = "not proportional to V3 (CPU activity): no estimate"; rx = seen + 0.3
     else:
         r = est[ph]["real"] * 1e5
         ax.plot([r], [y], "o", color=COL[ph], ms=9, mfc="white", mew=2)
@@ -137,3 +141,31 @@ ax.set_xlabel("Leak of V into I (×10⁻⁵)   ● seen in the recording   ○ e
 ax.grid(axis="y", visible=False)
 ax.set_title("Leak seen and estimated real leak, per phase", loc="left", color=TXT, fontsize=11)
 fig.tight_layout(); fig.savefig(OUT + "leak_seen_vs_real.png"); plt.close(fig)
+
+# --- figure 4: I3 over the cycle in the four tests with the second chip (all voltages on one mains phase)
+TESTS = (
+    ("v3i3_shorted_chip2.ctr", "A: against V3, firmware order", "#257de0"),
+    ("v1i3_shorted_chip2.ctr", "B: against V1, CPU idle during I3", "#f47230"),
+    ("v1i3_shorted_chip2_i3first.ctr", "C: as B, I3 converted before V3", "#00b894"),
+    ("v1i3_shorted_chip2_l3open.ctr", "D: as B, L3 open (V3 flat)", "#f2a600"),
+)
+fig, ax = plt.subplots(figsize=(7.2, 4.4), dpi=150)
+for f, label, col in TESTS:
+    r = read_recording(RECORDINGS / f)
+    cs = [a for a, b in whole_cycles(r, 10.0) if b - a == 32]
+    k = np.array(cs)[:, None] + np.arange(32)[None, :]
+    I = (r.i_raw[k] - r.i_raw.mean()).mean(0) * 1000
+    ax.plot(t, I, color=col, lw=2, marker="o", ms=4, mec="white", mew=1, label=label)
+    ax.annotate(label[0], (t[-1], I[-1]), xytext=(8, {"B": 7, "C": -5}.get(label[0], 0)), textcoords="offset points", va="center", fontsize=9, color=TXT)
+    vi = (r.v_raw[k] - r.v_raw.mean()).mean(0)
+    print(f, "leak", ((vi * (I / 1000 - (I / 1000).mean())).mean() / (vi**2).mean()))
+ax.axhline(0, color=TXT2, lw=0.8)
+ax.axvspan(t[15] + 0.3, t[31] - 0.3, color="#f7f7f7", zorder=0)
+ax.text(t[7], 150, "voltage positive", ha="center", color=TXT2, fontsize=9)
+ax.text(t[23], 150, "voltage negative", ha="center", color=TXT2, fontsize=9)
+ax.set_ylim(-130, 165)
+ax.set_xlabel("Time in the mains cycle (ms), from the recorded voltage crossing upwards")
+ax.set_ylabel("Mean I3 sample minus its mean\n(thousandths of a step)")
+ax.set_title("I3 with CT3 shorted, second chip: four tests", loc="left", color=TXT, fontsize=11)
+ax.legend(frameon=False, loc="lower left", fontsize=8.5)
+fig.tight_layout(); fig.savefig(OUT + "i3_four_tests.png"); plt.close(fig)
