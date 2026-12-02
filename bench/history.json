@@ -2951,6 +2951,51 @@
     "fastdivision: divu10(12345) per call": 41.01,
     "fastdivision: divmod10(12345678) per call": 130.05
    }
+  },
+  {
+   "commit": "f3fe1512db0f8f9d838c7d0b143ac6ae9dea9517",
+   "date": "2026-12-02T13:42:14+01:00",
+   "message": "test(sim): no ISR overrun allowed in any scenario (#285)\n\n* test(sim): no ISR overrun allowed in any scenario\n\nThe grid scenarios allowed up to 40 overruns (clouds, no_surplus, surplus_step), from the\ntime dev had a handful per minute at datalog time; the relay and RF scenarios did not check\noverruns at all. dev now has none, so every common.scn expects 0, as in PVRouter-1-phase.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n* docs(sim): the ISR max of the temperature builds, as measured now\n\nThe README still gave ~1260-1280 cycles; the CI runs of the grid scenarios on the four\ntemperature builds measure 906-932 cycles, the same as the builds without sensors.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+   "url": "https://github.com/FredM67/PVRouter-3-phase/commit/f3fe1512db0f8f9d838c7d0b143ac6ae9dea9517",
+   "sizes": {
+    "basic": {
+     "flash": 7924,
+     "ram": 414
+    },
+    "basic, remote loads": {
+     "flash": 12282,
+     "ram": 511
+    },
+    "basic, IoT": {
+     "flash": 7924,
+     "ram": 414
+    },
+    "basic, HumanReadable": {
+     "flash": 7798,
+     "ram": 396
+    }
+   },
+   "speed": {
+    "mult_asm: multS16x16_to32 per op": 44.58,
+    "mult_asm: multU16x16_to32 per op": 42.33,
+    "mult_asm: mult16x8_q8 per op": 27.16,
+    "mult_asm: ISR simulation per sample": 132.09,
+    "datalog: isqrt avg": 414,
+    "datalog: isqrt max": 420,
+    "datalog: sqrtScaled avg": 446,
+    "datalog: sqrtScaled max": 513,
+    "datalog: vrms avg": 568,
+    "datalog: vrms max": 652,
+    "datalog: watts avg": 156,
+    "datalog: watts max": 158,
+    "fastdivision: divu10 small per call": 41.02,
+    "fastdivision: divu10 medium per call": 42.02,
+    "fastdivision: divu10 large per call": 40.02,
+    "fastdivision: divmod10 small per call": 141.08,
+    "fastdivision: divmod10 large per call": 141.08,
+    "fastdivision: divu10(12345) per call": 41.01,
+    "fastdivision: divmod10(12345678) per call": 130.05
+   }
   }
  ]
 }
