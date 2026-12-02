@@ -19,3 +19,5 @@ input 4 1    # override pin released (active low)
 
 # ADMUX must change one ADC clock (128 cycles) or more after the conversion started
 expect admux_delay_min 128
+# The ISR must end within the 1664 cycles of one conversion
+expect isr_overruns 0
