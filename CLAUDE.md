@@ -69,4 +69,6 @@ no gcc and no simavr.
   the PR links to.
 - **Single-phase parity:** `Mk2_1phase_RFdatalog_temp` of PVRouter-1-phase derives from this
   firmware, with the same setting names, meaning and syntax; keep them aligned, and say in the PR
-  when a change is not ported (or not portable) to the other repository.
+  when a change is not ported (or not portable) to the other repository. The same goes for
+  everything else added here (skills in `.claude/`, scripts, CI, tools, docs): open the matching
+  PVRouter-1-phase PR in the same pass, adapted to its paths, and link the two PRs.
