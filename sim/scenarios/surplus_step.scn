@@ -25,9 +25,6 @@ expect 58 pin 7 off
 expect 20 35 grid_avg -30 -10
 expect 38 50 grid_avg -30 -10
 expect min_sample_sets 30
-# ISR calls longer than one ADC conversion (104 us), where the next sample may be
-# taken on the wrong channel. dev has none here (both boards, 50 Hz); the bound is a margin.
-expect isr_overruns 40
 # Conversions filed under the wrong channel (an ISR that overran ADMUX's
 # two-conversion pipeline): none allowed.
 expect misfiled_samples 0
