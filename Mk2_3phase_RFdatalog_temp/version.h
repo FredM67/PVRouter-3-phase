@@ -7,4 +7,4 @@
 #define COMMIT_HASH "e5b6e40d"
 #define BUILD_ENV "basic"
 
-#endif // VERSION_H
+#endif  // VERSION_H
