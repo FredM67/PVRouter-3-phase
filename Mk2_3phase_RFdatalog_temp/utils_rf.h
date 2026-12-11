@@ -3,7 +3,7 @@
  * @author Frédéric Metrich (frederic.metrich@live.fr)
  * @brief RF module support for RFM69
  * @version 2.0
- * @date 2026-11-21
+ * @date 2026-12-11
  *
  * @copyright Copyright (c) 2023-2026
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -20,6 +20,7 @@
 #include "config_rf.h"
 
 #include <RFM69.h>
+#include <RFM69registers.h>
 #include <SPI.h>
 
 inline constexpr bool RF_CHIP_PRESENT{ REMOTE_LOADS_PRESENT || RF_LOGGING_PRESENT };
@@ -29,6 +30,90 @@ namespace SharedRF
 {
 // Import RF configuration from config_rf.h
 using namespace RFConfig;
+
+/**
+ * @brief The RFM69 driver, with a send that cannot block the main loop
+ *
+ * @details The library's send() waits up to 1 s for a free channel, then waits with no
+ *          limit for the "mode ready" and "packet sent" flags: a module that stops
+ *          answering (loose wire, brown-out, fault) hangs the main loop there for good,
+ *          and with it the override pins, the relays, the dual tariff and the datalog.
+ *          sendBounded() sends the same frame, with a limit on each wait.
+ */
+class BoundedRFM69 : public RFM69
+{
+public:
+  using RFM69::RFM69;
+
+  /**
+   * @brief Send a frame without ACK, never blocking for more than a few tens of ms
+   * @param toAddress Node ID of the recipient
+   * @param buffer The payload
+   * @param bufferSize Its size in bytes (RF69_MAX_DATA_LEN at most)
+   * @return false when the module did not answer in time: the frame was not sent
+   *
+   * @details Runs in the main loop only. As the library's send(): the frame goes out
+   *          even if the channel was still busy at the end of the wait.
+   */
+  bool sendBounded(const uint8_t toAddress, const void* buffer, const uint8_t bufferSize)
+  {
+    writeReg(REG_PACKETCONFIG2, (readReg(REG_PACKETCONFIG2) & 0xFB) | RF_PACKET2_RXRESTART);  // avoid RX deadlocks
+
+    const uint16_t start{ now() };
+    while (!canSend() && static_cast< uint16_t >(now() - start) < CSMA_LIMIT_MS)
+    {
+      receiveDone();
+    }
+
+    setMode(RF69_MODE_STANDBY);  // receiver off while the FIFO is filled
+    if (!waitFor(REG_IRQFLAGS1, RF_IRQFLAGS1_MODEREADY, MODE_READY_LIMIT_MS))
+    {
+      return false;
+    }
+
+    select();
+    _spi->transfer(REG_FIFO | 0x80);
+    _spi->transfer(bufferSize + 3);
+    _spi->transfer(toAddress);
+    _spi->transfer(static_cast< uint8_t >(_address));
+    _spi->transfer(0x00);  // control byte: no ACK asked, none sent
+    for (uint8_t i = 0; i != bufferSize; ++i)
+    {
+      _spi->transfer(static_cast< const uint8_t* >(buffer)[i]);
+    }
+    unselect();
+
+    setMode(RF69_MODE_TX);
+    const bool sent{ waitFor(REG_IRQFLAGS2, RF_IRQFLAGS2_PACKETSENT, PACKET_SENT_LIMIT_MS) };
+    setMode(RF69_MODE_STANDBY);
+
+    return sent;
+  }
+
+private:
+  static constexpr uint8_t CSMA_LIMIT_MS{ 20 };        /**< wait for a free channel: one mains cycle at 50 Hz */
+  static constexpr uint8_t MODE_READY_LIMIT_MS{ 10 };  /**< a working module is ready within 1 ms */
+  static constexpr uint8_t PACKET_SENT_LIMIT_MS{ 50 }; /**< the longest frame (61 bytes) is on air for less than 11 ms */
+
+  static uint16_t now()
+  {
+    return static_cast< uint16_t >(millis());
+  }
+
+  /** @brief Wait for a flag of a status register, limitMs at most. */
+  bool waitFor(const uint8_t reg, const uint8_t flag, const uint8_t limitMs)
+  {
+    const uint16_t start{ now() };
+    while ((readReg(reg) & flag) == 0x00)
+    {
+      if (static_cast< uint16_t >(now() - start) > limitMs)
+      {
+        return false;
+      }
+    }
+    return true;
+  }
+};
 
 /**
  * @brief Accessor for the shared RFM69 instance
@@ -41,13 +126,26 @@ using namespace RFConfig;
  *          every build. As a function-local static it is only created if this function
  *          is actually called, so with `RF_CHIP_PRESENT == false` the linker drops it.
  */
-inline RFM69& radio()
+inline BoundedRFM69& radio()
 {
-  static RFM69 instance{ RF_CS_PIN, RF_IRQ_PIN, IS_RFM69HW };
+  static BoundedRFM69 instance{ RF_CS_PIN, RF_IRQ_PIN, IS_RFM69HW };
   return instance;
 }
 
 inline bool initialized{ false }; /**< Track initialization state */
+
+/**
+ * @brief Send a frame; a module that does not answer is marked as not initialized
+ * @details Nothing more is sent until sendResults() has brought the module up again
+ *          (it retries the initialization once per datalog period).
+ */
+inline void send(const uint8_t toAddress, const void* buffer, const uint8_t bufferSize)
+{
+  if (!radio().sendBounded(toAddress, buffer, bufferSize))
+  {
+    initialized = false;
+  }
+}
 }
 
 /**
@@ -103,7 +201,7 @@ inline void send_rf_data(const PayloadType& data)
     }
 
     // Send data to gateway without ACK (fire and forget for performance)
-    SharedRF::radio().send(SharedRF::GATEWAY_ID, (const void*)&data, sizeof(data), false);
+    SharedRF::send(SharedRF::GATEWAY_ID, &data, sizeof(data));
   }
 }
 
