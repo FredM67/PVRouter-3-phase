@@ -213,7 +213,7 @@ Plain text, one command per line, `#` starts a comment.
 | `rf_timeout <s>` | ideal receivers: link timeout (default 0.5 s) |
 | `rf_drop <t0> <t1> [<node>]` | frames sent in this window (to this node, or to all) are lost |
 | `rf_loss <percent> [<max>]` | share of frames lost at random, over the whole run; at most `<max>` in a row per node |
-| `rf_absent` | the router's RFM69 does not answer (missing, unpowered or badly wired: every SPI read gives 0) |
+| `rf_absent [<t0> <t1>]` | the router's RFM69 does not answer (missing, unpowered or badly wired: every SPI read gives 0), over the whole run or from t0 to t1 (a module that fails, then comes back with its registers as they were) |
 | `ds18b20 <pin> <°C> <ROM code>` | a DS18B20 on the 1-Wire bus of the pin, at that temperature; its ROM code in 8 hex bytes (`28 BE 41 6B 09 00 00 A4`). Until its first conversion, it holds the power-on value 85.00 °C |
 | `input <pin> <0\|1> [<t>]` | level of an input pin from time t on (default 0): the latest line at or before the current time wins; unconnected inputs read 1, like the pull-ups |
 | `at <t> <L1> <L2> <L3>` | surplus per phase in W (> 0 = export) at time t; linear in between, repeat a time for a step |
