@@ -3086,6 +3086,51 @@
     "fastdivision: divu10(12345) per call": 41.01,
     "fastdivision: divmod10(12345678) per call": 130.05
    }
+  },
+  {
+   "commit": "d536d5079ce657c84eb572e7204e9e132c87564f",
+   "date": "2026-12-11T17:09:06+01:00",
+   "message": "fix: an RFM69 that stops answering no longer hangs the main loop (#289)\n\n* fix: an RFM69 that stops answering no longer hangs the main loop\n\nThe library's send() waits up to 1 s for a free channel, then with no limit for\nthe \"mode ready\" and \"packet sent\" flags: a module that stops answering during\nthe run (loose wire, brown-out, fault) froze the main loop for good, and with it\nthe override pins, the relays, the dual tariff and the datalog.\n\nBoundedRFM69::sendBounded() (utils_rf.h) sends the same frame with a limit on\neach wait: 20 ms for a free channel, 10 ms for \"mode ready\", 50 ms for \"packet\nsent\". On a timeout the module is marked as not initialized: nothing more is\nsent until the retry of sendResults(), once per datalog period, has brought it\nup again. Used for the RF datalog and the remote loads.\n\nSimulator: 'rf_absent <t0> <t1>' makes the module silent over a window, and\nscenarios/rf/rf_fault.scn checks that the main loop keeps running meanwhile and\nthat the remote loads come back afterwards (it fails on dev). The ADC interrupt\nis untouched: same ISR average and max, same ADMUX delay as dev in check-rf and\ncheck-combo.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n\n* docs: CHANGELOG, the bounded RF send\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n\n* style: version.h as clang-format wants it, also when a build rewrites it\n\nThe version.h committed to dev on 2026-12-01 came from a build: its '#endif // VERSION_H' has\none space where clang-format puts two, and the formatting check fails on every PR that touches\nthe firmware. inject_sketch_name.py now writes the formatted line.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
+   "url": "https://github.com/FredM67/PVRouter-3-phase/commit/d536d5079ce657c84eb572e7204e9e132c87564f",
+   "sizes": {
+    "basic": {
+     "flash": 7972,
+     "ram": 414
+    },
+    "basic, remote loads": {
+     "flash": 12600,
+     "ram": 513
+    },
+    "basic, IoT": {
+     "flash": 7972,
+     "ram": 414
+    },
+    "basic, HumanReadable": {
+     "flash": 7844,
+     "ram": 396
+    }
+   },
+   "speed": {
+    "mult_asm: multS16x16_to32 per op": 44.58,
+    "mult_asm: multU16x16_to32 per op": 42.33,
+    "mult_asm: mult16x8_q8 per op": 27.16,
+    "mult_asm: ISR simulation per sample": 132.09,
+    "datalog: isqrt avg": 414,
+    "datalog: isqrt max": 420,
+    "datalog: sqrtScaled avg": 446,
+    "datalog: sqrtScaled max": 513,
+    "datalog: vrms avg": 568,
+    "datalog: vrms max": 652,
+    "datalog: watts avg": 156,
+    "datalog: watts max": 158,
+    "fastdivision: divu10 small per call": 41.02,
+    "fastdivision: divu10 medium per call": 42.02,
+    "fastdivision: divu10 large per call": 40.02,
+    "fastdivision: divmod10 small per call": 141.08,
+    "fastdivision: divmod10 large per call": 141.08,
+    "fastdivision: divu10(12345) per call": 41.01,
+    "fastdivision: divmod10(12345678) per call": 130.05
+   }
   }
  ]
 }
