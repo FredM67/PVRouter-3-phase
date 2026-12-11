@@ -119,6 +119,8 @@ const CASES = [
   ['err.remoteId', (m) => (m.loads[1] = remote(1)) && (m.loads[2] = remote(2)) && (m.rf.remoteIds[1] = 15)],
   ['warn.unitGap', (m) => (m.loads[2] = remote(2))],
   ['err.unitPin', (m) => (m.loads[2] = remote(1)) && (m.units[0].loadPins = [10])],
+  ['err.unitPin', (m) => (m.loads[2] = remote(1)) && (m.units[0].loadPins = [14])], // A0: analog input of the PCB
+  ['err.unitPin', (m) => (m.loads[2] = remote(1)) && (m.units[0].greenLed = 19)],
   ['err.unitDuplicate', (m) => (m.loads[2] = remote(1)) && (m.units[0].loadPins = [5])],
   [
     'err.maxLoads', // whatever the output
