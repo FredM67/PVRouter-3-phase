@@ -33,6 +33,8 @@ If you keep your own `config.h`, check these points:
   wires the module to D10 and D2, so they are no longer settings: they are in `utils_rf.h`, and
   the build refuses any other value. Delete both lines from your `config_rf.h`; while they are
   there, the build stops on *redefinition of 'constexpr const uint8_t RFConfig::RF_CS_PIN'* ([#290]).
+  The same goes for `RemoteLoadReceiver/config_rf.h`: its PCB wires the module to the same pins,
+  now in `receiver.cpp`.
 - **Motherboard:** add `inline constexpr PcbVersion PCB_VERSION{ PcbVersion::OLD };` after
   `#include "config_types.h"`, or `NEW` for the universal 3phaseDiverter board, then recalibrate
   if you choose `NEW`.

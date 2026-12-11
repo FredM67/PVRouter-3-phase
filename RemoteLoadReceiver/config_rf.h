@@ -43,10 +43,6 @@ inline constexpr uint8_t REMOTE_NODE_ID{ 15 }; /**< THIS unit's unique ID (MUST 
 
 // Hardware configuration
 inline constexpr bool IS_RFM69HW{ false }; /**< true for RFM69HW/HCW (high power), false for RFM69W/CW */
-
-// Pin configuration for RFM69 module (standard SPI pins)
-inline constexpr uint8_t RF_CS_PIN{ 10 }; /**< SPI Chip Select pin */
-inline constexpr uint8_t RF_IRQ_PIN{ 2 }; /**< Interrupt pin: 2 (INT0), or 3 (INT1) if no load uses it */
 }
 
 #endif  // CONFIG_RF_H
