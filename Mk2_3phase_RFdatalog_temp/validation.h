@@ -3,7 +3,7 @@
  * @author Frédéric Metrich (frederic.metrich@live.fr)
  * @brief Compile-time validations
  * @version 0.1
- * @date 2026-11-26
+ * @date 2026-12-11
  *
  * @copyright Copyright (c) 2023-2026
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -78,6 +78,11 @@ static_assert(!RELAY_DIVERSION | (relays.filterDelay() * 60 / DATALOG_PERIOD_IN_
 static_assert(!RELAY_DIVERSION | (relays.filterDelay() * 60 / DATALOG_PERIOD_IN_SECONDS <= UINT8_MAX), "******** RELAY_FILTER_DELAY too long for DATALOG_PERIOD_IN_SECONDS: the filter can span at most 255 datalog periods (21 minutes at 5 s) ! Please check your config.h ! ********");
 
 static_assert(NO_OF_DUMPLOADS > 0, "Number of dump loads must be greater than 0");
+// 9 of each at most, whatever the output type: the IoT frame numbers its lines with one digit,
+// D1 to D9, R1 to R9, T1 to T9 (teleinfo.h)
+static_assert(NO_OF_DUMPLOADS <= 9, "******** 9 dump loads at most. Please check your config.h ! ********");
+static_assert(!RELAY_DIVERSION || relays.size() <= 9, "******** 9 relays at most. Please check your config.h ! ********");
+static_assert(!TEMP_SENSOR_PRESENT || temperatureSensing.size() <= 9, "******** 9 temperature sensors at most. Please check your config.h ! ********");
 static_assert(iTemperatureThreshold > 0, "Temperature threshold must be greater than 0");
 static_assert(iTemperatureThreshold <= 100, "Temperature threshold must be lower than 100");
 

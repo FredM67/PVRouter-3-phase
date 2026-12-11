@@ -121,9 +121,9 @@ const CASES = [
   ['err.unitPin', (m) => (m.loads[2] = remote(1)) && (m.units[0].loadPins = [10])],
   ['err.unitDuplicate', (m) => (m.loads[2] = remote(1)) && (m.units[0].loadPins = [5])],
   [
-    'err.iotLoads',
+    'err.maxLoads', // whatever the output
     (m) => {
-      m.serialOutput = 'IoT';
+      m.serialOutput = 'JSON';
       m.loads = [2, 3, 4, 5, 6, 7, 8, 9, 11, 12].map((pin) => ({ type: 'local', pin }));
       m.priorities = m.loads.map((_, i) => i);
       m.overrides.enabled = false;

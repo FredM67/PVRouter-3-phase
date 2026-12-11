@@ -1,6 +1,6 @@
 ---
 name: new-setting
-description: Use when adding, renaming or changing the meaning of a user setting of the router firmware (anything in config.h, config_rf.h or calibration.h that users edit), or a new allowed value of an existing one, before writing the change.
+description: Use when adding, renaming or changing the meaning of a user setting of the router firmware (anything in config.h, config_rf.h or calibration.h that users edit), or a new allowed value of an existing one, or adding, removing or changing a check or a limit in validation.h, before writing the change.
 ---
 
 # Adding a user setting
@@ -33,12 +33,15 @@ Every step below has broken at least once when left out. Make one todo per line 
 5. **Firmware build**: `pio run -e basic` stays warning-free, and the flash/RAM change is
    noted in the PR. If the setting touches what the ADC interrupt runs, stop and follow the
    `isr-change` skill.
-6. **Configurator** (`configurator/`), the same setting with the same name and limits:
+6. **Configurator** (`configurator/`), the same setting with the same name and limits. It must
+   always match exactly what the firmware accepts, no stricter and no looser; this step also
+   applies when only a check or a limit of `validation.h` changes, with no new setting:
    - `model.js`: the field and its default (the same as `config.h`);
    - `generate.js`: written into `config.h` exactly as a user would write it;
    - `validate.js`: the same checks as `validation.h`, same limits, so the page refuses what
      the compiler refuses;
-   - `i18n.js`: labels and help in every language; `app.js`: the input;
+   - `i18n.js`: labels and help in every language; `app.js`: the input, with the same
+     `min`/`max` as the check (limits live in `LIMITS` of `model.js`, not as numbers in `app.js`);
    - tests in `configurator/test/*.test.js` (`node --test configurator/test/*.test.js`), and a
      preset in `test/presets/` if no existing one exercises the setting
      (`bash configurator/test/compile-presets.sh` builds them all).
@@ -59,6 +62,7 @@ Every step below has broken at least once when left out. Make one todo per line 
 | Mistake | What it costs |
 |---|---|
 | A check in `validation.h` but none in `validate.js` | The configurator writes a `config.h` that does not build |
+| A limit changed in `validation.h` only | The configurator keeps the old rule: it refuses what builds, or offers what does not (the 9-load limit was IoT-only in `validate.js`, and the load field went to 12) |
 | A check with no compile-fail case | It can stop firing unnoticed; a case also catches a check that refuses good values |
 | A default in `model.js` that differs from `config.h` | A configurator user gets different behaviour from a manual user |
 | A renamed setting committed as `feat:` | Users' old `config.h` breaks with no warning in the changelog |

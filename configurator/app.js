@@ -355,8 +355,8 @@
         'loadCount',
         num(
           () => n,
-          (v) => M.resizeLoads(m, Math.max(1, Math.min(12, v || 1))),
-          { min: 1, max: 12 }
+          (v) => M.resizeLoads(m, Math.max(1, Math.min(M.LIMITS.MAX_LOADS, v || 1))),
+          { min: 1, max: M.LIMITS.MAX_LOADS }
         )
       ),
       rows,
@@ -393,8 +393,8 @@
               'relayCount',
               num(
                 () => r.list.length,
-                (v) => M.resizeRelays(m, Math.max(1, Math.min(M.LIMITS.MAX_IOT_RELAYS, v || 1))),
-                { min: 1, max: M.LIMITS.MAX_IOT_RELAYS }
+                (v) => M.resizeRelays(m, Math.max(1, Math.min(M.LIMITS.MAX_RELAYS, v || 1))),
+                { min: 1, max: M.LIMITS.MAX_RELAYS }
               )
             ),
             r.list.map((x, i) =>

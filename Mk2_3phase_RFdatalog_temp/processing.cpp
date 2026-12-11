@@ -3,7 +3,7 @@
  * @author Frédéric Metrich (frederic.metrich@live.fr)
  * @brief Implements the processing engine
  * @version 0.1
- * @date 2026-11-24
+ * @date 2026-12-11
  *
  * @copyright Copyright (c) 2021-2026
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -513,6 +513,9 @@ void processPolarity(const uint8_t phase, const uint16_t rawSample)
   // With left-aligned ADC and Q16.16 bias, simply subtract the integer part
   // rawSample is already left-aligned (16-bit), extract bias from Q16.16 (upper 16 bits)
   // Add 0.5 for the rounding, +32 when 10-bits left aligned `1<<(15-10)`
+  // No saturation: with a bias at mid-scale or below, the top codes of the ADC (1022, 1023) give
+  // more than INT16_MAX and wrap to a negative value. The inputs must stay below full scale: the
+  // board feeds 333 mV rms from the ZMPT, far from it (test_dc_offset_filter).
   i_sampleVminusDC[phase] = (rawSample | 32U) - i_DCoffset_V[phase];  // +0.5 for the rounding
 
   polarityOfMostRecentSampleV[phase] = (i_sampleVminusDC[phase] > 0) ? Polarities::POSITIVE : Polarities::NEGATIVE;
@@ -540,6 +543,9 @@ void processCurrentRawSample(const uint8_t phase, const uint16_t rawSample)
   // remove most of the DC offset from the current sample.
   // Use the voltage bias, it's most likely more accurate than the default mid-range.
   // Add 0.5 for the rounding, +32 when 10-bits left aligned `1<<(15-10)`
+  // No saturation, as for the voltage (processPolarity()): a current that reaches the top of the
+  // ADC wraps to a negative sample. 333 mV CTs stay far from it; with current-output CTs, choose
+  // the burden so that the largest peak current stays below full scale.
   int16_t sampleIminusDC = (rawSample | 32U) - i_DCoffset_V[phase];
 
   // extra filtering to offset the HPF effect of CTx
