@@ -250,6 +250,12 @@ valid load maps ([#160]).
 - **`rf` build** failed on a missing library ([#154]).
 - **`RemoteLoadReceiver`:** a hang could leave a load stuck ON (now a 1 s hardware watchdog), the
   status LED kept blinking on a hung board, and malformed frames were not rejected ([#177]).
+- **RF module that stops answering:** a send no longer waits for ever. The library waits with no
+  limit for the module's "mode ready" and "packet sent" flags: an RFM69 failing during the run
+  (loose wire, brown-out) froze the main loop, and with it the override pins, the relays, the dual
+  tariff and the datalog. Each wait now has a limit (20 ms for a free channel instead of 1 s, 10 ms
+  and 50 ms for the flags); after a timeout nothing is sent until the module has been initialized
+  again, tried once per datalog period ([#289]).
 
 ### Performance
 
@@ -384,3 +390,4 @@ valid load maps ([#160]).
 [#241]: https://github.com/FredM67/PVRouter-3-phase/pull/241
 [#242]: https://github.com/FredM67/PVRouter-3-phase/pull/242
 [#259]: https://github.com/FredM67/PVRouter-3-phase/pull/259
+[#289]: https://github.com/FredM67/PVRouter-3-phase/pull/289
