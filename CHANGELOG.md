@@ -32,7 +32,7 @@ If you keep your own `config.h`, check these points:
 - **RFM69 pins (breaking):** `RF_CS_PIN` and `RF_IRQ_PIN` leave `config_rf.h`. The router PCB
   wires the module to D10 and D2, so they are no longer settings: they are in `utils_rf.h`, and
   the build refuses any other value. Delete both lines from your `config_rf.h`; while they are
-  there, the build stops on *redefinition of 'constexpr const uint8_t RFConfig::RF_CS_PIN'*.
+  there, the build stops on *redefinition of 'constexpr const uint8_t RFConfig::RF_CS_PIN'* ([#290]).
 - **Motherboard:** add `inline constexpr PcbVersion PCB_VERSION{ PcbVersion::OLD };` after
   `#include "config_types.h"`, or `NEW` for the universal 3phaseDiverter board, then recalibrate
   if you choose `NEW`.
@@ -406,3 +406,4 @@ valid load maps ([#160]).
 [#259]: https://github.com/FredM67/PVRouter-3-phase/pull/259
 [#288]: https://github.com/FredM67/PVRouter-3-phase/pull/288
 [#289]: https://github.com/FredM67/PVRouter-3-phase/pull/289
+[#290]: https://github.com/FredM67/PVRouter-3-phase/pull/290
