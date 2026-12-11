@@ -174,6 +174,8 @@ Functions</h2></td></tr>
 <tr class="separator:a6ac8c95fea0d385112f1ee5aa6d4b482"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae55363a1531796c3f85a781ef3e67ba5" id="r_ae55363a1531796c3f85a781ef3e67ba5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae55363a1531796c3f85a781ef3e67ba5">test_sqrtScaled_of_zero</a> (void)</td></tr>
 <tr class="separator:ae55363a1531796c3f85a781ef3e67ba5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a67861fe8ce7c9ac5885b8a933085753d" id="r_a67861fe8ce7c9ac5885b8a933085753d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67861fe8ce7c9ac5885b8a933085753d">test_total_watts_saturates_instead_of_wrapping</a> (void)</td></tr>
+<tr class="separator:a67861fe8ce7c9ac5885b8a933085753d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aea6e42e807a4b058b8203b454a476a21" id="r_aea6e42e807a4b058b8203b454a476a21"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aea6e42e807a4b058b8203b454a476a21">test_valid_voltage_calibration</a> (void)</td></tr>
 <tr class="separator:aea6e42e807a4b058b8203b454a476a21"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a01e17a2fc8513f2bc000122e1021fc21" id="r_a01e17a2fc8513f2bc000122e1021fc21"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a01e17a2fc8513f2bc000122e1021fc21">test_voltage_calibration_is_constexpr</a> (void)</td></tr>
@@ -274,7 +276,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>30 s at 50 Hz, 32 sample sets per cycle, summed as the ISR does (rounded, / 16), against the exact average (64-bit sum, here only); noise: pseudo-random, uniform over +-noise </p>
 
-<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00288">288</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00304">304</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -322,148 +324,152 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00399">399</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00415">415</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="native_2test__datalog__math_2test__main_8cpp_a3c04138a5bfe5d72780bb7e82a18e627_cgraph.png" border="0" usemap="#anative_2test__datalog__math_2test__main_8cpp_a3c04138a5bfe5d72780bb7e82a18e627_cgraph" alt=""/></div>
 <map name="anative_2test__datalog__math_2test__main_8cpp_a3c04138a5bfe5d72780bb7e82a18e627_cgraph" id="anative_2test__datalog__math_2test__main_8cpp_a3c04138a5bfe5d72780bb7e82a18e627_cgraph">
-<area shape="rect" title=" " alt="" coords="5,868,60,896"/>
+<area shape="rect" title=" " alt="" coords="5,894,60,921"/>
 <area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a48ca6b9e84f67a99af964a52633a4084" title=" " alt="" coords="619,30,781,92"/>
-<area shape="poly" title=" " alt="" coords="31,868,36,712,47,465,57,339,70,227,85,142,95,114,106,96,132,74,160,55,222,27,288,11,356,4,425,4,491,10,607,32,602,35,490,15,424,9,356,9,289,16,223,32,163,60,135,78,110,100,100,116,91,144,75,228,62,339,53,466,41,712,37,868"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a7b6c0ddd95cea905208bd66a651b40cc" title=" " alt="" coords="602,116,798,160"/>
-<area shape="poly" title=" " alt="" coords="31,868,36,719,48,484,58,364,70,258,86,178,95,151,106,135,141,115,189,103,249,97,316,95,458,103,589,119,585,122,458,109,316,101,249,102,190,108,143,120,109,139,100,153,91,179,75,259,63,365,53,484,41,719,37,868"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a1a95cf9cb6097b2aa13a7d4c13876d84" title="Every rounding boundary of every root: round(sqrt(x)) changes from r to r + 1 between r^2 + r and r^2..." alt="" coords="133,1210,279,1255"/>
-<area shape="poly" title=" " alt="" coords="35,894,46,960,61,1050,82,1138,95,1173,110,1196,122,1208,117,1209,106,1200,91,1175,77,1140,56,1051,41,961,35,899"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a62639b67fb026dc90d2b67c1e7f31129" title=" " alt="" coords="123,1279,288,1307"/>
-<area shape="poly" title=" " alt="" coords="35,894,43,973,56,1084,77,1194,92,1237,110,1266,113,1270,108,1271,106,1269,87,1239,72,1196,50,1085,38,973,35,899"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a596162fe63abc92ae448fdf35de07862" title="2 million values over the whole 32&#45;bit range, against sqrt() in double precision (exact here)." alt="" coords="133,1330,278,1375"/>
-<area shape="poly" title=" " alt="" coords="34,894,42,981,54,1107,63,1173,76,1233,91,1283,110,1316,123,1329,117,1330,106,1320,86,1285,71,1234,58,1174,49,1108,37,982,34,899"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a936de034d5bd89732f5f519af8aba799" title=" " alt="" coords="115,1141,297,1186"/>
-<area shape="poly" title=" " alt="" coords="34,894,39,941,49,1002,71,1069,88,1099,110,1127,113,1130,108,1132,106,1131,84,1102,67,1071,44,1003,34,941,34,899"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a1c461334033550878986251f956644ad" title=" " alt="" coords="356,713,526,758"/>
-<area shape="poly" title=" " alt="" coords="33,868,38,835,51,792,72,750,88,731,106,716,137,700,170,690,204,685,239,684,306,691,368,707,363,710,305,696,238,689,204,690,171,695,139,705,109,720,91,735,77,753,56,794,43,836,38,868"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a097542ea474ed61efe4b5e20fd533c98" title=" " alt="" coords="115,1586,297,1631"/>
-<area shape="poly" title=" " alt="" coords="35,894,44,1034,59,1250,81,1458,95,1532,110,1573,112,1576,106,1576,105,1575,90,1534,76,1459,54,1250,39,1035,34,899"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#adaa8d92c6fe90650f91ec8cb63ae0525" title=" " alt="" coords="119,1501,293,1562"/>
-<area shape="poly" title=" " alt="" coords="34,894,38,1008,48,1182,57,1274,70,1360,87,1431,98,1459,110,1481,117,1490,111,1490,105,1484,93,1461,82,1433,64,1361,51,1275,42,1183,33,1008,34,899"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#aa9ab6b198801ea57a5371176e2db30c7" title=" " alt="" coords="124,234,288,296"/>
-<area shape="poly" title=" " alt="" coords="31,868,33,760,42,592,51,504,64,422,82,354,93,327,105,306,114,299,112,304,110,309,98,329,87,356,70,423,57,505,48,593,38,760,36,868"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a48fe2616c6656beb8140ceab05814b20" title=" " alt="" coords="113,149,299,210"/>
-<area shape="poly" title=" " alt="" coords="31,868,31,746,38,553,46,451,60,356,79,276,91,245,105,221,109,219,107,224,110,224,96,247,84,278,65,357,52,451,43,553,36,746,36,868"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a6ac8c95fea0d385112f1ee5aa6d4b482" title=" " alt="" coords="617,1437,783,1482"/>
-<area shape="poly" title=" " alt="" coords="33,893,35,1002,42,1165,51,1250,64,1327,83,1389,96,1412,109,1429,144,1449,194,1463,256,1472,325,1476,471,1475,604,1468,599,1470,472,1480,325,1482,255,1477,193,1469,142,1454,106,1433,91,1415,79,1391,59,1328,45,1250,37,1165,30,1002,33,899"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#ae55363a1531796c3f85a781ef3e67ba5" title=" " alt="" coords="612,1378,788,1405"/>
-<area shape="poly" title=" " alt="" coords="34,894,37,996,44,1145,53,1222,66,1293,85,1349,96,1370,109,1385,144,1404,193,1416,254,1423,322,1424,467,1417,599,1405,594,1407,467,1422,323,1429,254,1428,192,1421,142,1409,106,1389,92,1373,80,1351,61,1294,48,1223,39,1146,31,996,33,899"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#aea6e42e807a4b058b8203b454a476a21" title=" " alt="" coords="135,1072,276,1116"/>
-<area shape="poly" title=" " alt="" coords="36,894,46,927,60,969,80,1012,110,1051,124,1063,119,1065,106,1055,76,1015,55,971,41,929,37,899"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a01e17a2fc8513f2bc000122e1021fc21" title=" " alt="" coords="352,902,530,947"/>
-<area shape="poly" title=" " alt="" coords="59,882,338,912,335,916,61,887"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#ad615f0fd21c9a28543ca5b7ac0c42280" title=" " alt="" coords="364,851,518,879"/>
-<area shape="poly" title=" " alt="" coords="59,879,351,866,348,871,61,883"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#ad04da3b136338e85aaf517de4bce1c3c" title=" " alt="" coords="113,1656,298,1700"/>
-<area shape="poly" title=" " alt="" coords="34,893,43,1045,57,1283,79,1514,94,1597,101,1625,110,1642,112,1646,106,1645,105,1645,97,1627,88,1598,74,1515,52,1284,38,1046,34,899"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#ad30fa6b75976b4414fe06c2b879385b8" title=" " alt="" coords="117,730,294,775"/>
-<area shape="poly" title=" " alt="" coords="39,867,65,827,84,804,106,785,116,781,113,785,109,790,88,808,70,830,44,869"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a22f10cd5da84e299cd5f9888b7ffe933" title=" " alt="" coords="117,800,295,844"/>
-<area shape="poly" title=" " alt="" coords="58,871,126,848,123,852,62,875"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a51023150d9622eab57e3ea3cc9ce3d24" title=" " alt="" coords="370,1023,512,1051"/>
-<area shape="poly" title=" " alt="" coords="41,894,70,931,88,951,109,966,169,995,234,1014,298,1026,357,1033,353,1036,297,1031,233,1019,168,1000,106,971,84,955,66,935,42,899"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#af9b5108c4d1521ec80c69999e3f3cebd" title=" " alt="" coords="364,971,518,999"/>
-<area shape="poly" title=" " alt="" coords="59,893,109,913,233,946,351,970,346,973,232,951,107,918,62,898"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a578ea20110b03dfeaaa1650ede366523" title=" " alt="" coords="360,627,522,689"/>
-<area shape="poly" title=" " alt="" coords="32,868,35,830,46,778,68,725,85,701,106,681,133,664,162,652,224,637,287,633,347,638,343,641,287,639,225,642,164,657,135,669,109,686,89,705,73,728,51,780,41,830,37,868"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#ab5a7b02b8adb8d9557265033571b8146" title=" " alt="" coords="370,489,512,534"/>
-<area shape="poly" title=" " alt="" coords="33,867,41,807,56,723,77,641,91,609,106,587,123,574,148,563,211,544,284,529,357,519,353,523,285,534,212,549,150,568,126,579,110,591,95,611,83,643,61,724,46,808,38,868"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a52da7c35d23613031adcd8302d3d3d96" title=" " alt="" coords="112,320,300,364"/>
-<area shape="poly" title=" " alt="" coords="31,867,34,770,45,623,54,546,67,475,84,416,105,375,110,372,108,377,110,378,89,418,72,477,59,547,50,624,40,771,37,868"/>
+<area shape="poly" title=" " alt="" coords="31,893,35,733,47,478,56,348,69,232,85,144,95,114,106,96,132,74,160,55,221,27,288,11,356,4,425,4,490,10,607,32,602,35,490,15,424,9,356,9,289,16,223,32,163,60,135,78,110,100,99,117,90,145,74,233,61,348,52,479,41,734,37,893"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a7b6c0ddd95cea905208bd66a651b40cc" title=" " alt="" coords="602,116,798,161"/>
+<area shape="poly" title=" " alt="" coords="31,893,35,740,47,497,57,373,69,263,85,180,95,152,106,135,140,115,189,103,249,97,316,95,458,103,589,119,585,122,458,109,316,101,249,102,190,108,142,120,109,139,100,154,90,181,74,264,62,373,52,497,41,740,37,893"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a1a95cf9cb6097b2aa13a7d4c13876d84" title="Every rounding boundary of every root: round(sqrt(x)) changes from r to r + 1 between r^2 + r and r^2..." alt="" coords="133,1141,279,1186"/>
+<area shape="poly" title=" " alt="" coords="34,919,41,961,52,1016,74,1075,90,1103,110,1127,122,1138,117,1139,106,1131,86,1106,69,1078,47,1018,36,962,35,924"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a62639b67fb026dc90d2b67c1e7f31129" title=" " alt="" coords="123,1210,288,1237"/>
+<area shape="poly" title=" " alt="" coords="35,919,47,981,62,1064,83,1145,96,1176,110,1196,113,1200,108,1201,106,1200,91,1178,78,1146,56,1065,41,982,36,924"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a596162fe63abc92ae448fdf35de07862" title="2 million values over the whole 32&#45;bit range, against sqrt() in double precision (exact here)." alt="" coords="133,1261,278,1306"/>
+<area shape="poly" title=" " alt="" coords="35,919,45,990,59,1088,81,1184,94,1222,110,1247,122,1259,117,1260,106,1251,90,1224,76,1185,54,1089,40,991,35,924"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a936de034d5bd89732f5f519af8aba799" title=" " alt="" coords="115,1331,297,1375"/>
+<area shape="poly" title=" " alt="" coords="35,919,43,1002,55,1121,77,1239,92,1285,110,1317,112,1320,107,1321,105,1320,87,1287,72,1240,50,1122,37,1003,35,925"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a1c461334033550878986251f956644ad" title=" " alt="" coords="356,711,526,755"/>
+<area shape="poly" title=" " alt="" coords="32,893,36,856,47,807,69,756,85,734,106,716,136,700,169,689,203,683,238,682,305,689,367,704,363,707,304,694,237,687,203,689,170,694,139,704,109,720,89,738,73,759,52,808,41,857,37,894"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a097542ea474ed61efe4b5e20fd533c98" title=" " alt="" coords="115,1501,297,1546"/>
+<area shape="poly" title=" " alt="" coords="34,919,38,1030,47,1197,56,1285,69,1366,87,1434,98,1460,110,1481,119,1491,114,1492,106,1484,93,1463,82,1436,64,1368,51,1286,42,1197,33,1030,34,924"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#adaa8d92c6fe90650f91ec8cb63ae0525" title=" " alt="" coords="119,1570,293,1632"/>
+<area shape="poly" title=" " alt="" coords="34,919,36,1043,44,1232,52,1333,66,1426,85,1503,96,1533,110,1557,111,1558,105,1559,105,1560,92,1536,80,1505,60,1427,47,1333,38,1233,31,1043,34,925"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#aa9ab6b198801ea57a5371176e2db30c7" title=" " alt="" coords="124,149,288,210"/>
+<area shape="poly" title=" " alt="" coords="31,894,30,767,36,567,45,461,59,362,78,279,91,246,105,221,114,214,112,219,110,224,96,248,83,280,64,363,50,461,42,567,35,768,36,894"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a48fe2616c6656beb8140ceab05814b20" title=" " alt="" coords="113,234,299,296"/>
+<area shape="poly" title=" " alt="" coords="31,893,32,781,41,606,50,514,63,428,81,356,93,328,105,306,109,305,107,310,110,309,97,330,86,358,68,429,55,514,46,606,38,781,36,893"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a6ac8c95fea0d385112f1ee5aa6d4b482" title=" " alt="" coords="617,1436,783,1481"/>
+<area shape="poly" title=" " alt="" coords="34,919,36,1024,44,1179,52,1259,66,1332,85,1391,96,1414,109,1429,144,1449,194,1463,256,1472,325,1476,471,1474,604,1467,599,1469,472,1479,325,1481,255,1477,193,1469,142,1454,106,1434,92,1416,80,1394,61,1334,47,1260,38,1179,31,1024,33,925"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#ae55363a1531796c3f85a781ef3e67ba5" title=" " alt="" coords="612,1376,788,1404"/>
+<area shape="poly" title=" " alt="" coords="34,919,37,1016,46,1158,55,1231,68,1298,86,1351,97,1371,109,1385,144,1404,193,1416,254,1422,322,1424,466,1416,599,1404,594,1406,467,1422,322,1429,254,1428,192,1421,142,1409,106,1390,93,1374,81,1354,63,1299,50,1232,41,1159,32,1017,34,924"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a67861fe8ce7c9ac5885b8a933085753d" title=" " alt="" coords="109,1656,303,1701"/>
+<area shape="poly" title=" " alt="" coords="34,919,44,1067,58,1296,80,1519,94,1599,102,1626,110,1642,112,1645,106,1645,105,1645,97,1628,89,1600,75,1520,52,1297,38,1067,34,924"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#aea6e42e807a4b058b8203b454a476a21" title=" " alt="" coords="135,1072,276,1117"/>
+<area shape="poly" title=" " alt="" coords="37,919,63,983,83,1019,110,1051,124,1063,119,1065,106,1055,79,1022,58,985,38,925"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a01e17a2fc8513f2bc000122e1021fc21" title=" " alt="" coords="352,849,530,894"/>
+<area shape="poly" title=" " alt="" coords="58,903,107,898,338,879,335,883,108,904,62,907"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#ad615f0fd21c9a28543ca5b7ac0c42280" title=" " alt="" coords="364,918,518,945"/>
+<area shape="poly" title=" " alt="" coords="59,907,351,924,347,928,61,911"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#ad04da3b136338e85aaf517de4bce1c3c" title=" " alt="" coords="113,1725,298,1770"/>
+<area shape="poly" title=" " alt="" coords="34,919,42,1079,56,1331,66,1460,78,1576,93,1664,101,1693,110,1711,112,1715,106,1714,105,1714,96,1695,88,1665,73,1576,60,1461,50,1331,37,1079,34,924"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#ad30fa6b75976b4414fe06c2b879385b8" title=" " alt="" coords="117,731,294,775"/>
+<area shape="poly" title=" " alt="" coords="36,892,61,841,81,811,106,786,114,781,112,786,109,790,85,814,66,843,42,894"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a22f10cd5da84e299cd5f9888b7ffe933" title=" " alt="" coords="117,800,295,845"/>
+<area shape="poly" title=" " alt="" coords="54,892,106,861,135,849,132,853,109,866,58,895"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a51023150d9622eab57e3ea3cc9ce3d24" title=" " alt="" coords="370,1022,512,1049"/>
+<area shape="poly" title=" " alt="" coords="46,919,75,944,109,966,171,991,235,1008,298,1020,357,1029,352,1031,297,1025,234,1013,169,996,106,971,71,948,47,924"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#af9b5108c4d1521ec80c69999e3f3cebd" title=" " alt="" coords="364,970,518,997"/>
+<area shape="poly" title=" " alt="" coords="59,914,108,926,234,951,350,970,346,973,233,956,107,931,62,918"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a578ea20110b03dfeaaa1650ede366523" title=" " alt="" coords="360,625,522,686"/>
+<area shape="poly" title=" " alt="" coords="31,893,33,851,43,792,52,761,65,731,83,703,106,680,133,663,162,649,224,634,287,631,347,635,343,639,287,636,224,640,163,654,135,667,109,684,87,707,70,733,57,763,48,793,38,851,36,894"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#ab5a7b02b8adb8d9557265033571b8146" title=" " alt="" coords="370,487,512,531"/>
+<area shape="poly" title=" " alt="" coords="32,893,40,828,54,736,76,645,90,610,106,586,123,573,148,561,211,542,284,527,357,517,353,521,285,532,212,547,149,566,126,577,110,589,94,612,81,647,59,737,45,829,38,894"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a52da7c35d23613031adcd8302d3d3d96" title=" " alt="" coords="112,320,300,365"/>
+<area shape="poly" title=" " alt="" coords="31,893,34,792,43,637,52,556,65,481,83,419,105,375,110,373,108,378,110,378,88,421,71,482,58,557,49,638,39,792,37,893"/>
 <area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#ad1d9ca0e83f814162007f1bb6e6774c2" title=" " alt="" coords="108,389,304,434"/>
-<area shape="poly" title=" " alt="" coords="32,868,37,783,49,656,58,590,71,530,86,479,105,445,111,442,108,446,110,448,91,482,76,531,63,591,54,657,42,783,37,868"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#ab91d88e52653d6cc84fc0bec8f5e5ffe" title=" " alt="" coords="111,458,300,503"/>
-<area shape="poly" title=" " alt="" coords="32,867,40,796,54,692,76,590,89,549,106,520,118,510,116,515,110,524,94,551,81,591,59,693,45,796,38,868"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a25f4c01ffcf91fb7c58c5ce958fed656" title=" " alt="" coords="362,558,520,603"/>
-<area shape="poly" title=" " alt="" coords="31,868,33,823,42,761,51,728,64,695,82,665,106,639,132,619,161,603,223,582,287,572,349,571,345,575,288,578,224,588,163,608,135,624,109,643,87,668,69,697,56,729,47,762,38,824,36,868"/>
+<area shape="poly" title=" " alt="" coords="32,893,36,804,47,670,57,600,69,535,85,482,105,445,111,442,108,447,110,448,90,484,74,537,62,601,52,670,41,804,37,893"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#ab91d88e52653d6cc84fc0bec8f5e5ffe" title=" " alt="" coords="111,459,300,503"/>
+<area shape="poly" title=" " alt="" coords="32,893,39,817,52,706,74,596,89,552,106,521,118,510,116,515,110,524,93,554,79,597,58,707,44,818,37,894"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a25f4c01ffcf91fb7c58c5ce958fed656" title=" " alt="" coords="362,556,520,601"/>
+<area shape="poly" title=" " alt="" coords="30,893,31,844,39,775,48,738,61,701,80,667,106,638,132,617,161,601,223,580,287,570,349,569,345,572,288,575,224,585,163,606,135,622,110,641,85,670,66,703,53,739,44,776,36,845,36,893"/>
 <area shape="rect" href="namespaceDatalog.html#ae6899e75179f0cbe5f4bfbbf4de61a45" title="The average power of a datalog period, back at the x1 scale of V_ADC x I_ADC." alt="" coords="870,155,1043,183"/>
 <area shape="poly" title=" " alt="" coords="780,85,823,101,917,146,912,148,821,106,782,90"/>
-<area shape="poly" title=" " alt="" coords="797,147,856,155,852,158,800,152"/>
-<area shape="rect" href="namespaceDatalog.html#a5c242aed104cfb700b6fc57675ae10b9" title="Integer square root, rounded to the nearest integer." alt="" coords="386,1279,496,1307"/>
-<area shape="poly" title=" " alt="" coords="279,1249,374,1274,369,1276,280,1254"/>
-<area shape="rect" href="namespaceDatalog.html#a2c37cce8c19e81c1cb2f1f7e95237446" title="Square root, rounded to the nearest integer, of the value or of the value normalised." alt="" coords="1091,1335,1245,1363"/>
-<area shape="poly" title=" " alt="" coords="496,1294,1077,1340,1074,1344,496,1300"/>
-<area shape="poly" title=" " alt="" coords="288,1290,373,1291,368,1294,290,1295"/>
-<area shape="poly" title=" " alt="" coords="278,1332,373,1309,369,1312,280,1337"/>
-<area shape="poly" title=" " alt="" coords="277,1184,305,1196,363,1231,413,1268,408,1269,360,1235,303,1200,279,1189"/>
-<area shape="rect" href="namespaceEnergy.html#a3d00254b7d0089c630b2f863f97a7abe" title="Largest shift that keeps every calibration value within 16 bits." alt="" coords="871,708,1042,736"/>
-<area shape="poly" title=" " alt="" coords="525,731,857,723,853,726,527,736"/>
-<area shape="rect" href="namespaceDatalog.html#a7704334869b4be2aef18346b7c201ce5" title="The power calibration in fixed point, for watts(), built at compile time." alt="" coords="604,644,796,672"/>
-<area shape="poly" title=" " alt="" coords="517,710,638,675,634,679,520,715"/>
-<area shape="rect" href="namespaceEnergy.html#a44bfabeeca8fe61512b44b54519707f5" title="A calibration value as a 16&#45;bit fixed&#45;point constant." alt="" coords="896,760,1016,788"/>
-<area shape="poly" title=" " alt="" coords="525,739,883,767,878,770,527,744"/>
-<area shape="rect" href="namespaceEnergy.html#ab6b5951d040a1d99b3f1f1deecc2da77" title="Largest of the calibration values." alt="" coords="1102,722,1235,749"/>
-<area shape="poly" title=" " alt="" coords="1041,725,1089,729,1084,731,1043,730"/>
-<area shape="rect" href="namespaceEnergy.html#a8b5cc27275819b07610576e86d2f009b" title="Largest shift that keeps a value within 16 bits once scaled by 2^shift." alt="" coords="1108,824,1229,852"/>
-<area shape="poly" title=" " alt="" coords="1012,734,1044,746,1097,779,1142,814,1137,814,1094,783,1042,751,1013,739"/>
-<area shape="poly" title=" " alt="" coords="758,670,886,703,881,705,759,675"/>
-<area shape="poly" title=" " alt="" coords="725,670,791,706,871,745,892,754,886,755,869,750,788,711,726,675"/>
-<area shape="rect" href="namespaceDatalog.html#ad98710f158fff6d1719707c86249c754" title="The shift by which the ISR scales the power down before adding it to the datalog sum." alt="" coords="366,1556,516,1584"/>
-<area shape="poly" title=" " alt="" coords="297,1591,354,1584,349,1586,298,1596"/>
-<area shape="poly" title=" " alt="" coords="293,1543,354,1555,348,1556,293,1548"/>
+<area shape="poly" title=" " alt="" coords="797,148,856,155,852,158,800,152"/>
+<area shape="rect" href="namespaceDatalog.html#a5c242aed104cfb700b6fc57675ae10b9" title="Integer square root, rounded to the nearest integer." alt="" coords="386,1270,496,1297"/>
+<area shape="poly" title=" " alt="" coords="276,1184,305,1196,361,1227,410,1260,405,1261,358,1231,303,1201,278,1189"/>
+<area shape="rect" href="namespaceDatalog.html#a2c37cce8c19e81c1cb2f1f7e95237446" title="Square root, rounded to the nearest integer, of the value or of the value normalised." alt="" coords="1091,1331,1245,1359"/>
+<area shape="poly" title=" " alt="" coords="496,1285,1077,1335,1074,1339,497,1291"/>
+<area shape="poly" title=" " alt="" coords="262,1235,374,1265,369,1267,264,1240"/>
+<area shape="poly" title=" " alt="" coords="278,1281,373,1282,369,1285,280,1286"/>
+<area shape="poly" title=" " alt="" coords="283,1328,379,1301,375,1304,285,1332"/>
+<area shape="rect" href="namespaceEnergy.html#a3d00254b7d0089c630b2f863f97a7abe" title="Largest shift that keeps every calibration value within 16 bits." alt="" coords="871,719,1042,747"/>
+<area shape="poly" title=" " alt="" coords="525,730,857,731,853,735,527,735"/>
+<area shape="rect" href="namespaceDatalog.html#a7704334869b4be2aef18346b7c201ce5" title="The power calibration in fixed point, for watts(), built at compile time." alt="" coords="604,642,796,669"/>
+<area shape="poly" title=" " alt="" coords="517,708,638,673,634,676,520,712"/>
+<area shape="rect" href="namespaceEnergy.html#a44bfabeeca8fe61512b44b54519707f5" title="A calibration value as a 16&#45;bit fixed&#45;point constant." alt="" coords="896,771,1016,799"/>
+<area shape="poly" title=" " alt="" coords="525,739,883,776,878,779,527,744"/>
+<area shape="rect" href="namespaceEnergy.html#ab6b5951d040a1d99b3f1f1deecc2da77" title="Largest of the calibration values." alt="" coords="1102,732,1235,760"/>
+<area shape="poly" title=" " alt="" coords="1041,736,1089,740,1084,742,1043,741"/>
+<area shape="rect" href="namespaceEnergy.html#a8b5cc27275819b07610576e86d2f009b" title="Largest shift that keeps a value within 16 bits once scaled by 2^shift." alt="" coords="1108,835,1229,863"/>
+<area shape="poly" title=" " alt="" coords="1012,745,1044,757,1097,789,1142,825,1137,825,1094,794,1042,762,1013,750"/>
+<area shape="poly" title=" " alt="" coords="748,667,896,713,891,715,749,672"/>
+<area shape="poly" title=" " alt="" coords="721,667,787,710,871,756,890,765,885,766,869,761,784,715,722,673"/>
+<area shape="rect" href="namespaceDatalog.html#ad98710f158fff6d1719707c86249c754" title="The shift by which the ISR scales the power down before adding it to the datalog sum." alt="" coords="366,1548,516,1576"/>
+<area shape="poly" title=" " alt="" coords="297,1536,354,1547,349,1548,298,1541"/>
+<area shape="poly" title=" " alt="" coords="292,1584,354,1576,349,1578,294,1589"/>
 <area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a55145aa9af9d0ed4fbb23d010171474d" title=" " alt="" coords="362,184,520,212"/>
-<area shape="poly" title=" " alt="" coords="286,240,377,215,373,219,290,244"/>
+<area shape="poly" title=" " alt="" coords="286,184,349,189,345,192,289,188"/>
 <area shape="poly" title=" " alt="" coords="519,191,856,173,852,176,522,196"/>
-<area shape="poly" title=" " alt="" coords="298,185,349,189,345,192,301,189"/>
-<area shape="rect" href="namespaceDatalog.html#afd0552388cd9274ac59cb71b8d460df0" title="The square root of a mean square, with as many fractional bits as fit." alt="" coords="882,1363,1030,1391"/>
-<area shape="poly" title=" " alt="" coords="771,1434,899,1395,894,1397,772,1439"/>
-<area shape="poly" title=" " alt="" coords="1030,1364,1078,1360,1073,1362,1031,1370"/>
-<area shape="poly" title=" " alt="" coords="788,1384,869,1381,864,1382,789,1389"/>
+<area shape="poly" title=" " alt="" coords="298,237,377,215,374,219,301,240"/>
+<area shape="rect" href="namespaceDatalog.html#afd0552388cd9274ac59cb71b8d460df0" title="The square root of a mean square, with as many fractional bits as fit." alt="" coords="882,1359,1030,1387"/>
+<area shape="poly" title=" " alt="" coords="769,1433,900,1391,895,1393,771,1438"/>
+<area shape="poly" title=" " alt="" coords="1030,1360,1078,1356,1073,1358,1031,1366"/>
+<area shape="poly" title=" " alt="" coords="788,1382,869,1378,864,1380,789,1387"/>
+<area shape="rect" href="namespaceDatalog.html#abb5d03e3acd9e07697ac74b2aa515c26" title="The sum of two powers in watts, saturated as watts() is." alt="" coords="358,1664,525,1692"/>
+<area shape="poly" title=" " alt="" coords="303,1676,344,1678,339,1679,304,1681"/>
 <area shape="rect" href="namespaceDatalog.html#a976dddd63a52b0e01e42b764fb416928" title="Check that the voltage calibration values can be represented." alt="" coords="578,1050,822,1077"/>
 <area shape="poly" title=" " alt="" coords="276,1087,564,1070,561,1074,278,1092"/>
-<area shape="rect" href="namespaceDatalog.html#a1dc0bffd09a9dedb477b5ca807afdb7e" title="Largest shift that keeps every (factor x calibration value) within 16 bits." alt="" coords="877,838,1036,865"/>
-<area shape="poly" title=" " alt="" coords="745,1047,783,1030,820,1008,868,954,933,879,936,875,872,957,823,1012,786,1035,748,1051"/>
-<area shape="poly" title=" " alt="" coords="982,835,1130,755,1126,759,985,839"/>
-<area shape="poly" title=" " alt="" coords="1035,844,1094,842,1090,844,1037,849"/>
-<area shape="rect" href="namespaceDatalog.html#a05836e3079ae85aebb1cf019c3fe4d4c" title="The voltage calibration in fixed point, for vrms(), built at compile time." alt="" coords="600,862,800,889"/>
-<area shape="poly" title=" " alt="" coords="529,905,611,891,606,894,532,910"/>
-<area shape="poly" title=" " alt="" coords="781,859,821,846,864,825,921,794,916,798,866,829,823,851,783,863"/>
-<area shape="poly" title=" " alt="" coords="799,864,864,859,859,861,802,868"/>
-<area shape="poly" title=" " alt="" coords="517,865,586,869,582,872,519,870"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a27596db0488e6b5a1e7e0d16a03a3d33" title="The float arithmetic being replaced, in hundredths of a volt (x4 for long periods)." alt="" coords="641,810,759,837"/>
-<area shape="poly" title=" " alt="" coords="517,850,628,834,624,837,520,855"/>
-<area shape="rect" href="namespaceDatalog.html#af8ed1ad7ceb8ed44e3efa7b6353327a8" title="The RMS voltage of a phase." alt="" coords="643,971,757,999"/>
-<area shape="poly" title=" " alt="" coords="499,877,531,888,605,924,667,962,662,963,602,928,529,893,501,882"/>
-<area shape="poly" title=" " alt="" coords="756,996,792,1013,824,1036,854,1073,880,1114,901,1158,918,1202,941,1284,953,1349,949,1346,936,1286,913,1204,896,1160,875,1117,850,1076,820,1040,790,1017,757,1002"/>
-<area shape="rect" href="group__TimeCritical.html#ga1c7cf312d47fe59d0ca5be3844bd9320" title="Optimized 16×16→32 unsigned multiplication with assembly." alt="" coords="888,971,1025,999"/>
-<area shape="poly" title=" " alt="" coords="756,982,874,984,870,986,758,987"/>
-<area shape="rect" href="namespaceDatalog.html#a0034ed8f35f1cd9b05161e370ac4d6ca" title="Scaling of the datalog voltage, Vrms_L_x100." alt="" coords="365,1664,517,1692"/>
-<area shape="poly" title=" " alt="" coords="299,1675,352,1678,347,1678,299,1681"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#ae9d50cea49541d6a3b6d566e8e34dd54" title="Largest error of vrms() against the reference, from 0 to the largest ADC voltage, beyond what the 16&#45;..." alt="" coords="380,799,502,827"/>
-<area shape="poly" title=" " alt="" coords="294,773,371,793,367,796,296,778"/>
-<area shape="poly" title=" " alt="" coords="494,825,579,846,619,857,614,859,578,851,495,830"/>
-<area shape="poly" title=" " alt="" coords="501,813,628,819,623,822,504,818"/>
-<area shape="poly" title=" " alt="" coords="502,823,532,837,548,852,558,867,566,882,580,899,621,932,663,962,658,963,618,937,576,903,562,885,553,870,544,856,529,842,504,828"/>
-<area shape="poly" title=" " alt="" coords="294,816,367,814,363,817,297,821"/>
-<area shape="poly" title=" " alt="" coords="503,1020,529,1008,544,996,553,985,576,957,619,924,664,896,660,900,623,928,580,961,557,988,548,1000,532,1012,506,1024"/>
-<area shape="poly" title=" " alt="" coords="511,1020,630,998,626,1001,514,1025"/>
-<area shape="poly" title=" " alt="" coords="497,968,529,957,599,926,662,895,658,899,601,931,531,962,500,972"/>
-<area shape="poly" title=" " alt="" coords="518,982,630,983,625,986,520,987"/>
-<area shape="poly" title=" " alt="" coords="521,656,591,657,587,660,524,660"/>
-<area shape="rect" href="namespaceDatalog.html#a47c7340a7476be8d077ce05dc1043aaf" title="The average power of a phase, in watts." alt="" coords="642,498,758,525"/>
-<area shape="poly" title=" " alt="" coords="507,625,529,613,666,532,663,536,532,618,511,628"/>
-<area shape="poly" title=" " alt="" coords="757,503,791,493,820,475,849,444,874,408,895,370,912,331,936,256,950,201,952,196,941,258,917,333,900,373,879,411,854,447,823,479,793,498,760,508"/>
-<area shape="rect" href="group__TimeCritical.html#gabc318f6984145cb3265035f62e21c4d8" title="Optimized 24×16→40 unsigned multiplication, returning bits 8..39." alt="" coords="874,498,1038,525"/>
-<area shape="poly" title=" " alt="" coords="757,509,861,510,856,513,759,514"/>
-<area shape="poly" title=" " alt="" coords="504,532,532,544,607,589,670,634,665,635,604,593,529,548,506,537"/>
-<area shape="poly" title=" " alt="" coords="511,509,628,510,624,513,514,514"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a5b095c845a7e0e82675725fbf0dbcdeb" title="Largest error of watts() against the reference, over the full input range, beyond what the 16&#45;bit cal..." alt="" coords="378,438,504,465"/>
-<area shape="poly" title=" " alt="" coords="274,363,305,374,406,428,401,431,303,379,277,367"/>
-<area shape="poly" title=" " alt="" coords="503,461,532,475,549,489,559,503,580,535,675,633,670,634,576,538,554,506,545,492,529,479,505,466"/>
-<area shape="poly" title=" " alt="" coords="503,463,629,493,624,496,505,468"/>
-<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a5051172495ce28cb0d7a4ef8a8d07c27" title="The float arithmetic being replaced, in watts (import = +ve)." alt="" coords="640,438,760,465"/>
-<area shape="poly" title=" " alt="" coords="503,449,626,450,622,453,505,454"/>
-<area shape="poly" title=" " alt="" coords="303,426,366,437,361,440,306,430"/>
-<area shape="poly" title=" " alt="" coords="299,467,365,459,361,463,303,471"/>
-<area shape="poly" title=" " alt="" coords="518,601,639,638,634,640,520,606"/>
-<area shape="poly" title=" " alt="" coords="519,558,633,528,629,532,522,562"/>
+<area shape="rect" href="namespaceDatalog.html#a1dc0bffd09a9dedb477b5ca807afdb7e" title="Largest shift that keeps every (factor x calibration value) within 16 bits." alt="" coords="877,860,1036,888"/>
+<area shape="poly" title=" " alt="" coords="742,1047,781,1030,820,1007,845,983,868,956,928,901,931,897,872,960,849,987,823,1011,784,1034,744,1051"/>
+<area shape="poly" title=" " alt="" coords="980,858,1133,767,1129,770,983,862"/>
+<area shape="poly" title=" " alt="" coords="1035,862,1094,857,1090,859,1037,867"/>
+<area shape="rect" href="namespaceDatalog.html#a05836e3079ae85aebb1cf019c3fe4d4c" title="The voltage calibration in fixed point, for vrms(), built at compile time." alt="" coords="600,872,800,900"/>
+<area shape="poly" title=" " alt="" coords="530,874,587,878,582,881,532,879"/>
+<area shape="poly" title=" " alt="" coords="780,870,821,857,874,832,923,806,919,809,876,837,823,862,783,874"/>
+<area shape="poly" title=" " alt="" coords="799,879,864,877,859,880,802,884"/>
+<area shape="poly" title=" " alt="" coords="517,916,604,902,600,905,520,920"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a27596db0488e6b5a1e7e0d16a03a3d33" title="The float arithmetic being replaced, in hundredths of a volt (x4 for long periods)." alt="" coords="641,820,759,848"/>
+<area shape="poly" title=" " alt="" coords="505,915,529,904,543,893,552,882,562,870,577,859,628,842,624,845,580,863,565,874,556,885,547,897,532,908,508,919"/>
+<area shape="rect" href="namespaceDatalog.html#af8ed1ad7ceb8ed44e3efa7b6353327a8" title="The RMS voltage of a phase." alt="" coords="643,970,757,997"/>
+<area shape="poly" title=" " alt="" coords="513,943,630,968,626,970,515,949"/>
+<area shape="poly" title=" " alt="" coords="754,995,791,1012,824,1036,854,1073,879,1114,900,1157,917,1200,941,1281,953,1345,948,1343,936,1282,912,1202,895,1159,874,1116,849,1076,820,1040,789,1016,755,1000"/>
+<area shape="rect" href="group__TimeCritical.html#ga1c7cf312d47fe59d0ca5be3844bd9320" title="Optimized 16×16→32 unsigned multiplication with assembly." alt="" coords="888,970,1025,997"/>
+<area shape="poly" title=" " alt="" coords="756,981,874,982,870,985,758,986"/>
+<area shape="rect" href="namespaceDatalog.html#a0034ed8f35f1cd9b05161e370ac4d6ca" title="Scaling of the datalog voltage, Vrms_L_x100." alt="" coords="365,1734,517,1761"/>
+<area shape="poly" title=" " alt="" coords="299,1745,352,1747,347,1748,299,1750"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#ae9d50cea49541d6a3b6d566e8e34dd54" title="Largest error of vrms() against the reference, from 0 to the largest ADC voltage, beyond what the 16&#45;..." alt="" coords="380,798,502,825"/>
+<area shape="poly" title=" " alt="" coords="294,773,370,792,365,795,296,777"/>
+<area shape="poly" title=" " alt="" coords="497,824,531,834,579,857,609,867,604,869,577,862,529,839,499,829"/>
+<area shape="poly" title=" " alt="" coords="502,814,628,826,623,829,504,819"/>
+<area shape="poly" title=" " alt="" coords="502,820,532,835,549,853,558,872,566,890,580,910,616,938,655,962,650,963,613,942,576,913,561,893,553,874,545,856,529,839,504,825"/>
+<area shape="poly" title=" " alt="" coords="294,816,367,813,363,817,297,820"/>
+<area shape="poly" title=" " alt="" coords="503,1019,529,1007,544,995,553,983,562,970,577,956,616,928,659,906,655,909,619,933,580,960,566,974,557,986,547,999,532,1011,506,1023"/>
+<area shape="poly" title=" " alt="" coords="511,1019,630,996,626,999,514,1024"/>
+<area shape="poly" title=" " alt="" coords="492,967,529,954,655,905,651,908,531,959,495,971"/>
+<area shape="poly" title=" " alt="" coords="518,981,630,982,625,985,520,986"/>
+<area shape="poly" title=" " alt="" coords="521,653,591,654,587,657,524,658"/>
+<area shape="rect" href="namespaceDatalog.html#a47c7340a7476be8d077ce05dc1043aaf" title="The average power of a phase, in watts." alt="" coords="642,495,758,523"/>
+<area shape="poly" title=" " alt="" coords="507,622,529,611,666,529,663,533,532,615,511,626"/>
+<area shape="poly" title=" " alt="" coords="757,501,791,490,820,472,849,442,874,406,895,369,912,330,936,256,950,201,952,196,941,257,917,332,900,371,879,409,853,445,823,476,793,495,760,505"/>
+<area shape="rect" href="group__TimeCritical.html#gabc318f6984145cb3265035f62e21c4d8" title="Optimized 24×16→40 unsigned multiplication, returning bits 8..39." alt="" coords="874,495,1038,523"/>
+<area shape="poly" title=" " alt="" coords="757,506,861,507,856,510,759,511"/>
+<area shape="poly" title=" " alt="" coords="504,529,532,541,607,586,670,631,665,633,604,591,529,546,506,534"/>
+<area shape="poly" title=" " alt="" coords="511,507,628,507,624,510,514,511"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a5b095c845a7e0e82675725fbf0dbcdeb" title="Largest error of watts() against the reference, over the full input range, beyond what the 16&#45;bit cal..." alt="" coords="378,435,504,463"/>
+<area shape="poly" title=" " alt="" coords="274,363,305,374,405,426,400,428,303,379,276,367"/>
+<area shape="poly" title=" " alt="" coords="503,459,532,472,549,486,559,500,580,533,675,630,670,631,576,536,554,503,545,490,529,476,505,464"/>
+<area shape="poly" title=" " alt="" coords="503,461,629,491,624,493,505,466"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a5051172495ce28cb0d7a4ef8a8d07c27" title="The float arithmetic being replaced, in watts (import = +ve)." alt="" coords="640,435,760,463"/>
+<area shape="poly" title=" " alt="" coords="503,447,626,447,622,450,505,451"/>
+<area shape="poly" title=" " alt="" coords="303,425,366,435,361,438,306,429"/>
+<area shape="poly" title=" " alt="" coords="299,466,365,458,361,461,303,470"/>
+<area shape="poly" title=" " alt="" coords="518,599,639,636,634,638,520,604"/>
+<area shape="poly" title=" " alt="" coords="519,555,633,525,629,529,522,559"/>
 </map>
 </div>
 
@@ -633,7 +639,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00271">271</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00287">287</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -672,7 +678,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00264">264</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00280">280</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -928,7 +934,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00245">245</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00261">261</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -967,7 +973,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00257">257</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00273">273</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1006,7 +1012,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00305">305</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00321">321</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1047,7 +1053,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00319">319</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00335">335</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1155,6 +1161,45 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
+<a id="a67861fe8ce7c9ac5885b8a933085753d" name="a67861fe8ce7c9ac5885b8a933085753d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67861fe8ce7c9ac5885b8a933085753d">&#9670;&#160;</a></span>test_total_watts_saturates_instead_of_wrapping()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void test_total_watts_saturates_instead_of_wrapping </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00229">229</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="native_2test__datalog__math_2test__main_8cpp_a67861fe8ce7c9ac5885b8a933085753d_cgraph.png" border="0" usemap="#anative_2test__datalog__math_2test__main_8cpp_a67861fe8ce7c9ac5885b8a933085753d_cgraph" alt=""/></div>
+<map name="anative_2test__datalog__math_2test__main_8cpp_a67861fe8ce7c9ac5885b8a933085753d_cgraph" id="anative_2test__datalog__math_2test__main_8cpp_a67861fe8ce7c9ac5885b8a933085753d_cgraph">
+<area shape="rect" title=" " alt="" coords="5,5,200,50"/>
+<area shape="rect" href="namespaceDatalog.html#abb5d03e3acd9e07697ac74b2aa515c26" title="The sum of two powers in watts, saturated as watts() is." alt="" coords="248,14,415,42"/>
+<area shape="poly" title=" " alt="" coords="200,25,235,27,229,28,200,30"/>
+</map>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="native_2test__datalog__math_2test__main_8cpp_a67861fe8ce7c9ac5885b8a933085753d_icgraph.png" border="0" usemap="#anative_2test__datalog__math_2test__main_8cpp_a67861fe8ce7c9ac5885b8a933085753d_icgraph" alt=""/></div>
+<map name="anative_2test__datalog__math_2test__main_8cpp_a67861fe8ce7c9ac5885b8a933085753d_icgraph" id="anative_2test__datalog__math_2test__main_8cpp_a67861fe8ce7c9ac5885b8a933085753d_icgraph">
+<area shape="rect" title=" " alt="" coords="108,5,302,50"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,14,60,42"/>
+<area shape="poly" title=" " alt="" coords="90,29,60,30,60,25,95,27"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="aea6e42e807a4b058b8203b454a476a21" name="aea6e42e807a4b058b8203b454a476a21"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aea6e42e807a4b058b8203b454a476a21">&#9670;&#160;</a></span>test_valid_voltage_calibration()</h2>
 
@@ -1170,7 +1215,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00386">386</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00402">402</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1215,7 +1260,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00333">333</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00349">349</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1262,7 +1307,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00355">355</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00371">371</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1319,7 +1364,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00377">377</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00393">393</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1358,7 +1403,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00348">348</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00364">364</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1417,7 +1462,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00341">341</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00357">357</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1476,7 +1521,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00365">365</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00381">381</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1531,7 +1576,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00371">371</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00387">387</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1586,7 +1631,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00229">229</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html#l00245">245</a> of file <a class="el" href="native_2test__datalog__math_2test__main_8cpp_source.html">test_main.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

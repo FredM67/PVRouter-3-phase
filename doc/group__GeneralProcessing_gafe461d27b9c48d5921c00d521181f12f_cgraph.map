@@ -1,31 +1,31 @@
 <map id="loop" name="loop">
-<area shape="rect" id="Node000001" title="Main processor loop." alt="" coords="5,820,55,848"/>
-<area shape="rect" id="Node000002" href="$group__GeneralProcessing.html#ga143b5ab1cc611c04c761240ce5687fdd" title="Handles tasks that need to be executed every second." alt="" coords="141,337,310,365"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="29,819,32,763,42,677,63,579,80,529,100,482,120,450,144,420,195,373,193,378,148,424,125,453,105,484,85,531,69,580,47,678,37,763,34,820"/>
-<area shape="rect" id="Node000029" href="$namespaceSerialOutput.html#afd684610f3d410706ad307dcb113376a" title="Write as many steps as the transmit buffer can take, without waiting." alt="" coords="1535,464,1670,492"/>
-<area shape="poly" id="edge39_Node000001_Node000029" title=" " alt="" coords="32,819,54,753,74,713,101,677,191,591,233,560,275,536,321,519,371,507,428,501,495,499,1199,499,1370,494,1522,485,1517,487,1371,499,1199,504,495,504,429,506,372,513,322,524,278,541,236,565,194,595,105,681,78,716,59,755,37,820"/>
-<area shape="rect" id="Node000030" href="$remote__loads_8h.html#a211dca9dd78a03ea9ec6cdd620ad85bb" title="Process pending RF transmissions." alt="" coords="103,691,348,718"/>
-<area shape="poly" id="edge41_Node000001_Node000030" title=" " alt="" coords="51,818,191,725,189,730,55,821"/>
-<area shape="rect" id="Node000032" href="$group__TemperatureSensing.html#ga7db1cd9dbe3ce12b90dc41523338353b" title="Processes temperature data from DS18B20 sensors." alt="" coords="133,1027,318,1054"/>
-<area shape="poly" id="edge43_Node000001_Node000032" title=" " alt="" coords="37,845,64,897,83,927,105,955,144,989,186,1017,181,1019,140,993,101,958,78,930,60,900,37,851"/>
-<area shape="rect" id="Node000033" href="$group__TemperatureSensing.html#ga3a97244f1558e94cb1fe9d0190fea8af" title="Runs the 1&#45;Wire transaction of this mains cycle, if any." alt="" coords="397,1053,595,1081"/>
-<area shape="poly" id="edge45_Node000001_Node000033" title=" " alt="" coords="55,845,397,1038,420,1048,415,1049,395,1043,55,850"/>
-<area shape="rect" id="Node000034" href="$group__GeneralProcessing.html#gade56d6fce22a518b8feff1a150461f94" title="Prints or sends telemetry data logs based on the selected output format." alt="" coords="175,820,276,848"/>
-<area shape="poly" id="edge46_Node000001_Node000034" title=" " alt="" coords="53,832,161,832,158,836,56,836"/>
-<area shape="rect" id="Node000055" href="$group__GeneralProcessing.html#ga09f681954987d95f85831ca82365f987" title="Updates power and voltage data for all phases." alt="" coords="120,1207,331,1234"/>
-<area shape="poly" id="edge73_Node000001_Node000055" title=" " alt="" coords="34,845,58,941,78,1004,105,1065,127,1102,153,1137,202,1195,197,1196,149,1140,123,1105,100,1067,73,1006,53,943,34,851"/>
+<area shape="rect" id="Node000001" title="Main processor loop." alt="" coords="5,769,55,797"/>
+<area shape="rect" id="Node000002" href="$group__GeneralProcessing.html#ga143b5ab1cc611c04c761240ce5687fdd" title="Handles tasks that need to be executed every second." alt="" coords="141,333,310,361"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="30,769,35,720,46,647,67,563,82,522,100,482,121,449,145,418,196,369,194,374,149,422,125,452,105,484,87,524,72,565,52,648,40,720,35,769"/>
+<area shape="rect" id="Node000028" href="$namespaceSerialOutput.html#afd684610f3d410706ad307dcb113376a" title="Write as many steps as the transmit buffer can take, without waiting." alt="" coords="1535,464,1670,492"/>
+<area shape="poly" id="edge38_Node000001_Node000028" title=" " alt="" coords="31,769,39,739,52,701,72,661,101,627,150,586,195,555,238,533,281,517,326,507,375,502,495,499,1199,499,1370,494,1522,485,1517,487,1371,499,1199,504,495,504,376,507,327,512,282,522,240,537,197,560,153,590,105,630,77,664,57,703,44,740,37,769"/>
+<area shape="rect" id="Node000029" href="$remote__loads_8h.html#a211dca9dd78a03ea9ec6cdd620ad85bb" title="Process pending RF transmissions." alt="" coords="103,640,348,668"/>
+<area shape="poly" id="edge40_Node000001_Node000029" title=" " alt="" coords="51,767,191,674,189,679,55,770"/>
+<area shape="rect" id="Node000031" href="$group__TemperatureSensing.html#ga7db1cd9dbe3ce12b90dc41523338353b" title="Processes temperature data from DS18B20 sensors." alt="" coords="133,976,318,1004"/>
+<area shape="poly" id="edge42_Node000001_Node000031" title=" " alt="" coords="37,795,65,846,83,875,105,903,145,938,187,967,182,969,141,942,101,906,79,879,60,849,38,800"/>
+<area shape="rect" id="Node000032" href="$group__TemperatureSensing.html#ga3a97244f1558e94cb1fe9d0190fea8af" title="Runs the 1&#45;Wire transaction of this mains cycle, if any." alt="" coords="397,1003,595,1030"/>
+<area shape="poly" id="edge44_Node000001_Node000032" title=" " alt="" coords="55,794,397,987,420,997,415,998,395,992,55,799"/>
+<area shape="rect" id="Node000033" href="$group__GeneralProcessing.html#gade56d6fce22a518b8feff1a150461f94" title="Prints or sends telemetry data logs based on the selected output format." alt="" coords="175,769,276,797"/>
+<area shape="poly" id="edge45_Node000001_Node000033" title=" " alt="" coords="53,781,161,781,158,785,56,785"/>
+<area shape="rect" id="Node000054" href="$group__GeneralProcessing.html#ga09f681954987d95f85831ca82365f987" title="Updates power and voltage data for all phases." alt="" coords="120,1181,331,1209"/>
+<area shape="poly" id="edge72_Node000001_Node000054" title=" " alt="" coords="34,795,60,890,80,952,105,1014,129,1058,155,1100,205,1168,200,1169,151,1103,124,1060,100,1016,75,954,55,891,34,800"/>
 <area shape="rect" id="Node000003" href="$group__GeneralProcessing.html#ga138363324cdfb878a017c41a0d33bcf3" title="Gets the combined bitmasks of all active override pins and dual tariff forcing." alt="" coords="420,108,572,136"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="241,335,468,144,465,148,246,338"/>
-<area shape="rect" id="Node000010" href="$group__GeneralProcessing.html#ga4e06ff3a8f34e61a5a7029370755ffd1" title="Reads the diversion pin." alt="" coords="423,233,569,261"/>
-<area shape="poly" id="edge10_Node000002_Node000010" title=" " alt="" coords="252,335,317,304,395,271,423,264,419,268,397,276,319,308,256,339"/>
-<area shape="rect" id="Node000018" href="$group__GeneralProcessing.html#ga0f30f7b5a1d8e7d17f0fb30c81eb4c59" title="Tells whether the router is OFF." alt="" coords="449,285,543,313"/>
-<area shape="poly" id="edge19_Node000002_Node000018" title=" " alt="" coords="300,335,436,309,432,313,303,339"/>
-<area shape="rect" id="Node000019" href="$group__GeneralProcessing.html#ga6cceee9dcc5819acbee76f71dad833f7" title="Handles dual tariff state transitions and priority rotation during off&#45;peak periods." alt="" coords="412,337,581,365"/>
-<area shape="poly" id="edge22_Node000002_Node000019" title=" " alt="" coords="309,349,398,349,394,353,312,353"/>
-<area shape="rect" id="Node000024" href="$group__GeneralProcessing.html#ga74b56510aaa212ac90624173a857edaa" title="Handles load priority rotation." alt="" coords="415,389,577,417"/>
-<area shape="poly" id="edge31_Node000002_Node000024" title=" " alt="" coords="300,363,408,384,403,387,303,368"/>
-<area shape="rect" id="Node000027" href="$utils__pins_8h.html#aaec5db9d46ba784c4f16046e6deb6977" title="Toggle the specified pin." alt="" coords="455,539,537,566"/>
-<area shape="poly" id="edge37_Node000002_Node000027" title=" " alt="" coords="246,363,466,528,461,530,246,368"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="242,331,468,143,465,148,246,334"/>
+<area shape="rect" id="Node000010" href="$group__GeneralProcessing.html#ga4e06ff3a8f34e61a5a7029370755ffd1" title="Reads the diversion pin." alt="" coords="423,229,569,257"/>
+<area shape="poly" id="edge10_Node000002_Node000010" title=" " alt="" coords="252,331,317,300,395,267,423,260,419,264,397,272,319,304,256,335"/>
+<area shape="rect" id="Node000018" href="$group__GeneralProcessing.html#ga0f30f7b5a1d8e7d17f0fb30c81eb4c59" title="Tells whether the router is OFF." alt="" coords="449,281,543,309"/>
+<area shape="poly" id="edge19_Node000002_Node000018" title=" " alt="" coords="300,331,436,305,432,309,303,335"/>
+<area shape="rect" id="Node000019" href="$group__GeneralProcessing.html#ga6cceee9dcc5819acbee76f71dad833f7" title="Handles dual tariff state transitions and priority rotation during off&#45;peak periods." alt="" coords="412,333,581,361"/>
+<area shape="poly" id="edge22_Node000002_Node000019" title=" " alt="" coords="309,345,398,345,394,349,312,349"/>
+<area shape="rect" id="Node000024" href="$group__GeneralProcessing.html#ga74b56510aaa212ac90624173a857edaa" title="Handles load priority rotation." alt="" coords="415,385,577,413"/>
+<area shape="poly" id="edge31_Node000002_Node000024" title=" " alt="" coords="300,359,408,380,403,383,303,364"/>
+<area shape="rect" id="Node000027" href="$utils__pins_8h.html#adab45134ec081b1e227788ca7f613194" title="Toggle the specified pin." alt="" coords="455,437,537,465"/>
+<area shape="poly" id="edge37_Node000002_Node000027" title=" " alt="" coords="253,359,319,390,397,422,442,437,438,439,395,427,317,395,255,364"/>
 <area shape="rect" id="Node000004" href="$group__DualTariff.html#gaf02bde0d44c73c6a662d2adc64d17092" title="Calculates the dual tariff forcing bitmasks based on current conditions." alt="" coords="649,31,855,58"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="543,105,691,61,687,65,546,110"/>
 <area shape="rect" id="Node000007" href="$utils__pins_8h.html#a410a7bdd300104398ce91797bd936cdb" title="Get the Pin State." alt="" coords="939,83,1036,110"/>
@@ -40,9 +40,9 @@
 <area shape="rect" id="Node000008" href="$utils__bits_8h.html#abaa54130a12679d0dcc0e7578e0e4d37" title="Read the specified bit." alt="" coords="1160,83,1235,110"/>
 <area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="1035,94,1148,95,1143,98,1037,99"/>
 <area shape="rect" id="Node000011" href="$group__GeneralProcessing.html#gad44625fcec1a89332de1ca29930f28ea" title="Reads an active&#45;LOW input pin, and tells how it changed since the previous reading." alt="" coords="697,235,807,262"/>
-<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="568,245,684,247,680,250,571,250"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="568,242,684,246,680,249,571,247"/>
 <area shape="rect" id="Node000014" href="$debug_8h.html#a871eb50cafa9f77e93cf136b16b2b458" title="Print a status message and a line end, as Serial.println() does (human&#45;readable output only)." alt="" coords="1161,336,1234,364"/>
-<area shape="poly" id="edge15_Node000010_Node000014" title=" " alt="" coords="568,231,644,221,752,211,800,212,860,221,945,241,1027,270,1158,328,1153,329,1025,275,943,246,859,226,799,218,753,217,645,226,571,235"/>
+<area shape="poly" id="edge15_Node000010_Node000014" title=" " alt="" coords="568,229,644,221,752,212,800,212,860,221,945,241,1027,270,1158,328,1153,329,1025,275,943,246,859,226,800,218,753,217,645,226,571,234"/>
 <area shape="poly" id="edge12_Node000011_Node000007" title=" " alt="" coords="774,232,814,205,858,171,881,145,891,133,906,121,927,112,923,116,909,125,894,137,885,148,861,174,817,209,778,236"/>
 <area shape="rect" id="Node000012" href="$pin__edges_8h.html#ae55f9d06fac899adf213260bb8b44b1b" title="Gives the edges of a pin from its current level, and keeps that level for the next call." alt="" coords="931,135,1044,162"/>
 <area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="785,232,940,167,937,171,788,236"/>
@@ -54,12 +54,12 @@
 <area shape="poly" id="edge17_Node000015_Node000016" title=" " alt="" coords="1428,355,1533,383,1528,384,1429,360"/>
 <area shape="rect" id="Node000017" href="$namespaceSerialOutput.html#a60a79de5db3bb8e9787c5430b5eaafa5" title="Run the next step of the current output." alt="" coords="1736,427,1896,454"/>
 <area shape="poly" id="edge18_Node000016_Node000017" title=" " alt="" coords="1682,414,1723,423,1718,424,1683,419"/>
-<area shape="poly" id="edge20_Node000018_Node000011" title=" " alt="" coords="542,288,684,260,680,264,545,292"/>
-<area shape="poly" id="edge21_Node000018_Node000014" title=" " alt="" coords="543,298,769,307,917,316,1067,329,1148,341,1143,342,1067,334,917,321,769,312,545,303"/>
-<area shape="poly" id="edge29_Node000019_Node000011" title=" " alt="" coords="557,335,595,322,657,295,714,268,710,272,659,300,597,327,560,339"/>
-<area shape="poly" id="edge30_Node000019_Node000014" title=" " alt="" coords="581,348,1147,348,1143,352,582,354"/>
+<area shape="poly" id="edge20_Node000018_Node000011" title=" " alt="" coords="542,284,684,259,680,263,545,289"/>
+<area shape="poly" id="edge21_Node000018_Node000014" title=" " alt="" coords="543,294,769,304,917,314,1067,327,1148,340,1143,342,1067,332,917,319,769,309,545,299"/>
+<area shape="poly" id="edge29_Node000019_Node000011" title=" " alt="" coords="556,331,595,318,655,293,712,268,708,272,658,298,597,323,559,335"/>
+<area shape="poly" id="edge30_Node000019_Node000014" title=" " alt="" coords="581,345,1147,348,1143,352,582,350"/>
 <area shape="rect" id="Node000020" href="$group__GeneralProcessing.html#ga9b9428fd01019319970f27b88bb1cf33" title="Proceeds with load priority rotation." alt="" coords="688,387,816,414"/>
-<area shape="poly" id="edge23_Node000019_Node000020" title=" " alt="" coords="571,363,675,384,670,387,573,368"/>
+<area shape="poly" id="edge23_Node000019_Node000020" title=" " alt="" coords="565,359,675,383,670,385,567,364"/>
 <area shape="rect" id="Node000021" href="$group__GeneralProcessing.html#gae473b1c0d80fe056d1fab9bdee38aca1" title="Prints the load priorities to the Serial output." alt="" coords="922,387,1052,414"/>
 <area shape="poly" id="edge24_Node000020_Node000021" title=" " alt="" coords="815,398,909,399,904,402,817,403"/>
 <area shape="poly" id="edge28_Node000021_Node000014" title=" " alt="" coords="1046,384,1148,361,1144,363,1049,388"/>
@@ -68,97 +68,97 @@
 <area shape="rect" id="Node000023" href="$debug_8h.html#aca46af6ad7e486edceb7ad7752f02d6a" title="Print an informational message, as Serial.print() does." alt="" coords="1375,388,1422,416"/>
 <area shape="poly" id="edge26_Node000022_Node000023" title=" " alt="" coords="1228,399,1362,401,1357,403,1229,404"/>
 <area shape="poly" id="edge27_Node000023_Node000016" title=" " alt="" coords="1421,399,1504,401,1499,403,1423,404"/>
-<area shape="poly" id="edge35_Node000024_Node000011" title=" " alt="" coords="564,387,595,374,633,351,669,324,729,271,726,276,672,328,636,355,598,379,568,391"/>
-<area shape="poly" id="edge36_Node000024_Node000014" title=" " alt="" coords="543,415,642,439,706,450,775,459,848,462,923,458,996,446,1066,423,1081,413,1090,401,1098,388,1114,374,1148,361,1144,364,1116,379,1103,391,1094,404,1085,417,1068,428,997,451,923,464,848,467,775,464,705,456,641,444,544,420"/>
-<area shape="poly" id="edge34_Node000024_Node000020" title=" " alt="" coords="577,400,674,400,670,403,579,405"/>
+<area shape="poly" id="edge35_Node000024_Node000011" title=" " alt="" coords="564,383,595,370,633,348,668,321,728,271,725,275,672,326,636,352,598,375,568,387"/>
+<area shape="poly" id="edge36_Node000024_Node000014" title=" " alt="" coords="562,411,645,423,765,441,861,457,907,460,954,456,1006,445,1066,423,1081,413,1090,401,1098,388,1114,374,1148,361,1144,364,1116,379,1103,391,1094,404,1085,417,1068,428,1008,450,955,462,907,465,861,462,765,446,644,428,564,416"/>
+<area shape="poly" id="edge34_Node000024_Node000020" title=" " alt="" coords="577,397,674,399,670,402,579,402"/>
 <area shape="rect" id="Node000025" href="$pin__edges_8h.html#a817c8abf26d0b5dff72b46a2b910c06f" title="Tells whether the rotation pin asks for a rotation now." alt="" coords="674,539,830,566"/>
-<area shape="poly" id="edge32_Node000024_Node000025" title=" " alt="" coords="522,415,716,529,711,531,522,420"/>
+<area shape="poly" id="edge32_Node000024_Node000025" title=" " alt="" coords="567,411,598,424,623,444,646,468,722,529,717,530,643,472,620,448,595,428,569,416"/>
 <area shape="rect" id="Node000026" href="$structPinEdges.html#a8d666a88ac780603e6d26475bec567d6" title="it went LOW since the previous reading" alt="" coords="918,539,1057,566"/>
 <area shape="poly" id="edge33_Node000025_Node000026" title=" " alt="" coords="830,550,905,551,900,554,832,555"/>
-<area shape="rect" id="Node000028" href="$utils__bits_8h.html#a23ed26b879b65f5ddf07facc1e4b18bc" title="Set the specified bit to 1." alt="" coords="719,591,785,618"/>
-<area shape="poly" id="edge38_Node000027_Node000028" title=" " alt="" coords="537,558,707,594,702,596,538,563"/>
-<area shape="poly" id="edge40_Node000029_Node000017" title=" " alt="" coords="1669,464,1723,456,1718,458,1671,469"/>
-<area shape="rect" id="Node000031" href="$namespaceSharedRF.html#a1885bc1c65805664c2ad68a37868cd57" title="Accessor for the shared RFM69 instance." alt="" coords="690,643,814,670"/>
-<area shape="poly" id="edge42_Node000030_Node000031" title=" " alt="" coords="248,688,313,654,354,638,395,626,471,617,547,618,619,625,682,638,677,640,618,631,547,623,471,622,397,631,355,643,315,659,252,692"/>
-<area shape="poly" id="edge44_Node000032_Node000033" title=" " alt="" coords="317,1047,384,1055,379,1057,319,1052"/>
-<area shape="rect" id="Node000035" href="$namespaceSerialOutput.html#afc1b88b24077b89e9c80e4ecc709b64c" title="Whether an output is still in progress." alt="" coords="681,741,823,769"/>
-<area shape="poly" id="edge47_Node000034_Node000035" title=" " alt="" coords="263,817,325,797,396,779,537,761,668,755,663,758,538,766,396,784,327,802,267,821"/>
-<area shape="rect" id="Node000036" href="$utils__rf_8h.html#af054c00af4d014f9db280e6e6e19e968" title="Initialize the shared RF module." alt="" coords="449,640,543,668"/>
-<area shape="poly" id="edge48_Node000034_Node000036" title=" " alt="" coords="242,818,346,728,368,701,379,690,395,678,436,663,432,667,397,683,382,694,372,705,350,732,246,821"/>
-<area shape="rect" id="Node000037" href="$group__Telemetry.html#ga0018bc6f3f3b53571428522d11575051" title="One step of the datalog in JSON format." alt="" coords="442,897,550,925"/>
-<area shape="poly" id="edge50_Node000034_Node000037" title=" " alt="" coords="273,846,397,882,430,892,425,894,395,887,274,851"/>
-<area shape="rect" id="Node000040" href="$group__Telemetry.html#ga678079c20f2260c02b6d805a3252fdb8" title="One step of the datalog in text format." alt="" coords="442,845,550,873"/>
-<area shape="poly" id="edge53_Node000034_Node000040" title=" " alt="" coords="275,836,430,851,425,854,277,841"/>
-<area shape="rect" id="Node000044" href="$utils__rf_8h.html#af4688adbf4f3ed19323b79cf2fa2272b" title="Send RF data to gateway." alt="" coords="444,692,549,720"/>
-<area shape="poly" id="edge59_Node000034_Node000044" title=" " alt="" coords="246,818,312,778,395,735,431,723,427,727,397,740,315,783,250,821"/>
-<area shape="rect" id="Node000045" href="$structTeleInfoData.html#afdf74e3ad6a18d229b186afea64cf945" title="Takes the values that change during the frame (the tariff is in datalogOffPeak)." alt="" coords="411,949,581,977"/>
-<area shape="poly" id="edge61_Node000034_Node000045" title=" " alt="" coords="246,845,312,889,397,934,419,943,414,945,395,939,309,893,246,851"/>
-<area shape="rect" id="Node000046" href="$namespaceSerialOutput.html#ad10739abc0b7b1ec80ce4fe144ee2094" title="Start an output, written by later calls to poll()" alt="" coords="426,793,566,821"/>
-<area shape="poly" id="edge62_Node000034_Node000046" title=" " alt="" coords="275,827,413,814,409,817,277,831"/>
-<area shape="rect" id="Node000047" href="$group__Telemetry.html#gab51e8b51241c993237fc1badfa8466bf" title="One step of the telemetry frame, in IoT format: one line (see TeleInfo::writeFrameStep())." alt="" coords="429,1001,563,1029"/>
-<area shape="poly" id="edge64_Node000034_Node000047" title=" " alt="" coords="252,846,301,876,350,917,365,937,373,955,381,971,398,986,417,998,412,999,394,991,377,974,368,957,360,940,346,921,297,881,253,851"/>
-<area shape="poly" id="edge49_Node000036_Node000031" title=" " alt="" coords="543,652,677,654,672,657,545,657"/>
-<area shape="rect" id="Node000038" href="$ds18b20_8h.html#ad55adf4c2798fb2203dd07c6954856fe" title="Whether a temperature reading is valid, and so worth sending." alt="" coords="679,897,825,925"/>
-<area shape="poly" id="edge51_Node000037_Node000038" title=" " alt="" coords="549,909,666,910,661,912,551,914"/>
-<area shape="rect" id="Node000039" href="$namespaceSerialOutput.html#a5c00010099424ac29a16b77dbd562e5c" title="Print a value given in hundredths, in its shortest decimal form." alt="" coords="644,949,860,977"/>
-<area shape="poly" id="edge52_Node000037_Node000039" title=" " alt="" coords="549,919,668,945,663,947,550,925"/>
-<area shape="poly" id="edge54_Node000040_Node000038" title=" " alt="" coords="549,867,668,893,663,895,550,873"/>
-<area shape="rect" id="Node000041" href="$namespaceSerialOutput.html#afe70890e346c41dfd6d25fae03235ad0" title="Print a value given as an integer with a fixed number of decimals (see toDecimals())" alt="" coords="651,793,853,821"/>
-<area shape="poly" id="edge55_Node000040_Node000041" title=" " alt="" coords="549,846,668,823,663,826,551,851"/>
-<area shape="rect" id="Node000042" href="$namespaceEnergy.html#a993caf3ccf42a68629e46c31dc5fe885" title="An energy in bucket units, in hundredths of a joule (for the datalog)." alt="" coords="648,845,856,873"/>
-<area shape="poly" id="edge56_Node000040_Node000042" title=" " alt="" coords="549,857,635,858,630,860,551,862"/>
-<area shape="rect" id="Node000043" href="$namespaceEnergy.html#a7aaa5a81b4e5ecaca75d4e9f5eb9a052" title="Greatest common divisor, to reduce fractions at compile time." alt="" coords="939,845,1036,873"/>
-<area shape="poly" id="edge57_Node000042_Node000043" title=" " alt="" coords="856,857,926,858,921,860,857,862"/>
-<area shape="poly" id="edge58_Node000043_Node000043" title=" " alt="" coords="951,844,945,836,950,827,964,821,987,819,1012,821,1027,830,1022,830,1011,826,987,824,966,826,954,831,951,836,956,845"/>
-<area shape="poly" id="edge60_Node000044_Node000031" title=" " alt="" coords="548,693,678,670,673,673,551,698"/>
-<area shape="poly" id="edge63_Node000046_Node000035" title=" " alt="" coords="565,791,668,771,663,774,568,795"/>
-<area shape="rect" id="Node000048" href="$namespaceTeleInfo.html#a1ada410c6d97aa6b44e403d583f46480" title="Writes a step of the frame: one line, STX before the first one, ETX after the last." alt="" coords="660,1001,844,1029"/>
-<area shape="poly" id="edge65_Node000047_Node000048" title=" " alt="" coords="563,1013,647,1014,642,1016,564,1018"/>
-<area shape="rect" id="Node000049" href="$namespaceTeleInfo.html#a7587a7c6cf35dbbad31cfddc9d0526da" title="Writes the line of a step." alt="" coords="914,975,1060,1002"/>
-<area shape="poly" id="edge66_Node000048_Node000049" title=" " alt="" coords="844,1002,902,998,897,999,845,1007"/>
-<area shape="rect" id="Node000054" href="$namespaceTeleInfo.html#ad667795b4250f603604afc9b30c0a017" title="The number of steps of a frame: one per line, invalid temperatures included (they write nothing)." alt="" coords="910,1027,1065,1054"/>
-<area shape="poly" id="edge72_Node000048_Node000054" title=" " alt="" coords="844,1022,897,1030,892,1031,845,1028"/>
-<area shape="rect" id="Node000050" href="$namespaceTeleInfo.html#af4144be70a1141bccb67583aa9730635" title="Writes the line of a signed value." alt="" coords="1146,948,1250,976"/>
-<area shape="poly" id="edge67_Node000049_Node000050" title=" " alt="" coords="1060,977,1133,970,1128,971,1061,982"/>
-<area shape="rect" id="Node000053" href="$namespaceTeleInfo.html#a17cf541f513ec089af6363fb0cc75769" title="Writes the line of an unsigned value (above 32767, line() would wrap)." alt="" coords="1115,1000,1280,1028"/>
-<area shape="poly" id="edge70_Node000049_Node000053" title=" " alt="" coords="1060,995,1102,1002,1097,1002,1061,1000"/>
-<area shape="rect" id="Node000051" href="$namespaceTeleInfo.html#ab851b8161d4b41b2b4898e46f38b64e0" title="Writes a whole line: LF, tag and index, TAB, value, TAB, checksum and CR." alt="" coords="1328,973,1469,1001"/>
-<area shape="poly" id="edge68_Node000050_Node000051" title=" " alt="" coords="1250,966,1316,976,1311,977,1250,971"/>
-<area shape="rect" id="Node000052" href="$namespaceTeleInfo.html#ae66100e613f030a8bb86f56d9b509a84" title="Writes the decimal digits of a 16&#45;bit value." alt="" coords="1527,973,1678,1001"/>
-<area shape="poly" id="edge69_Node000051_Node000052" title=" " alt="" coords="1469,985,1514,987,1508,988,1469,990"/>
-<area shape="poly" id="edge71_Node000053_Node000051" title=" " alt="" coords="1280,1000,1316,998,1311,999,1281,1005"/>
-<area shape="rect" id="Node000056" href="$namespaceDatalog.html#ae6899e75179f0cbe5f4bfbbf4de61a45" title="The average power of a datalog period, back at the x1 scale of V_ADC x I_ADC." alt="" coords="665,1103,839,1130"/>
-<area shape="poly" id="edge74_Node000055_Node000056" title=" " alt="" coords="249,1204,314,1171,354,1154,395,1141,460,1127,527,1119,652,1114,647,1116,528,1124,461,1132,397,1146,356,1159,316,1175,252,1208"/>
-<area shape="rect" id="Node000057" href="$namespaceDatalog.html#a7704334869b4be2aef18346b7c201ce5" title="The power calibration in fixed point, for watts(), built at compile time." alt="" coords="400,1207,592,1234"/>
-<area shape="poly" id="edge75_Node000055_Node000057" title=" " alt="" coords="331,1218,387,1220,382,1221,332,1223"/>
-<area shape="rect" id="Node000062" href="$namespaceDatalog.html#a05836e3079ae85aebb1cf019c3fe4d4c" title="The voltage calibration in fixed point, for vrms(), built at compile time." alt="" coords="396,1259,596,1286"/>
-<area shape="poly" id="edge80_Node000055_Node000062" title=" " alt="" coords="301,1232,408,1254,403,1256,302,1238"/>
-<area shape="rect" id="Node000064" href="$namespaceDatalog.html#af8ed1ad7ceb8ed44e3efa7b6353327a8" title="The RMS voltage of a phase." alt="" coords="440,1336,553,1364"/>
-<area shape="poly" id="edge85_Node000055_Node000064" title=" " alt="" coords="257,1232,454,1328,449,1330,256,1237"/>
-<area shape="rect" id="Node000068" href="$namespaceDatalog.html#a0034ed8f35f1cd9b05161e370ac4d6ca" title="Scaling of the datalog voltage, Vrms_L_x100." alt="" coords="420,1388,572,1416"/>
-<area shape="poly" id="edge89_Node000055_Node000068" title=" " alt="" coords="239,1232,302,1300,347,1339,397,1373,413,1382,408,1382,395,1377,344,1344,299,1304,237,1237"/>
-<area shape="rect" id="Node000069" href="$namespaceDatalog.html#a47c7340a7476be8d077ce05dc1043aaf" title="The average power of a phase, in watts." alt="" coords="438,1155,554,1182"/>
-<area shape="poly" id="edge90_Node000055_Node000069" title=" " alt="" coords="300,1203,425,1181,420,1184,302,1209"/>
-<area shape="rect" id="Node000058" href="$namespaceEnergy.html#a3d00254b7d0089c630b2f863f97a7abe" title="Largest shift that keeps every calibration value within 16 bits." alt="" coords="666,1207,838,1234"/>
-<area shape="poly" id="edge76_Node000057_Node000058" title=" " alt="" coords="592,1218,653,1220,648,1221,593,1223"/>
-<area shape="rect" id="Node000061" href="$namespaceEnergy.html#a44bfabeeca8fe61512b44b54519707f5" title="A calibration value as a 16&#45;bit fixed&#45;point constant." alt="" coords="692,1259,812,1286"/>
-<area shape="poly" id="edge79_Node000057_Node000061" title=" " alt="" coords="568,1232,679,1257,674,1258,568,1238"/>
-<area shape="rect" id="Node000059" href="$namespaceEnergy.html#ab6b5951d040a1d99b3f1f1deecc2da77" title="Largest of the calibration values." alt="" coords="921,1220,1054,1248"/>
-<area shape="poly" id="edge77_Node000058_Node000059" title=" " alt="" coords="838,1223,908,1229,903,1230,838,1228"/>
-<area shape="rect" id="Node000060" href="$namespaceEnergy.html#a8b5cc27275819b07610576e86d2f009b" title="Largest shift that keeps a value within 16 bits once scaled by 2^shift." alt="" coords="927,1297,1048,1325"/>
-<area shape="poly" id="edge78_Node000058_Node000060" title=" " alt="" coords="821,1232,861,1245,908,1265,951,1290,946,1289,905,1270,859,1250,820,1238"/>
-<area shape="poly" id="edge81_Node000062_Node000061" title=" " alt="" coords="597,1270,679,1272,674,1273,597,1275"/>
-<area shape="rect" id="Node000063" href="$namespaceDatalog.html#a1dc0bffd09a9dedb477b5ca807afdb7e" title="Largest shift that keeps every (factor x calibration value) within 16 bits." alt="" coords="673,1311,831,1338"/>
-<area shape="poly" id="edge82_Node000062_Node000063" title=" " alt="" coords="568,1284,668,1307,663,1307,568,1290"/>
-<area shape="poly" id="edge83_Node000063_Node000059" title=" " alt="" coords="820,1308,859,1295,905,1275,946,1256,951,1255,908,1280,861,1300,821,1313"/>
-<area shape="poly" id="edge84_Node000063_Node000060" title=" " alt="" coords="831,1317,914,1315,908,1316,832,1323"/>
-<area shape="rect" id="Node000065" href="$group__TimeCritical.html#ga1c7cf312d47fe59d0ca5be3844bd9320" title="Optimized 16×16→32 unsigned multiplication with assembly." alt="" coords="683,1363,821,1390"/>
-<area shape="poly" id="edge86_Node000064_Node000065" title=" " alt="" coords="553,1353,671,1368,665,1368,553,1358"/>
-<area shape="rect" id="Node000066" href="$namespaceDatalog.html#afd0552388cd9274ac59cb71b8d460df0" title="The square root of a mean square, with as many fractional bits as fit." alt="" coords="678,1415,826,1442"/>
-<area shape="poly" id="edge87_Node000064_Node000066" title=" " alt="" coords="553,1360,597,1374,622,1387,645,1399,671,1410,666,1410,643,1404,619,1392,595,1379,553,1365"/>
-<area shape="rect" id="Node000067" href="$namespaceDatalog.html#a2c37cce8c19e81c1cb2f1f7e95237446" title="Square root, rounded to the nearest integer, of the value or of the value normalised." alt="" coords="910,1415,1064,1442"/>
-<area shape="poly" id="edge88_Node000066_Node000067" title=" " alt="" coords="826,1426,898,1428,892,1429,826,1431"/>
-<area shape="poly" id="edge91_Node000069_Node000056" title=" " alt="" coords="554,1154,668,1133,663,1135,556,1159"/>
-<area shape="rect" id="Node000070" href="$group__TimeCritical.html#gabc318f6984145cb3265035f62e21c4d8" title="Optimized 24×16→40 unsigned multiplication, returning bits 8..39." alt="" coords="670,1155,834,1182"/>
-<area shape="poly" id="edge92_Node000069_Node000070" title=" " alt="" coords="554,1166,657,1168,652,1169,555,1171"/>
+<area shape="poly" id="edge39_Node000028_Node000017" title=" " alt="" coords="1669,464,1723,456,1718,458,1671,469"/>
+<area shape="rect" id="Node000030" href="$namespaceSharedRF.html#a1885bc1c65805664c2ad68a37868cd57" title="Accessor for the shared RFM69 instance." alt="" coords="690,591,814,618"/>
+<area shape="poly" id="edge41_Node000029_Node000030" title=" " alt="" coords="248,638,313,604,354,587,395,575,470,566,546,567,617,574,680,586,675,588,616,579,545,572,470,571,397,580,355,592,315,608,252,641"/>
+<area shape="poly" id="edge43_Node000031_Node000032" title=" " alt="" coords="317,996,384,1004,379,1006,319,1001"/>
+<area shape="rect" id="Node000034" href="$namespaceSerialOutput.html#afc1b88b24077b89e9c80e4ecc709b64c" title="Whether an output is still in progress." alt="" coords="681,691,823,718"/>
+<area shape="poly" id="edge46_Node000033_Node000034" title=" " alt="" coords="263,767,325,746,396,729,537,710,668,704,663,707,538,715,396,734,327,751,267,771"/>
+<area shape="rect" id="Node000035" href="$utils__rf_8h.html#af054c00af4d014f9db280e6e6e19e968" title="Initialize the shared RF module." alt="" coords="449,589,543,617"/>
+<area shape="poly" id="edge47_Node000033_Node000035" title=" " alt="" coords="242,767,346,677,368,651,379,639,395,628,436,612,432,616,397,632,382,643,372,654,350,681,246,770"/>
+<area shape="rect" id="Node000036" href="$group__Telemetry.html#ga0018bc6f3f3b53571428522d11575051" title="One step of the datalog in JSON format." alt="" coords="442,847,550,874"/>
+<area shape="poly" id="edge49_Node000033_Node000036" title=" " alt="" coords="273,795,397,831,430,842,425,844,395,836,274,800"/>
+<area shape="rect" id="Node000039" href="$group__Telemetry.html#ga678079c20f2260c02b6d805a3252fdb8" title="One step of the datalog in text format." alt="" coords="442,795,550,822"/>
+<area shape="poly" id="edge52_Node000033_Node000039" title=" " alt="" coords="275,785,430,801,425,804,277,790"/>
+<area shape="rect" id="Node000043" href="$utils__rf_8h.html#af4688adbf4f3ed19323b79cf2fa2272b" title="Send RF data to gateway." alt="" coords="444,641,549,669"/>
+<area shape="poly" id="edge58_Node000033_Node000043" title=" " alt="" coords="246,767,312,727,395,685,431,673,427,676,397,690,315,732,250,771"/>
+<area shape="rect" id="Node000044" href="$structTeleInfoData.html#afdf74e3ad6a18d229b186afea64cf945" title="Takes the values that change during the frame (the tariff is in datalogOffPeak)." alt="" coords="411,899,581,926"/>
+<area shape="poly" id="edge60_Node000033_Node000044" title=" " alt="" coords="245,795,312,838,397,883,419,893,414,894,395,888,309,843,247,800"/>
+<area shape="rect" id="Node000045" href="$namespaceSerialOutput.html#ad10739abc0b7b1ec80ce4fe144ee2094" title="Start an output, written by later calls to poll()" alt="" coords="426,743,566,770"/>
+<area shape="poly" id="edge61_Node000033_Node000045" title=" " alt="" coords="275,776,413,763,409,767,277,781"/>
+<area shape="rect" id="Node000046" href="$group__Telemetry.html#gab51e8b51241c993237fc1badfa8466bf" title="One step of the telemetry frame, in IoT format: one line (see TeleInfo::writeFrameStep())." alt="" coords="429,951,563,978"/>
+<area shape="poly" id="edge63_Node000033_Node000046" title=" " alt="" coords="252,795,301,825,350,865,365,885,373,903,381,920,398,936,417,948,412,949,394,940,377,923,368,906,360,888,346,869,298,829,254,800"/>
+<area shape="poly" id="edge48_Node000035_Node000030" title=" " alt="" coords="543,601,677,603,672,606,545,606"/>
+<area shape="rect" id="Node000037" href="$ds18b20_8h.html#ad55adf4c2798fb2203dd07c6954856fe" title="Whether a temperature reading is valid, and so worth sending." alt="" coords="679,847,825,874"/>
+<area shape="poly" id="edge50_Node000036_Node000037" title=" " alt="" coords="549,858,666,859,661,862,551,863"/>
+<area shape="rect" id="Node000038" href="$namespaceSerialOutput.html#a5c00010099424ac29a16b77dbd562e5c" title="Print a value given in hundredths, in its shortest decimal form." alt="" coords="644,899,860,926"/>
+<area shape="poly" id="edge51_Node000036_Node000038" title=" " alt="" coords="549,869,668,894,663,896,550,874"/>
+<area shape="poly" id="edge53_Node000039_Node000037" title=" " alt="" coords="549,817,668,842,663,844,551,822"/>
+<area shape="rect" id="Node000040" href="$namespaceSerialOutput.html#afe70890e346c41dfd6d25fae03235ad0" title="Print a value given as an integer with a fixed number of decimals (see toDecimals())" alt="" coords="651,743,853,770"/>
+<area shape="poly" id="edge54_Node000039_Node000040" title=" " alt="" coords="549,795,668,773,663,775,551,800"/>
+<area shape="rect" id="Node000041" href="$namespaceEnergy.html#a993caf3ccf42a68629e46c31dc5fe885" title="An energy in bucket units, in hundredths of a joule (for the datalog)." alt="" coords="648,795,856,822"/>
+<area shape="poly" id="edge55_Node000039_Node000041" title=" " alt="" coords="549,806,635,807,630,810,551,811"/>
+<area shape="rect" id="Node000042" href="$namespaceEnergy.html#a7aaa5a81b4e5ecaca75d4e9f5eb9a052" title="Greatest common divisor, to reduce fractions at compile time." alt="" coords="939,795,1036,822"/>
+<area shape="poly" id="edge56_Node000041_Node000042" title=" " alt="" coords="856,806,926,808,921,809,857,811"/>
+<area shape="poly" id="edge57_Node000042_Node000042" title=" " alt="" coords="951,794,945,786,950,776,964,770,987,768,1012,771,1027,779,1022,780,1011,776,987,773,966,775,954,780,951,785,956,795"/>
+<area shape="poly" id="edge59_Node000043_Node000030" title=" " alt="" coords="548,642,678,618,673,621,551,647"/>
+<area shape="poly" id="edge62_Node000045_Node000034" title=" " alt="" coords="565,740,668,720,664,723,568,745"/>
+<area shape="rect" id="Node000047" href="$namespaceTeleInfo.html#a1ada410c6d97aa6b44e403d583f46480" title="Writes a step of the frame: one line, STX before the first one, ETX after the last." alt="" coords="660,951,844,978"/>
+<area shape="poly" id="edge64_Node000046_Node000047" title=" " alt="" coords="563,962,647,963,642,966,564,967"/>
+<area shape="rect" id="Node000048" href="$namespaceTeleInfo.html#a7587a7c6cf35dbbad31cfddc9d0526da" title="Writes the line of a step." alt="" coords="914,924,1060,952"/>
+<area shape="poly" id="edge65_Node000047_Node000048" title=" " alt="" coords="843,952,902,947,897,949,845,957"/>
+<area shape="rect" id="Node000053" href="$namespaceTeleInfo.html#ad667795b4250f603604afc9b30c0a017" title="The number of steps of a frame: one per line, invalid temperatures included (they write nothing)." alt="" coords="910,976,1065,1004"/>
+<area shape="poly" id="edge71_Node000047_Node000053" title=" " alt="" coords="844,972,897,979,892,980,845,977"/>
+<area shape="rect" id="Node000049" href="$namespaceTeleInfo.html#af4144be70a1141bccb67583aa9730635" title="Writes the line of a signed value." alt="" coords="1146,897,1250,925"/>
+<area shape="poly" id="edge66_Node000048_Node000049" title=" " alt="" coords="1060,926,1133,919,1128,920,1061,931"/>
+<area shape="rect" id="Node000052" href="$namespaceTeleInfo.html#a17cf541f513ec089af6363fb0cc75769" title="Writes the line of an unsigned value (above 32767, line() would wrap)." alt="" coords="1115,949,1280,977"/>
+<area shape="poly" id="edge69_Node000048_Node000052" title=" " alt="" coords="1060,944,1102,951,1097,952,1061,949"/>
+<area shape="rect" id="Node000050" href="$namespaceTeleInfo.html#ab851b8161d4b41b2b4898e46f38b64e0" title="Writes a whole line: LF, tag and index, TAB, value, TAB, checksum and CR." alt="" coords="1328,923,1469,950"/>
+<area shape="poly" id="edge67_Node000049_Node000050" title=" " alt="" coords="1250,915,1316,925,1311,926,1250,920"/>
+<area shape="rect" id="Node000051" href="$namespaceTeleInfo.html#ae66100e613f030a8bb86f56d9b509a84" title="Writes the decimal digits of a 16&#45;bit value." alt="" coords="1527,923,1678,950"/>
+<area shape="poly" id="edge68_Node000050_Node000051" title=" " alt="" coords="1469,934,1514,936,1508,937,1469,939"/>
+<area shape="poly" id="edge70_Node000052_Node000050" title=" " alt="" coords="1280,950,1316,947,1311,948,1281,955"/>
+<area shape="rect" id="Node000055" href="$namespaceDatalog.html#abb5d03e3acd9e07697ac74b2aa515c26" title="The sum of two powers in watts, saturated as watts() is." alt="" coords="412,1055,580,1082"/>
+<area shape="poly" id="edge73_Node000054_Node000055" title=" " alt="" coords="247,1179,312,1140,395,1098,432,1086,427,1089,397,1103,315,1145,251,1183"/>
+<area shape="rect" id="Node000056" href="$namespaceDatalog.html#ae6899e75179f0cbe5f4bfbbf4de61a45" title="The average power of a datalog period, back at the x1 scale of V_ADC x I_ADC." alt="" coords="665,1104,839,1132"/>
+<area shape="poly" id="edge74_Node000054_Node000056" title=" " alt="" coords="265,1178,326,1159,396,1142,527,1125,652,1119,647,1121,528,1130,396,1147,327,1164,267,1183"/>
+<area shape="rect" id="Node000057" href="$namespaceDatalog.html#a7704334869b4be2aef18346b7c201ce5" title="The power calibration in fixed point, for watts(), built at compile time." alt="" coords="400,1208,592,1236"/>
+<area shape="poly" id="edge75_Node000054_Node000057" title=" " alt="" coords="331,1203,388,1210,383,1212,332,1208"/>
+<area shape="rect" id="Node000062" href="$namespaceDatalog.html#a05836e3079ae85aebb1cf019c3fe4d4c" title="The voltage calibration in fixed point, for vrms(), built at compile time." alt="" coords="396,1260,596,1288"/>
+<area shape="poly" id="edge80_Node000054_Node000062" title=" " alt="" coords="272,1207,397,1245,428,1255,423,1256,395,1250,272,1212"/>
+<area shape="rect" id="Node000064" href="$namespaceDatalog.html#af8ed1ad7ceb8ed44e3efa7b6353327a8" title="The RMS voltage of a phase." alt="" coords="440,1339,553,1366"/>
+<area shape="poly" id="edge85_Node000054_Node000064" title=" " alt="" coords="249,1207,397,1297,456,1331,451,1331,395,1301,248,1212"/>
+<area shape="rect" id="Node000068" href="$namespaceDatalog.html#a0034ed8f35f1cd9b05161e370ac4d6ca" title="Scaling of the datalog voltage, Vrms_L_x100." alt="" coords="420,1391,572,1418"/>
+<area shape="poly" id="edge89_Node000054_Node000068" title=" " alt="" coords="236,1207,262,1242,298,1288,344,1335,397,1376,411,1385,406,1384,395,1380,341,1339,294,1291,258,1246,235,1212"/>
+<area shape="rect" id="Node000069" href="$namespaceDatalog.html#a47c7340a7476be8d077ce05dc1043aaf" title="The average power of a phase, in watts." alt="" coords="438,1156,554,1184"/>
+<area shape="poly" id="edge90_Node000054_Node000069" title=" " alt="" coords="331,1183,425,1175,420,1178,332,1188"/>
+<area shape="rect" id="Node000058" href="$namespaceEnergy.html#a3d00254b7d0089c630b2f863f97a7abe" title="Largest shift that keeps every calibration value within 16 bits." alt="" coords="666,1208,838,1236"/>
+<area shape="poly" id="edge76_Node000057_Node000058" title=" " alt="" coords="592,1219,653,1221,648,1222,593,1224"/>
+<area shape="rect" id="Node000061" href="$namespaceEnergy.html#a44bfabeeca8fe61512b44b54519707f5" title="A calibration value as a 16&#45;bit fixed&#45;point constant." alt="" coords="692,1260,812,1288"/>
+<area shape="poly" id="edge79_Node000057_Node000061" title=" " alt="" coords="568,1234,679,1258,674,1259,568,1239"/>
+<area shape="rect" id="Node000059" href="$namespaceEnergy.html#ab6b5951d040a1d99b3f1f1deecc2da77" title="Largest of the calibration values." alt="" coords="921,1221,1054,1249"/>
+<area shape="poly" id="edge77_Node000058_Node000059" title=" " alt="" coords="838,1224,908,1230,903,1231,838,1229"/>
+<area shape="rect" id="Node000060" href="$namespaceEnergy.html#a8b5cc27275819b07610576e86d2f009b" title="Largest shift that keeps a value within 16 bits once scaled by 2^shift." alt="" coords="927,1299,1048,1326"/>
+<area shape="poly" id="edge78_Node000058_Node000060" title=" " alt="" coords="821,1234,861,1246,908,1266,951,1291,946,1290,905,1271,859,1251,820,1239"/>
+<area shape="poly" id="edge81_Node000062_Node000061" title=" " alt="" coords="597,1271,679,1273,674,1274,597,1276"/>
+<area shape="rect" id="Node000063" href="$namespaceDatalog.html#a1dc0bffd09a9dedb477b5ca807afdb7e" title="Largest shift that keeps every (factor x calibration value) within 16 bits." alt="" coords="673,1312,831,1340"/>
+<area shape="poly" id="edge82_Node000062_Node000063" title=" " alt="" coords="568,1286,668,1308,663,1309,568,1291"/>
+<area shape="poly" id="edge83_Node000063_Node000059" title=" " alt="" coords="820,1309,859,1297,905,1276,946,1258,951,1256,908,1281,861,1302,821,1314"/>
+<area shape="poly" id="edge84_Node000063_Node000060" title=" " alt="" coords="831,1319,914,1317,908,1317,832,1324"/>
+<area shape="rect" id="Node000065" href="$group__TimeCritical.html#ga1c7cf312d47fe59d0ca5be3844bd9320" title="Optimized 16×16→32 unsigned multiplication with assembly." alt="" coords="683,1364,821,1392"/>
+<area shape="poly" id="edge86_Node000064_Node000065" title=" " alt="" coords="553,1355,671,1369,665,1370,553,1361"/>
+<area shape="rect" id="Node000066" href="$namespaceDatalog.html#afd0552388cd9274ac59cb71b8d460df0" title="The square root of a mean square, with as many fractional bits as fit." alt="" coords="678,1416,826,1444"/>
+<area shape="poly" id="edge87_Node000064_Node000066" title=" " alt="" coords="553,1363,597,1377,645,1401,672,1412,667,1411,643,1406,595,1382,553,1368"/>
+<area shape="rect" id="Node000067" href="$namespaceDatalog.html#a2c37cce8c19e81c1cb2f1f7e95237446" title="Square root, rounded to the nearest integer, of the value or of the value normalised." alt="" coords="910,1416,1064,1444"/>
+<area shape="poly" id="edge88_Node000066_Node000067" title=" " alt="" coords="826,1427,898,1430,892,1430,826,1432"/>
+<area shape="poly" id="edge91_Node000069_Node000056" title=" " alt="" coords="554,1155,668,1134,663,1136,556,1161"/>
+<area shape="rect" id="Node000070" href="$group__TimeCritical.html#gabc318f6984145cb3265035f62e21c4d8" title="Optimized 24×16→40 unsigned multiplication, returning bits 8..39." alt="" coords="670,1156,834,1184"/>
+<area shape="poly" id="edge92_Node000069_Node000070" title=" " alt="" coords="554,1167,657,1169,652,1171,555,1172"/>
 </map>

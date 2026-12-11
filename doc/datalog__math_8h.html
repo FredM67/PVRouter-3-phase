@@ -188,6 +188,9 @@ Typedefs</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:abb5d03e3acd9e07697ac74b2aa515c26" id="r_abb5d03e3acd9e07697ac74b2aa515c26"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceDatalog.html#abb5d03e3acd9e07697ac74b2aa515c26">Datalog::addSaturated</a> (const int16_t a, const int16_t b)</td></tr>
+<tr class="memdesc:abb5d03e3acd9e07697ac74b2aa515c26"><td class="mdescLeft">&#160;</td><td class="mdescRight">The sum of two powers in watts, saturated as <a class="el" href="namespaceDatalog.html#a47c7340a7476be8d077ce05dc1043aaf" title="The average power of a phase, in watts.">watts()</a> is.  <br /></td></tr>
+<tr class="separator:abb5d03e3acd9e07697ac74b2aa515c26"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae6899e75179f0cbe5f4bfbbf4de61a45" id="r_ae6899e75179f0cbe5f4bfbbf4de61a45"><td class="memTemplParams" colspan="2">template&lt;uint8_t SHIFT, typename Count&gt; </td></tr>
 <tr class="memitem:ae6899e75179f0cbe5f4bfbbf4de61a45"><td class="memTemplItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceDatalog.html#ae6899e75179f0cbe5f4bfbbf4de61a45">Datalog::averagePower</a> (const int32_t sum, const Count sampleSets)</td></tr>
 <tr class="memdesc:ae6899e75179f0cbe5f4bfbbf4de61a45"><td class="mdescLeft">&#160;</td><td class="mdescRight">The average power of a datalog period, back at the x1 scale of V_ADC x I_ADC.  <br /></td></tr>
@@ -235,7 +238,7 @@ Functions</h2></td></tr>
 <div class="textblock"><p>Integer arithmetic of the datalog: power and RMS voltage per phase. </p>
 <dl class="section author"><dt>Author</dt><dd>Frédéric Metrich (<a href="#" onclick="location.href='mai'+'lto:'+'fre'+'de'+'ric'+'.m'+'etr'+'ic'+'h@l'+'iv'+'e.f'+'r'; return false;">frede<span class="obfuscator">.nosp@m.</span>ric.<span class="obfuscator">.nosp@m.</span>metri<span class="obfuscator">.nosp@m.</span>ch@l<span class="obfuscator">.nosp@m.</span>ive.f<span class="obfuscator">.nosp@m.</span>r</a>) </dd></dl>
 <dl class="section version"><dt>Version</dt><dd>0.1 </dd></dl>
-<dl class="section date"><dt>Date</dt><dd>2026-11-24</dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2026-12-11</dd></dl>
 <dl class="section copyright"><dt>Copyright</dt><dd>Copyright (c) 2026-2026 SPDX-License-Identifier: GPL-3.0-or-later</dd></dl>
 <p>At the end of each datalog period, the main loop turns the sums of the ISR into watts and volts. This used to be float arithmetic (a multiplication by f_powerCal, sqrt() and a multiplication by f_voltageCal), which linked about 750 bytes of libgcc/libm float code and kept the calibration arrays in RAM (#120).</p>
 <p>The calibration values stay floats in <a class="el" href="calibration_8h.html" title="Calibration values definition.">calibration.h</a>. They are turned into 16-bit fixed-point constants at compile time (<a class="el" href="namespaceEnergy.html#a44bfabeeca8fe61512b44b54519707f5" title="A calibration value as a 16-bit fixed-point constant.">Energy::toFixed()</a>), and the square root is an integer one, computed on a normalised value so that it keeps 15 to 16 significant bits.</p>

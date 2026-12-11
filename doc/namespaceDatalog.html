@@ -105,6 +105,9 @@ Typedefs</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:abb5d03e3acd9e07697ac74b2aa515c26" id="r_abb5d03e3acd9e07697ac74b2aa515c26"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb5d03e3acd9e07697ac74b2aa515c26">addSaturated</a> (const int16_t a, const int16_t b)</td></tr>
+<tr class="memdesc:abb5d03e3acd9e07697ac74b2aa515c26"><td class="mdescLeft">&#160;</td><td class="mdescRight">The sum of two powers in watts, saturated as <a class="el" href="#a47c7340a7476be8d077ce05dc1043aaf" title="The average power of a phase, in watts.">watts()</a> is.  <br /></td></tr>
+<tr class="separator:abb5d03e3acd9e07697ac74b2aa515c26"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae6899e75179f0cbe5f4bfbbf4de61a45" id="r_ae6899e75179f0cbe5f4bfbbf4de61a45"><td class="memTemplParams" colspan="2">template&lt;uint8_t SHIFT, typename Count&gt; </td></tr>
 <tr class="memitem:ae6899e75179f0cbe5f4bfbbf4de61a45"><td class="memTemplItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ae6899e75179f0cbe5f4bfbbf4de61a45">averagePower</a> (const int32_t sum, const Count sampleSets)</td></tr>
 <tr class="memdesc:ae6899e75179f0cbe5f4bfbbf4de61a45"><td class="mdescLeft">&#160;</td><td class="mdescRight">The average power of a datalog period, back at the x1 scale of V_ADC x I_ADC.  <br /></td></tr>
@@ -161,11 +164,62 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00114">114</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00133">133</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Function Documentation</h2>
+<a id="abb5d03e3acd9e07697ac74b2aa515c26" name="abb5d03e3acd9e07697ac74b2aa515c26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb5d03e3acd9e07697ac74b2aa515c26">&#9670;&#160;</a></span>addSaturated()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t Datalog::addSaturated </td>
+          <td>(</td>
+          <td class="paramtype">const int16_t</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int16_t</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The sum of two powers in watts, saturated as <a class="el" href="#a47c7340a7476be8d077ce05dc1043aaf" title="The average power of a phase, in watts.">watts()</a> is. </p>
+<p>Each phase is within +-32767 W, but their sum is not: beyond 32.7 kW, a plain 16-bit sum would wrap around and change sign (a large import read as an export, by the datalog and by the relays).</p>
+<dl class="section return"><dt>Returns</dt><dd>a + b, saturated to +-32767 W. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00073">73</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="namespaceDatalog_abb5d03e3acd9e07697ac74b2aa515c26_icgraph.png" border="0" usemap="#anamespaceDatalog_abb5d03e3acd9e07697ac74b2aa515c26_icgraph" alt=""/></div>
+<map name="anamespaceDatalog_abb5d03e3acd9e07697ac74b2aa515c26_icgraph" id="anamespaceDatalog_abb5d03e3acd9e07697ac74b2aa515c26_icgraph">
+<area shape="rect" title="The sum of two powers in watts, saturated as watts() is." alt="" coords="367,44,534,72"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a67861fe8ce7c9ac5885b8a933085753d" title=" " alt="" coords="116,5,310,50"/>
+<area shape="poly" title=" " alt="" coords="349,46,311,43,311,38,354,45"/>
+<area shape="rect" href="group__GeneralProcessing.html#ga09f681954987d95f85831ca82365f987" title="Updates power and voltage data for all phases." alt="" coords="108,74,319,102"/>
+<area shape="poly" title=" " alt="" coords="354,70,320,77,319,72,349,71"/>
+<area shape="rect" href="native_2test__datalog__math_2test__main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,14,60,42"/>
+<area shape="poly" title=" " alt="" coords="98,29,61,30,59,25,102,26"/>
+<area shape="rect" href="group__GeneralProcessing.html#gafe461d27b9c48d5921c00d521181f12f" title="Main processor loop." alt="" coords="8,74,57,102"/>
+<area shape="poly" title=" " alt="" coords="90,89,57,90,57,85,95,87"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="ae6899e75179f0cbe5f4bfbbf4de61a45" name="ae6899e75179f0cbe5f4bfbbf4de61a45"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae6899e75179f0cbe5f4bfbbf4de61a45">&#9670;&#160;</a></span>averagePower()</h2>
 
@@ -213,7 +267,7 @@ template&lt;uint8_t SHIFT, typename Count&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The average, at most +-2^18. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00096">96</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00115">115</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -303,7 +357,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>round(sqrt(value)), at most 65535. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00287">287</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00306">306</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -380,7 +434,7 @@ template&lt;uint8_t N&gt; </div>
 <p>Check that the voltage calibration values can be represented. </p>
 <p>Every value must be positive, and the shift small enough for <a class="el" href="#af8ed1ad7ceb8ed44e3efa7b6353327a8" title="The RMS voltage of a phase.">vrms()</a>: with up to 15 fractional bits from <a class="el" href="#afd0552388cd9274ac59cb71b8d460df0" title="The square root of a mean square, with as many fractional bits as fit.">sqrtScaled()</a>, the total shift must stay below 32. </p>
 
-<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00338">338</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00357">357</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -443,7 +497,7 @@ template&lt;uint8_t N&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00403">403</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00422">422</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -532,7 +586,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>0, or 4. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00076">76</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00095">95</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -588,7 +642,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>sqrt(meanSquare) x 2^fractionBits, rounded; &gt;= 2^15 unless meanSquare is 0. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00300">300</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00319">319</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -698,7 +752,7 @@ template&lt;bool Normalise&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>round(sqrt(value) x 2^fractionBits), at most 65535. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00213">213</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00232">232</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -812,7 +866,7 @@ template&lt;uint8_t N&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00422">422</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00441">441</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -903,7 +957,7 @@ template&lt;uint8_t N&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00326">326</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00345">345</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1002,7 +1056,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>factor x f_voltageCal x sqrt(meanSquare), rounded, saturated to 65535. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00358">358</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00377">377</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1090,7 +1144,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The factor for <a class="el" href="#a05836e3079ae85aebb1cf019c3fe4d4c" title="The voltage calibration in fixed point, for vrms(), built at compile time.">voltageCalibration()</a>: 100, or 400 for periods over 10 s. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00314">314</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="datalog__math_8h_source.html#l00333">333</a> of file <a class="el" href="datalog__math_8h_source.html">datalog_math.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">

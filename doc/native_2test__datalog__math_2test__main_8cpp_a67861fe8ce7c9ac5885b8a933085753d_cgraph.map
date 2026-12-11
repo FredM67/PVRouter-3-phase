@@ -1,0 +1,5 @@
+<map id="test_total_watts_saturates_instead_of_wrapping" name="test_total_watts_saturates_instead_of_wrapping">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,200,50"/>
+<area shape="rect" id="Node000002" href="$namespaceDatalog.html#abb5d03e3acd9e07697ac74b2aa515c26" title="The sum of two powers in watts, saturated as watts() is." alt="" coords="248,14,415,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,25,235,27,229,28,200,30"/>
+</map>

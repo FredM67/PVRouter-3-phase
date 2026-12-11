@@ -188,15 +188,15 @@ Functions</h2></td></tr>
 <tr class="memitem:a505180a01641b0a5b17a0f2376f9b586" id="r_a505180a01641b0a5b17a0f2376f9b586"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a505180a01641b0a5b17a0f2376f9b586">setPinState</a> (const uint8_t pin, const bool bState)</td></tr>
 <tr class="memdesc:a505180a01641b0a5b17a0f2376f9b586"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the Pin state for the specified pin.  <br /></td></tr>
 <tr class="separator:a505180a01641b0a5b17a0f2376f9b586"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaec5db9d46ba784c4f16046e6deb6977" id="r_aaec5db9d46ba784c4f16046e6deb6977"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaec5db9d46ba784c4f16046e6deb6977">togglePin</a> (const uint8_t pin)</td></tr>
-<tr class="memdesc:aaec5db9d46ba784c4f16046e6deb6977"><td class="mdescLeft">&#160;</td><td class="mdescRight">Toggle the specified pin.  <br /></td></tr>
-<tr class="separator:aaec5db9d46ba784c4f16046e6deb6977"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adab45134ec081b1e227788ca7f613194" id="r_adab45134ec081b1e227788ca7f613194"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adab45134ec081b1e227788ca7f613194">togglePin</a> (const uint8_t pin)</td></tr>
+<tr class="memdesc:adab45134ec081b1e227788ca7f613194"><td class="mdescLeft">&#160;</td><td class="mdescRight">Toggle the specified pin.  <br /></td></tr>
+<tr class="separator:adab45134ec081b1e227788ca7f613194"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Some utility functions for pins manipulation. </p>
 <dl class="section author"><dt>Author</dt><dd>Frédéric Metrich (<a href="#" onclick="location.href='mai'+'lto:'+'fre'+'de'+'ric'+'.m'+'etr'+'ic'+'h@l'+'iv'+'e.f'+'r'; return false;">frede<span class="obfuscator">.nosp@m.</span>ric.<span class="obfuscator">.nosp@m.</span>metri<span class="obfuscator">.nosp@m.</span>ch@l<span class="obfuscator">.nosp@m.</span>ive.f<span class="obfuscator">.nosp@m.</span>r</a>) </dd></dl>
 <dl class="section version"><dt>Version</dt><dd>0.1 </dd></dl>
-<dl class="section date"><dt>Date</dt><dd>2026-11-24</dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2026-12-11</dd></dl>
 <dl class="section copyright"><dt>Copyright</dt><dd>Copyright (c) 2023-2026 SPDX-License-Identifier: GPL-3.0-or-later </dd></dl>
 
 <p class="definition">Definition in file <a class="el" href="utils__pins_8h_source.html">utils_pins.h</a>.</p>
@@ -235,7 +235,7 @@ Functions</h2></td></tr>
 <dd>
 false if LOW </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="utils__pins_8h_source.html#l00179">179</a> of file <a class="el" href="utils__pins_8h_source.html">utils_pins.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utils__pins_8h_source.html#l00184">184</a> of file <a class="el" href="utils__pins_8h_source.html">utils_pins.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -312,7 +312,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section warning"><dt>Warning</dt><dd>Atomic (a single sbi/cbi) only for a pin known at compile time. For a pin known at run time it is a read-modify-write of the port: from <a class="el" href="group__GeneralProcessing.html#gafe461d27b9c48d5921c00d521181f12f" title="Main processor loop.">loop()</a>, use <a class="el" href="#a505180a01641b0a5b17a0f2376f9b586" title="Set the Pin state for the specified pin.">setPinState()</a>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="utils__pins_8h_source.html#l00128">128</a> of file <a class="el" href="utils__pins_8h_source.html">utils_pins.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utils__pins_8h_source.html#l00133">133</a> of file <a class="el" href="utils__pins_8h_source.html">utils_pins.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -370,7 +370,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section warning"><dt>Warning</dt><dd>Atomic (a single sbi/cbi) only for a pin known at compile time. For a pin known at run time it is a read-modify-write of the port: from <a class="el" href="group__GeneralProcessing.html#gafe461d27b9c48d5921c00d521181f12f" title="Main processor loop.">loop()</a>, use <a class="el" href="#a505180a01641b0a5b17a0f2376f9b586" title="Set the Pin state for the specified pin.">setPinState()</a>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="utils__pins_8h_source.html#l00104">104</a> of file <a class="el" href="utils__pins_8h_source.html">utils_pins.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utils__pins_8h_source.html#l00109">109</a> of file <a class="el" href="utils__pins_8h_source.html">utils_pins.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -430,7 +430,7 @@ template&lt;uint16_t pins&gt; </div>
 </dl>
 <p>A port none of <code class="param">pins</code> is on is not touched at all (see <a class="el" href="#af7b4634d92b63c510179ad8040341b72" title="Set the pins as OUTPUT.">setPinsAsOutput()</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="utils__pins_8h_source.html#l00224">224</a> of file <a class="el" href="utils__pins_8h_source.html">utils_pins.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utils__pins_8h_source.html#l00229">229</a> of file <a class="el" href="utils__pins_8h_source.html">utils_pins.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -480,7 +480,7 @@ template&lt;uint16_t pins&gt; </div>
 </dl>
 <p>The registers are volatile: <code>DDRB |= 0</code> is still a read and a write. A port none of <code class="param">pins</code> is on is not touched at all. </p>
 
-<p class="definition">Definition at line <a class="el" href="utils__pins_8h_source.html#l00204">204</a> of file <a class="el" href="utils__pins_8h_source.html">utils_pins.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utils__pins_8h_source.html#l00209">209</a> of file <a class="el" href="utils__pins_8h_source.html">utils_pins.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -540,9 +540,9 @@ template&lt;uint16_t usedPins&gt; </div>
   </dd>
 </dl>
 <p>The ports are volatile: each <code>PORTD |= …</code> is its own read and write, even when another one follows or the mask is 0. So each port is read and written once, and a port none of <code class="param">usedPins</code> is on (PORTB with every pin on 2..7) is not touched at all.</p>
-<dl class="section warning"><dt>Warning</dt><dd>Read-modify-write of PORTD and PORTB: only safe from the ADC ISR (its sole caller), which cannot be interrupted. From <a class="el" href="group__GeneralProcessing.html#gafe461d27b9c48d5921c00d521181f12f" title="Main processor loop.">loop()</a>, use <a class="el" href="#a505180a01641b0a5b17a0f2376f9b586" title="Set the Pin state for the specified pin.">setPinState()</a> or <a class="el" href="#aaec5db9d46ba784c4f16046e6deb6977" title="Toggle the specified pin.">togglePin()</a>: an ISR landing in the middle would have its load pin changes written back to the old state. </dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Read-modify-write of PORTD and PORTB: only safe from the ADC ISR (its sole caller), which cannot be interrupted. From <a class="el" href="group__GeneralProcessing.html#gafe461d27b9c48d5921c00d521181f12f" title="Main processor loop.">loop()</a>, use <a class="el" href="#a505180a01641b0a5b17a0f2376f9b586" title="Set the Pin state for the specified pin.">setPinState()</a> or <a class="el" href="#adab45134ec081b1e227788ca7f613194" title="Toggle the specified pin.">togglePin()</a>: an ISR landing in the middle would have its load pin changes written back to the old state. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="utils__pins_8h_source.html#l00160">160</a> of file <a class="el" href="utils__pins_8h_source.html">utils_pins.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utils__pins_8h_source.html#l00165">165</a> of file <a class="el" href="utils__pins_8h_source.html">utils_pins.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -608,7 +608,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <p>For a pin only known at run time (a relay). The ADC ISR writes the load pins, possibly on the same port, so the port must not be read-modified-written here: the pin is toggled through PINx instead, where writing a 1 toggles that bit of PORTx and writing a 0 leaves the others alone. Only the caller changes this pin, so reading its state first is safe. </p>
 
-<p class="definition">Definition at line <a class="el" href="utils__pins_8h_source.html#l00084">84</a> of file <a class="el" href="utils__pins_8h_source.html">utils_pins.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utils__pins_8h_source.html#l00089">89</a> of file <a class="el" href="utils__pins_8h_source.html">utils_pins.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -626,8 +626,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="aaec5db9d46ba784c4f16046e6deb6977" name="aaec5db9d46ba784c4f16046e6deb6977"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaec5db9d46ba784c4f16046e6deb6977">&#9670;&#160;</a></span>togglePin()</h2>
+<a id="adab45134ec081b1e227788ca7f613194" name="adab45134ec081b1e227788ca7f613194"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adab45134ec081b1e227788ca7f613194">&#9670;&#160;</a></span>togglePin()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -636,37 +636,28 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void constexpr togglePin </td>
+          <td class="memname">void togglePin </td>
           <td>(</td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>pin</em></span></td><td>)</td>
+          <td class="paramtype">const uint8_t</td>          <td class="paramname"><span class="paramname"><em>pin</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>Toggle the specified pin. </p>
+<p>Writing a 1 to a bit of PINx toggles that bit of PORTx, and a 0 leaves the others alone (ATmega328P datasheet, "Toggling the Pin"): one write, no read of the port, so it is safe from <a class="el" href="group__GeneralProcessing.html#gafe461d27b9c48d5921c00d521181f12f" title="Main processor loop.">loop()</a> while the ADC ISR writes the load pins of the same port. A plain assignment, not <code>PINx |= mask</code>: read-modify-written, that would write back a 1 for every pin that reads HIGH, and toggle them all. </p>
 
-<p class="definition">Definition at line <a class="el" href="utils__pins_8h_source.html#l00056">56</a> of file <a class="el" href="utils__pins_8h_source.html">utils_pins.h</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="utils__pins_8h_aaec5db9d46ba784c4f16046e6deb6977_cgraph.png" border="0" usemap="#autils__pins_8h_aaec5db9d46ba784c4f16046e6deb6977_cgraph" alt=""/></div>
-<map name="autils__pins_8h_aaec5db9d46ba784c4f16046e6deb6977_cgraph" id="autils__pins_8h_aaec5db9d46ba784c4f16046e6deb6977_cgraph">
-<area shape="rect" title="Toggle the specified pin." alt="" coords="5,5,88,33"/>
-<area shape="rect" href="utils__bits_8h.html#a23ed26b879b65f5ddf07facc1e4b18bc" title="Set the specified bit to 1." alt="" coords="136,5,201,33"/>
-<area shape="poly" title=" " alt="" coords="88,17,123,19,118,20,88,22"/>
-</map>
-</div>
+<p class="definition">Definition at line <a class="el" href="utils__pins_8h_source.html#l00061">61</a> of file <a class="el" href="utils__pins_8h_source.html">utils_pins.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="utils__pins_8h_aaec5db9d46ba784c4f16046e6deb6977_icgraph.png" border="0" usemap="#autils__pins_8h_aaec5db9d46ba784c4f16046e6deb6977_icgraph" alt=""/></div>
-<map name="autils__pins_8h_aaec5db9d46ba784c4f16046e6deb6977_icgraph" id="autils__pins_8h_aaec5db9d46ba784c4f16046e6deb6977_icgraph">
+<div class="center"><img src="utils__pins_8h_adab45134ec081b1e227788ca7f613194_icgraph.png" border="0" usemap="#autils__pins_8h_adab45134ec081b1e227788ca7f613194_icgraph" alt=""/></div>
+<map name="autils__pins_8h_adab45134ec081b1e227788ca7f613194_icgraph" id="autils__pins_8h_adab45134ec081b1e227788ca7f613194_icgraph">
 <area shape="rect" title="Toggle the specified pin." alt="" coords="320,32,402,60"/>
 <area shape="rect" href="group__GeneralProcessing.html#ga143b5ab1cc611c04c761240ce5687fdd" title="Handles tasks that need to be executed every second." alt="" coords="103,5,272,33"/>
 <area shape="poly" title=" " alt="" coords="302,37,272,35,272,30,307,37"/>

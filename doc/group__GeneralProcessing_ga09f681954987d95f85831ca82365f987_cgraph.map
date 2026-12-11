@@ -1,37 +1,39 @@
 <map id="updatePowerAndVoltageData" name="updatePowerAndVoltageData">
-<area shape="rect" id="Node000001" title="Updates power and voltage data for all phases." alt="" coords="5,161,217,189"/>
-<area shape="rect" id="Node000002" href="$namespaceDatalog.html#ae6899e75179f0cbe5f4bfbbf4de61a45" title="The average power of a datalog period, back at the x1 scale of V_ADC x I_ADC." alt="" coords="513,5,686,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,159,177,101,218,69,264,43,322,25,383,14,442,9,500,10,495,12,443,15,383,19,323,30,266,48,221,73,181,105,126,163"/>
-<area shape="rect" id="Node000003" href="$namespaceDatalog.html#a7704334869b4be2aef18346b7c201ce5" title="The power calibration in fixed point, for watts(), built at compile time." alt="" coords="269,187,460,214"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="217,183,256,189,251,190,218,188"/>
-<area shape="rect" id="Node000008" href="$namespaceDatalog.html#a05836e3079ae85aebb1cf019c3fe4d4c" title="The voltage calibration in fixed point, for vrms(), built at compile time." alt="" coords="265,135,465,162"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="216,162,252,159,247,162,218,167"/>
-<area shape="rect" id="Node000010" href="$namespaceDatalog.html#af8ed1ad7ceb8ed44e3efa7b6353327a8" title="The RMS voltage of a phase." alt="" coords="308,252,422,280"/>
-<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="152,187,312,245,307,248,152,192"/>
-<area shape="rect" id="Node000014" href="$namespaceDatalog.html#a0034ed8f35f1cd9b05161e370ac4d6ca" title="Scaling of the datalog voltage, Vrms_L_x100." alt="" coords="289,304,441,332"/>
-<area shape="poly" id="edge16_Node000001_Node000014" title=" " alt="" coords="128,187,186,237,225,265,266,289,285,299,279,298,263,294,222,269,183,241,126,192"/>
-<area shape="rect" id="Node000015" href="$namespaceDatalog.html#a47c7340a7476be8d077ce05dc1043aaf" title="The average power of a phase, in watts." alt="" coords="307,57,423,85"/>
-<area shape="poly" id="edge17_Node000001_Node000015" title=" " alt="" coords="146,158,316,89,314,94,149,163"/>
-<area shape="rect" id="Node000004" href="$namespaceEnergy.html#a3d00254b7d0089c630b2f863f97a7abe" title="Largest shift that keeps every calibration value within 16 bits." alt="" coords="514,213,685,241"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="461,209,501,215,496,216,461,214"/>
-<area shape="rect" id="Node000007" href="$namespaceEnergy.html#a44bfabeeca8fe61512b44b54519707f5" title="A calibration value as a 16&#45;bit fixed&#45;point constant." alt="" coords="540,161,660,189"/>
-<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="460,188,527,183,522,184,461,193"/>
-<area shape="rect" id="Node000005" href="$namespaceEnergy.html#ab6b5951d040a1d99b3f1f1deecc2da77" title="Largest of the calibration values." alt="" coords="745,188,878,216"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="685,214,732,211,727,212,686,220"/>
-<area shape="rect" id="Node000006" href="$namespaceEnergy.html#a8b5cc27275819b07610576e86d2f009b" title="Largest shift that keeps a value within 16 bits once scaled by 2^shift." alt="" coords="751,123,872,150"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="651,210,685,198,767,159,772,157,687,203,653,215"/>
-<area shape="poly" id="edge8_Node000008_Node000007" title=" " alt="" coords="465,157,527,166,521,167,466,163"/>
-<area shape="rect" id="Node000009" href="$namespaceDatalog.html#a1dc0bffd09a9dedb477b5ca807afdb7e" title="Largest shift that keeps every (factor x calibration value) within 16 bits." alt="" coords="520,109,679,137"/>
-<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="465,135,508,133,503,134,466,140"/>
-<area shape="poly" id="edge10_Node000009_Node000005" title=" " alt="" coords="650,135,687,147,767,182,762,182,685,152,650,140"/>
-<area shape="poly" id="edge11_Node000009_Node000006" title=" " alt="" coords="679,126,738,131,733,132,680,131"/>
-<area shape="rect" id="Node000011" href="$group__TimeCritical.html#ga1c7cf312d47fe59d0ca5be3844bd9320" title="Optimized 16×16→32 unsigned multiplication with assembly." alt="" coords="531,317,668,345"/>
-<area shape="poly" id="edge13_Node000010_Node000011" title=" " alt="" coords="421,278,466,290,538,313,533,313,464,295,420,283"/>
-<area shape="rect" id="Node000012" href="$namespaceDatalog.html#afd0552388cd9274ac59cb71b8d460df0" title="The square root of a mean square, with as many fractional bits as fit." alt="" coords="526,265,674,293"/>
-<area shape="poly" id="edge14_Node000010_Node000012" title=" " alt="" coords="422,266,513,274,507,274,422,272"/>
-<area shape="rect" id="Node000013" href="$namespaceDatalog.html#a2c37cce8c19e81c1cb2f1f7e95237446" title="Square root, rounded to the nearest integer, of the value or of the value normalised." alt="" coords="734,265,889,293"/>
-<area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="674,277,721,279,716,279,674,282"/>
-<area shape="poly" id="edge18_Node000015_Node000002" title=" " alt="" coords="423,56,522,36,517,38,424,61"/>
-<area shape="rect" id="Node000016" href="$group__TimeCritical.html#gabc318f6984145cb3265035f62e21c4d8" title="Optimized 24×16→40 unsigned multiplication, returning bits 8..39." alt="" coords="518,57,682,85"/>
-<area shape="poly" id="edge19_Node000015_Node000016" title=" " alt="" coords="423,69,505,70,500,72,424,74"/>
+<area shape="rect" id="Node000001" title="Updates power and voltage data for all phases." alt="" coords="5,159,217,186"/>
+<area shape="rect" id="Node000002" href="$namespaceDatalog.html#abb5d03e3acd9e07697ac74b2aa515c26" title="The sum of two powers in watts, saturated as watts() is." alt="" coords="281,5,448,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="125,156,182,105,221,75,263,49,295,37,291,40,266,54,224,79,186,109,129,160"/>
+<area shape="rect" id="Node000003" href="$namespaceDatalog.html#ae6899e75179f0cbe5f4bfbbf4de61a45" title="The average power of a datalog period, back at the x1 scale of V_ADC x I_ADC." alt="" coords="513,55,686,82"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="132,156,190,123,226,106,264,93,323,79,384,71,500,65,495,68,385,76,324,84,265,98,228,111,193,127,136,160"/>
+<area shape="rect" id="Node000004" href="$namespaceDatalog.html#a7704334869b4be2aef18346b7c201ce5" title="The power calibration in fixed point, for watts(), built at compile time." alt="" coords="269,211,460,238"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="182,184,281,206,276,208,183,190"/>
+<area shape="rect" id="Node000009" href="$namespaceDatalog.html#a05836e3079ae85aebb1cf019c3fe4d4c" title="The voltage calibration in fixed point, for vrms(), built at compile time." alt="" coords="265,159,465,186"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="216,170,252,171,247,174,218,175"/>
+<area shape="rect" id="Node000011" href="$namespaceDatalog.html#af8ed1ad7ceb8ed44e3efa7b6353327a8" title="The RMS voltage of a phase." alt="" coords="308,289,422,317"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="141,184,325,280,320,283,140,190"/>
+<area shape="rect" id="Node000015" href="$namespaceDatalog.html#a0034ed8f35f1cd9b05161e370ac4d6ca" title="Scaling of the datalog voltage, Vrms_L_x100." alt="" coords="289,341,441,369"/>
+<area shape="poly" id="edge17_Node000001_Node000015" title=" " alt="" coords="123,184,179,253,220,293,266,326,281,336,275,335,263,331,216,297,175,257,121,189"/>
+<area shape="rect" id="Node000016" href="$namespaceDatalog.html#a47c7340a7476be8d077ce05dc1043aaf" title="The average power of a phase, in watts." alt="" coords="307,107,423,134"/>
+<area shape="poly" id="edge18_Node000001_Node000016" title=" " alt="" coords="181,156,293,134,289,137,183,160"/>
+<area shape="rect" id="Node000005" href="$namespaceEnergy.html#a3d00254b7d0089c630b2f863f97a7abe" title="Largest shift that keeps every calibration value within 16 bits." alt="" coords="514,263,685,290"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="431,236,522,258,516,259,431,242"/>
+<area shape="rect" id="Node000008" href="$namespaceEnergy.html#a44bfabeeca8fe61512b44b54519707f5" title="A calibration value as a 16&#45;bit fixed&#45;point constant." alt="" coords="540,211,660,238"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="461,222,527,224,522,225,461,227"/>
+<area shape="rect" id="Node000006" href="$namespaceEnergy.html#ab6b5951d040a1d99b3f1f1deecc2da77" title="Largest of the calibration values." alt="" coords="745,237,878,265"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="685,264,732,260,727,261,686,269"/>
+<area shape="rect" id="Node000007" href="$namespaceEnergy.html#a8b5cc27275819b07610576e86d2f009b" title="Largest shift that keeps a value within 16 bits once scaled by 2^shift." alt="" coords="751,172,872,200"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="651,260,685,247,767,208,772,206,687,252,653,265"/>
+<area shape="poly" id="edge9_Node000009_Node000008" title=" " alt="" coords="431,184,527,207,522,208,431,190"/>
+<area shape="rect" id="Node000010" href="$namespaceDatalog.html#a1dc0bffd09a9dedb477b5ca807afdb7e" title="Largest shift that keeps every (factor x calibration value) within 16 bits." alt="" coords="520,159,679,186"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="465,170,508,172,503,173,466,175"/>
+<area shape="poly" id="edge11_Node000010_Node000006" title=" " alt="" coords="650,184,687,197,767,231,762,231,685,202,650,190"/>
+<area shape="poly" id="edge12_Node000010_Node000007" title=" " alt="" coords="679,175,738,181,733,181,680,180"/>
+<area shape="rect" id="Node000012" href="$group__TimeCritical.html#ga1c7cf312d47fe59d0ca5be3844bd9320" title="Optimized 16×16→32 unsigned multiplication with assembly." alt="" coords="531,367,668,394"/>
+<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="422,313,466,327,514,351,536,362,531,361,512,356,464,332,421,319"/>
+<area shape="rect" id="Node000013" href="$namespaceDatalog.html#afd0552388cd9274ac59cb71b8d460df0" title="The square root of a mean square, with as many fractional bits as fit." alt="" coords="526,315,674,342"/>
+<area shape="poly" id="edge15_Node000011_Node000013" title=" " alt="" coords="422,307,513,319,507,319,422,312"/>
+<area shape="rect" id="Node000014" href="$namespaceDatalog.html#a2c37cce8c19e81c1cb2f1f7e95237446" title="Square root, rounded to the nearest integer, of the value or of the value normalised." alt="" coords="734,315,889,342"/>
+<area shape="poly" id="edge16_Node000013_Node000014" title=" " alt="" coords="674,326,721,328,716,329,674,331"/>
+<area shape="poly" id="edge19_Node000016_Node000003" title=" " alt="" coords="423,105,522,85,517,87,424,110"/>
+<area shape="rect" id="Node000017" href="$group__TimeCritical.html#gabc318f6984145cb3265035f62e21c4d8" title="Optimized 24×16→40 unsigned multiplication, returning bits 8..39." alt="" coords="518,107,682,134"/>
+<area shape="poly" id="edge20_Node000016_Node000017" title=" " alt="" coords="423,118,505,120,500,121,424,123"/>
 </map>
