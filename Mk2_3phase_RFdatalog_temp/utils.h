@@ -3,7 +3,7 @@
  * @author Frédéric Metrich (frederic.metrich@live.fr)
  * @brief Some utility functions
  * @version 0.1
- * @date 2026-11-26
+ * @date 2026-12-11
  *
  * @copyright Copyright (c) 2023-2026
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -14,8 +14,6 @@
 #define UTILS_H
 
 #include <Arduino.h>
-
-#include "FastDivision.h"
 
 #include "config_derived.h"
 #include "constants.h"

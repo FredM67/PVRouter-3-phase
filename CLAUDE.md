@@ -67,6 +67,11 @@ no gcc and no simavr.
   gets a case in `scripts/ci/compile-fail/`. A setting users see also needs its page in the
   documentation repository (FredM67/Mk2PVRouter, French docs), in a PR there or an issue that
   the PR links to.
+- **Configurator:** `configurator/` must always match exactly what the firmware accepts: every
+  check, limit, allowed value and default of `validation.h` and `config.h` has its twin in
+  `validate.js`, `model.js` and the inputs of `app.js`, no stricter and no looser. Any change
+  to a check or a limit in the firmware, even with no new setting, changes the configurator
+  and its tests in the same PR (the `new-setting` skill lists the files).
 - **Single-phase parity:** `Mk2_1phase_RFdatalog_temp` of PVRouter-1-phase derives from this
   firmware, with the same setting names, meaning and syntax; keep them aligned, and say in the PR
   when a change is not ported (or not portable) to the other repository. The same goes for

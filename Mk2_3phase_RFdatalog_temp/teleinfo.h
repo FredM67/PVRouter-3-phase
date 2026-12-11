@@ -17,7 +17,7 @@
  * - **Serial Configuration**: Serial at 9600 baud, 7 data bits, even parity, 1 stop bit.
  *
  * @version 0.2
- * @date 2026-11-24
+ * @date 2026-12-11
  *
  * @copyright Copyright (c) 2025-2026
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -92,7 +92,8 @@ inline char* writeDigits(char* dst, uint16_t value)
  *
  * @param dst Where to write, room for lineSize() bytes.
  * @param tag The tag, at most 4 characters with the index.
- * @param index Appended to the tag as a digit (1-9), none when 0.
+ * @param index Appended to the tag as a digit (1-9), none when 0. validation.h limits the loads,
+ *              relays and sensors to 9, whatever the output type.
  * @param magnitude The magnitude of the value.
  * @param negative Whether the value is negative.
  * @return The end of the line.

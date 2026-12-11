@@ -26,6 +26,9 @@ If you keep your own `config.h`, check these points:
 
   `LOAD()`, `RELAY()` and `ALL_LOADS()` are written as before; a group and single targets can
   now share a list: `{ ALL_LOCAL_LOADS(), RELAY(0) }` ([#238]).
+- **9 dump loads, 9 relays and 9 temperature sensors at most (breaking):** the build refuses
+  more, whatever the output type, and so does the configurator. The IoT output numbers them with
+  one digit (`D1`..`D9`, `R1`..`R9`, `T1`..`T9`); a 10th was sent under a wrong tag ([#288]).
 - **Motherboard:** add `inline constexpr PcbVersion PCB_VERSION{ PcbVersion::OLD };` after
   `#include "config_types.h"`, or `NEW` for the universal 3phaseDiverter board, then recalibrate
   if you choose `NEW`.
@@ -204,6 +207,13 @@ valid load maps ([#160]).
   4 minutes). Both bounds (5 and 255 periods) now apply to the delay that `relays` carries, also
   when it differs from `RELAY_FILTER_DELAY` or is the default 10 minutes; the configurator
   refuses a filter over 255 periods too (5 minutes or more with a 1 s datalog period).
+
+- **Total power above 32.7 kW:** the datalog's total power wrapped to a negative value when the
+  three phases added up to more than 32767 W; it now stays at ±32767 W, as each phase does
+  ([#288]).
+- **`togglePin()`** changes its pin in one instruction (a write to `PINx`): toggling from the main
+  loop could undo a load pin switched by the ADC interrupt in between, on the router and on the
+  remote unit ([#288]).
 
 - **Start-up banner:** the calibration of each phase is printed as `calibration.h` has it, under
   its names there: `f_ctRating`, `f_powerCalPerAmp` and `f_voltageCalNewBoard` on the new board,
@@ -390,4 +400,5 @@ valid load maps ([#160]).
 [#241]: https://github.com/FredM67/PVRouter-3-phase/pull/241
 [#242]: https://github.com/FredM67/PVRouter-3-phase/pull/242
 [#259]: https://github.com/FredM67/PVRouter-3-phase/pull/259
+[#288]: https://github.com/FredM67/PVRouter-3-phase/pull/288
 [#289]: https://github.com/FredM67/PVRouter-3-phase/pull/289

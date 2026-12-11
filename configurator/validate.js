@@ -262,12 +262,10 @@
       if (new Set(all).size !== all.length) error('err.unitDuplicate', field, { unit: u });
     }
 
-    // ---- IoT output: one-digit TeleInfo indexes ----
-    if (M.serialOutputOf(m) === 'IoT') {
-      if (n > M.LIMITS.MAX_IOT_LOADS) error('err.iotLoads', 'loads', { max: M.LIMITS.MAX_IOT_LOADS });
-      if (relays.length > M.LIMITS.MAX_IOT_RELAYS) error('err.iotRelays', 'relays', { max: M.LIMITS.MAX_IOT_RELAYS });
-      if (M.tempSensorPresent(m) && m.temperature.sensors.length > M.LIMITS.MAX_IOT_SENSORS) error('err.iotSensors', 'temperature', { max: M.LIMITS.MAX_IOT_SENSORS });
-    }
+    // ---- at most 9 of each, whatever the output (validation.h) ----
+    if (n > M.LIMITS.MAX_LOADS) error('err.maxLoads', 'loads', { max: M.LIMITS.MAX_LOADS });
+    if (relays.length > M.LIMITS.MAX_RELAYS) error('err.maxRelays', 'relays', { max: M.LIMITS.MAX_RELAYS });
+    if (M.tempSensorPresent(m) && m.temperature.sensors.length > M.LIMITS.MAX_SENSORS) error('err.maxSensors', 'temperature', { max: M.LIMITS.MAX_SENSORS });
 
     // ---- mk2Wifi ----
     if (m.mk2wifi.enabled) {
