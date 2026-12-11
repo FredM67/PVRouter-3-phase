@@ -29,6 +29,14 @@ If you keep your own `config.h`, check these points:
 - **9 dump loads, 9 relays and 9 temperature sensors at most (breaking):** the build refuses
   more, whatever the output type, and so does the configurator. The IoT output numbers them with
   one digit (`D1`..`D9`, `R1`..`R9`, `T1`..`T9`); a 10th was sent under a wrong tag ([#288]).
+- **RFM69 pins (breaking):** `RF_CS_PIN` and `RF_IRQ_PIN` leave `config_rf.h`. The router PCB
+  wires the module to D10 and D2, so they are no longer settings: they are in `utils_rf.h`, and
+  the build refuses any other value. Delete both lines from your `config_rf.h`; while they are
+  there, the build stops on *redefinition of 'constexpr const uint8_t RFConfig::RF_CS_PIN'* ([#290]).
+  The same goes for `RemoteLoadReceiver/config_rf.h`: its PCB wires the module to the same pins,
+  now in `receiver.cpp`, which also refuses a load or status LED outside D3 to D9 (D0 to D2 and D10
+  to D13 are taken, A0 to A5 are the analog inputs of the PCB), and two outputs on one pin. So
+  does the configurator, which offered A0 to A5 for remote units: the receiver could not drive them.
 - **Motherboard:** add `inline constexpr PcbVersion PCB_VERSION{ PcbVersion::OLD };` after
   `#include "config_types.h"`, or `NEW` for the universal 3phaseDiverter board, then recalibrate
   if you choose `NEW`.
@@ -402,3 +410,4 @@ valid load maps ([#160]).
 [#259]: https://github.com/FredM67/PVRouter-3-phase/pull/259
 [#288]: https://github.com/FredM67/PVRouter-3-phase/pull/288
 [#289]: https://github.com/FredM67/PVRouter-3-phase/pull/289
+[#290]: https://github.com/FredM67/PVRouter-3-phase/pull/290

@@ -10,7 +10,7 @@
  *
  * @details Provides shared RFM69 radio instance and data logging functionality.
  *          Can be used standalone for data logging or together with remote loads.
- *          RF configuration is centralized in config_rf.h
+ *          RF settings are in config_rf.h; the pins, fixed by the PCB, are below.
  */
 
 #ifndef _UTILS_RF_H
@@ -22,6 +22,18 @@
 #include <RFM69.h>
 #include <RFM69registers.h>
 #include <SPI.h>
+
+/**
+ * @brief The RFM69 pins, as the router PCB wires them
+ * @details Not a setting: the traces fix them (validation.h refuses any other value).
+ *          A config_rf.h written before they moved here still defines them: the build
+ *          stops on a redefinition, delete the two lines from your config_rf.h.
+ */
+namespace RFConfig
+{
+inline constexpr uint8_t RF_CS_PIN{ 10 }; /**< SPI Chip Select, D10 (moved from config_rf.h: delete it there) */
+inline constexpr uint8_t RF_IRQ_PIN{ 2 }; /**< Interrupt, D2 = INT0 (moved from config_rf.h: delete it there) */
+}
 
 inline constexpr bool RF_CHIP_PRESENT{ REMOTE_LOADS_PRESENT || RF_LOGGING_PRESENT };
 

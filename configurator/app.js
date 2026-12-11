@@ -999,7 +999,7 @@
   function units(p) {
     const count = M.remoteUnitsUsed(m);
     if (!count) return null;
-    const pins = [3, 4, 5, 6, 7, 8, 9, 14, 15, 16, 17, 18, 19];
+    const pins = [3, 4, 5, 6, 7, 8, 9];
     return section(
       'units',
       'sec.units',
