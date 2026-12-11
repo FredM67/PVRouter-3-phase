@@ -1,0 +1,5 @@
+<map id="SharedRF::BoundedRFM69::waitFor" name="SharedRF::BoundedRFM69::waitFor">
+<area shape="rect" id="Node000001" title="Wait for a flag of a status register, limitMs at most." alt="" coords="246,5,438,50"/>
+<area shape="rect" id="Node000002" href="$classSharedRF_1_1BoundedRFM69.html#ad1957dfc35c433f6646101741845eddd" title="Send a frame without ACK, never blocking for more than a few tens of ms." alt="" coords="5,5,198,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="228,28,198,30,198,25,233,27"/>
+</map>

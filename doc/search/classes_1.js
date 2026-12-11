@@ -9,5 +9,6 @@ var searchData=
   ['booststart_6',['BoostStart',['../structBoostStart.html',1,'']]],
   ['boosttable_7',['BoostTable',['../structBoostTable.html',1,'']]],
   ['boostwindow_8',['BoostWindow',['../structBoostWindow.html',1,'']]],
-  ['bucket_9',['Bucket',['../structLoadPriorities_1_1Bucket.html',1,'LoadPriorities']]]
+  ['boundedrfm69_9',['BoundedRFM69',['../classSharedRF_1_1BoundedRFM69.html',1,'SharedRF']]],
+  ['bucket_10',['Bucket',['../structLoadPriorities_1_1Bucket.html',1,'LoadPriorities']]]
 ];

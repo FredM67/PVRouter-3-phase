@@ -40,12 +40,13 @@ var searchData=
   ['booststart_37',['BoostStart',['../structBoostStart.html',1,'']]],
   ['boosttable_38',['BoostTable',['../structBoostTable.html',1,'']]],
   ['boostwindow_39',['BoostWindow',['../structBoostWindow.html',1,'']]],
-  ['branch_5fname_40',['BRANCH_NAME',['../version_8h.html#a2372128ceadf4346a0a2fe0995e719aa',1,'version.h']]],
-  ['bucket_41',['Bucket',['../structLoadPriorities_1_1Bucket.html',1,'LoadPriorities']]],
-  ['bucketlevels_42',['bucketLevels',['../processing_8cpp.html#a67fcde288d48bd9b81fd10b71fc1ea07',1,'processing.cpp']]],
-  ['buffer_43',['buffer',['../classReference.html#aad8e85aa5362d439b4bcb55d8fd2434b',1,'Reference']]],
-  ['bufferpos_44',['bufferPos',['../classReference.html#a3dfaff4bb14a75f76eb81800abc22af5',1,'Reference']]],
-  ['build_5fenv_45',['BUILD_ENV',['../version_8h.html#aa4934c3294be3a9291fc70721aaaf8f0',1,'version.h']]],
-  ['bus_46',['bus',['../classRomSearch.html#a728466b167de9ae08bc73be009b11b7c',1,'RomSearch']]],
-  ['busy_47',['busy',['../namespaceSerialOutput.html#afc1b88b24077b89e9c80e4ecc709b64c',1,'SerialOutput']]]
+  ['boundedrfm69_40',['BoundedRFM69',['../classSharedRF_1_1BoundedRFM69.html',1,'SharedRF']]],
+  ['branch_5fname_41',['BRANCH_NAME',['../version_8h.html#a2372128ceadf4346a0a2fe0995e719aa',1,'version.h']]],
+  ['bucket_42',['Bucket',['../structLoadPriorities_1_1Bucket.html',1,'LoadPriorities']]],
+  ['bucketlevels_43',['bucketLevels',['../processing_8cpp.html#a67fcde288d48bd9b81fd10b71fc1ea07',1,'processing.cpp']]],
+  ['buffer_44',['buffer',['../classReference.html#aad8e85aa5362d439b4bcb55d8fd2434b',1,'Reference']]],
+  ['bufferpos_45',['bufferPos',['../classReference.html#a3dfaff4bb14a75f76eb81800abc22af5',1,'Reference']]],
+  ['build_5fenv_46',['BUILD_ENV',['../version_8h.html#aa4934c3294be3a9291fc70721aaaf8f0',1,'version.h']]],
+  ['bus_47',['bus',['../classRomSearch.html#a728466b167de9ae08bc73be009b11b7c',1,'RomSearch']]],
+  ['busy_48',['busy',['../namespaceSerialOutput.html#afc1b88b24077b89e9c80e4ecc709b64c',1,'SerialOutput']]]
 ];

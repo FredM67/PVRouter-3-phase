@@ -66,13 +66,14 @@ var searchData=
   ['cr_63',['CR',['../classReference.html#ad6e971ed46573c2c33766755b41037b4',1,'Reference::CR'],['../namespaceTeleInfo.html#aa77c385f6a35cd13c3d06b520d0bcb4d',1,'TeleInfo::CR']]],
   ['crc8_64',['crc8',['../namespaceDS18B20.html#a0ecb269888a40e4a3edad6d1864c79af',1,'DS18B20']]],
   ['critical_20functions_65',['Time-critical functions',['../group__TimeCritical.html',1,'']]],
-  ['ct_5ffilter_2eh_66',['ct_filter.h',['../ct__filter_8h.html',1,'']]],
-  ['ctfilter_67',['CtFilter',['../namespaceCtFilter.html',1,'']]],
-  ['current_68',['current',['../namespaceSerialOutput.html#af451e3584b406603f6004d4689587970',1,'SerialOutput']]],
-  ['current_5famplitude_69',['CURRENT_AMPLITUDE',['../native_2test__power__rms__comparison_2test__main_8cpp.html#afcc9ea03c197b8ff6f065f7465af4079',1,'test_main.cpp']]],
-  ['current_5ftime_70',['CURRENT_TIME',['../version_8h.html#a61eabc8e73414cfe55910effa8bcc4ef',1,'version.h']]],
-  ['cycle_71',['cycle',['../native_2test__remote__loads_2test__main_8cpp.html#aaec8897a0d016b7a6930a2b2ca2654b3',1,'test_main.cpp']]],
-  ['cycles_72',['Cycles',['../structCycles.html',1,'']]],
-  ['cycles_73',['cycles',['../structTestStats.html#a202769bb6aceb308d2655f53c1765603',1,'TestStats']]],
-  ['cyclessincelastupdate_74',['cyclesSinceLastUpdate',['../structRemoteUnitState.html#ad2291ffee9d3852705db8b337d099821',1,'RemoteUnitState']]]
+  ['csma_5flimit_5fms_66',['CSMA_LIMIT_MS',['../classSharedRF_1_1BoundedRFM69.html#a44f7c025d69a9f90bd3f9e38ac79fdcd',1,'SharedRF::BoundedRFM69']]],
+  ['ct_5ffilter_2eh_67',['ct_filter.h',['../ct__filter_8h.html',1,'']]],
+  ['ctfilter_68',['CtFilter',['../namespaceCtFilter.html',1,'']]],
+  ['current_69',['current',['../namespaceSerialOutput.html#af451e3584b406603f6004d4689587970',1,'SerialOutput']]],
+  ['current_5famplitude_70',['CURRENT_AMPLITUDE',['../native_2test__power__rms__comparison_2test__main_8cpp.html#afcc9ea03c197b8ff6f065f7465af4079',1,'test_main.cpp']]],
+  ['current_5ftime_71',['CURRENT_TIME',['../version_8h.html#a61eabc8e73414cfe55910effa8bcc4ef',1,'version.h']]],
+  ['cycle_72',['cycle',['../native_2test__remote__loads_2test__main_8cpp.html#aaec8897a0d016b7a6930a2b2ca2654b3',1,'test_main.cpp']]],
+  ['cycles_73',['Cycles',['../structCycles.html',1,'']]],
+  ['cycles_74',['cycles',['../structTestStats.html#a202769bb6aceb308d2655f53c1765603',1,'TestStats']]],
+  ['cyclessincelastupdate_75',['cyclesSinceLastUpdate',['../structRemoteUnitState.html#ad2291ffee9d3852705db8b337d099821',1,'RemoteUnitState']]]
 ];

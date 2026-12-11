@@ -1,5 +1,7 @@
 <map id="processRemoteLoadTransmissions" name="processRemoteLoadTransmissions">
 <area shape="rect" id="Node000001" title="Process pending RF transmissions." alt="" coords="5,5,251,33"/>
-<area shape="rect" id="Node000002" href="$namespaceSharedRF.html#a1885bc1c65805664c2ad68a37868cd57" title="Accessor for the shared RFM69 instance." alt="" coords="299,5,422,33"/>
+<area shape="rect" id="Node000002" href="$namespaceSharedRF.html#a1d70e03b5fab37de17affc64544a466a" title="Send a frame; a module that does not answer is marked as not initialized." alt="" coords="299,5,420,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="251,17,286,19,280,19,251,22"/>
+<area shape="rect" id="Node000003" href="$namespaceSharedRF.html#a3fff2f78948cb6c3fa9d05468e8fdd53" title="Accessor for the shared RFM69 instance." alt="" coords="468,5,591,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="420,17,455,19,450,19,420,22"/>
 </map>

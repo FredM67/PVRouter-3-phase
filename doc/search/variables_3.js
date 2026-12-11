@@ -18,8 +18,9 @@ var searchData=
   ['count_15',['count',['../structPinList.html#a7969ec092ecd8e3ca47f5ca63a3d4e54',1,'PinList::count'],['../structRecordingRadio.html#a85cb12305a94753304256812a5e5763e',1,'RecordingRadio::count']]],
   ['countloadon_16',['countLoadON',['../processing_8cpp.html#a2f61fd181a2806e678e5473eaad03891',1,'processing.cpp']]],
   ['cr_17',['CR',['../classReference.html#ad6e971ed46573c2c33766755b41037b4',1,'Reference::CR'],['../namespaceTeleInfo.html#aa77c385f6a35cd13c3d06b520d0bcb4d',1,'TeleInfo::CR']]],
-  ['current_18',['current',['../namespaceSerialOutput.html#af451e3584b406603f6004d4689587970',1,'SerialOutput']]],
-  ['current_5famplitude_19',['CURRENT_AMPLITUDE',['../native_2test__power__rms__comparison_2test__main_8cpp.html#afcc9ea03c197b8ff6f065f7465af4079',1,'test_main.cpp']]],
-  ['cycles_20',['cycles',['../structTestStats.html#a202769bb6aceb308d2655f53c1765603',1,'TestStats']]],
-  ['cyclessincelastupdate_21',['cyclesSinceLastUpdate',['../structRemoteUnitState.html#ad2291ffee9d3852705db8b337d099821',1,'RemoteUnitState']]]
+  ['csma_5flimit_5fms_18',['CSMA_LIMIT_MS',['../classSharedRF_1_1BoundedRFM69.html#a44f7c025d69a9f90bd3f9e38ac79fdcd',1,'SharedRF::BoundedRFM69']]],
+  ['current_19',['current',['../namespaceSerialOutput.html#af451e3584b406603f6004d4689587970',1,'SerialOutput']]],
+  ['current_5famplitude_20',['CURRENT_AMPLITUDE',['../native_2test__power__rms__comparison_2test__main_8cpp.html#afcc9ea03c197b8ff6f065f7465af4079',1,'test_main.cpp']]],
+  ['cycles_21',['cycles',['../structTestStats.html#a202769bb6aceb308d2655f53c1765603',1,'TestStats']]],
+  ['cyclessincelastupdate_22',['cyclesSinceLastUpdate',['../structRemoteUnitState.html#ad2291ffee9d3852705db8b337d099821',1,'RemoteUnitState']]]
 ];

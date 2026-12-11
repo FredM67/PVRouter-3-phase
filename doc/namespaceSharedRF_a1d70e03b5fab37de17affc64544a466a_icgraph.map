@@ -1,0 +1,12 @@
+<map id="SharedRF::send" name="SharedRF::send">
+<area shape="rect" id="Node000001" title="Send a frame; a module that does not answer is marked as not initialized." alt="" coords="549,32,671,60"/>
+<area shape="rect" id="Node000002" href="$remote__loads_8h.html#a211dca9dd78a03ea9ec6cdd620ad85bb" title="Process pending RF transmissions." alt="" coords="103,5,348,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="531,41,348,30,348,25,537,40"/>
+<area shape="rect" id="Node000004" href="$utils__rf_8h.html#af4688adbf4f3ed19323b79cf2fa2272b" title="Send RF data to gateway." alt="" coords="396,57,501,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="536,58,502,66,501,60,531,58"/>
+<area shape="rect" id="Node000003" href="$group__GeneralProcessing.html#gafe461d27b9c48d5921c00d521181f12f" title="Main processor loop." alt="" coords="5,32,55,60"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="103,38,56,45,54,40,107,34"/>
+<area shape="rect" id="Node000005" href="$group__GeneralProcessing.html#gade56d6fce22a518b8feff1a150461f94" title="Prints or sends telemetry data logs based on the selected output format." alt="" coords="175,57,276,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="378,71,276,74,276,69,383,71"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="159,65,55,52,55,46,161,60"/>
+</map>

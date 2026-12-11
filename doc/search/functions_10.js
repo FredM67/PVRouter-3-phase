@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['radio_0',['radio',['../namespaceSharedRF.html#a1885bc1c65805664c2ad68a37868cd57',1,'SharedRF']]],
+  ['radio_0',['radio',['../namespaceSharedRF.html#a3fff2f78948cb6c3fa9d05468e8fdd53',1,'SharedRF']]],
   ['readboost_1',['readBoost',['../group__DualTariff.html#ga686c4ecdf9da4efb37be3fe956774d83',1,'dualtariff.h']]],
   ['readpinedges_2',['readPinEdges',['../group__GeneralProcessing.html#gad44625fcec1a89332de1ca29930f28ea',1,'main.cpp']]],
   ['readscratchpad_3',['readScratchpad',['../classTempSensors.html#a4f439e82b504958e36285d46f0746b8b',1,'TempSensors']]],

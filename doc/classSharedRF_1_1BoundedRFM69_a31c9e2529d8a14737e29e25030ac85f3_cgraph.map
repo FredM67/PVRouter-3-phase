@@ -1,0 +1,5 @@
+<map id="SharedRF::BoundedRFM69::waitFor" name="SharedRF::BoundedRFM69::waitFor">
+<area shape="rect" id="Node000001" title="Wait for a flag of a status register, limitMs at most." alt="" coords="5,5,198,50"/>
+<area shape="rect" id="Node000002" href="$classSharedRF_1_1BoundedRFM69.html#ae78dd9cd1c7194c2b851b4b269f445d7" title=" " alt="" coords="246,14,473,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,25,233,27,227,28,198,30"/>
+</map>

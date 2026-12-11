@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['radio_0',['radio',['../namespaceSharedRF.html#a1885bc1c65805664c2ad68a37868cd57',1,'SharedRF']]],
+  ['radio_0',['radio',['../namespaceSharedRF.html#a3fff2f78948cb6c3fa9d05468e8fdd53',1,'SharedRF']]],
   ['read_1',['READ',['../namespaceTempSchedule.html#a2873761ced053259bab7b235a274e6f8a3466fab4975481651940ed328aa990e4',1,'TempSchedule']]],
   ['read_5fscratchpad_2',['READ_SCRATCHPAD',['../ds18b20_8h.html#a4efcca8a8902b210fd176b46753964f1',1,'ds18b20.h']]],
   ['readboost_3',['readBoost',['../group__DualTariff.html#ga686c4ecdf9da4efb37be3fe956774d83',1,'dualtariff.h']]],

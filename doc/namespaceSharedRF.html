@@ -85,17 +85,27 @@ $(function(){ initResizable(false); });
 <div id="doc-content">
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
 <a href="#func-members">Functions</a> &#124;
 <a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">SharedRF Namespace Reference</div></div>
 </div><!--header-->
 <div class="contents">
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSharedRF_1_1BoundedRFM69.html">BoundedRFM69</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The RFM69 driver, with a send that cannot block the main loop.  <a href="classSharedRF_1_1BoundedRFM69.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a1885bc1c65805664c2ad68a37868cd57" id="r_a1885bc1c65805664c2ad68a37868cd57"><td class="memItemLeft" align="right" valign="top">RFM69 &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1885bc1c65805664c2ad68a37868cd57">radio</a> ()</td></tr>
-<tr class="memdesc:a1885bc1c65805664c2ad68a37868cd57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accessor for the shared RFM69 instance.  <br /></td></tr>
-<tr class="separator:a1885bc1c65805664c2ad68a37868cd57"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3fff2f78948cb6c3fa9d05468e8fdd53" id="r_a3fff2f78948cb6c3fa9d05468e8fdd53"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSharedRF_1_1BoundedRFM69.html">BoundedRFM69</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3fff2f78948cb6c3fa9d05468e8fdd53">radio</a> ()</td></tr>
+<tr class="memdesc:a3fff2f78948cb6c3fa9d05468e8fdd53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accessor for the shared RFM69 instance.  <br /></td></tr>
+<tr class="separator:a3fff2f78948cb6c3fa9d05468e8fdd53"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d70e03b5fab37de17affc64544a466a" id="r_a1d70e03b5fab37de17affc64544a466a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d70e03b5fab37de17affc64544a466a">send</a> (const uint8_t toAddress, const void *buffer, const uint8_t bufferSize)</td></tr>
+<tr class="memdesc:a1d70e03b5fab37de17affc64544a466a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send a frame; a module that does not answer is marked as not initialized.  <br /></td></tr>
+<tr class="separator:a1d70e03b5fab37de17affc64544a466a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -103,8 +113,8 @@ Variables</h2></td></tr>
 <tr class="separator:a51e7c524b154b77701017a222f4ddd60"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function Documentation</h2>
-<a id="a1885bc1c65805664c2ad68a37868cd57" name="a1885bc1c65805664c2ad68a37868cd57"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1885bc1c65805664c2ad68a37868cd57">&#9670;&#160;</a></span>radio()</h2>
+<a id="a3fff2f78948cb6c3fa9d05468e8fdd53" name="a3fff2f78948cb6c3fa9d05468e8fdd53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3fff2f78948cb6c3fa9d05468e8fdd53">&#9670;&#160;</a></span>radio()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -113,7 +123,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">RFM69 &amp; SharedRF::radio </td>
+          <td class="memname"><a class="el" href="classSharedRF_1_1BoundedRFM69.html">BoundedRFM69</a> &amp; SharedRF::radio </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -130,29 +140,97 @@ Variables</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="classReference.html" title="The buffered TeleInfo class of the firmware, as it was (utoa() aside): the reference of the frame....">Reference</a> to the one and only RFM69 object</dd></dl>
 <p>The radio is a function-local static rather than a namespace-scope object on purpose. A namespace-scope RFM69 would have a dynamic initializer, which is emitted into <code>.init_array</code> whether or not any RF feature is enabled, and that reference alone drags the whole RFM69 driver (~2.9 kB of flash) into every build. As a function-local static it is only created if this function is actually called, so with <code>RF_CHIP_PRESENT == false</code> the linker drops it. </p>
 
-<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00044">44</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00129">129</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="namespaceSharedRF_a1885bc1c65805664c2ad68a37868cd57_icgraph.png" border="0" usemap="#anamespaceSharedRF_a1885bc1c65805664c2ad68a37868cd57_icgraph" alt=""/></div>
-<map name="anamespaceSharedRF_a1885bc1c65805664c2ad68a37868cd57_icgraph" id="anamespaceSharedRF_a1885bc1c65805664c2ad68a37868cd57_icgraph">
-<area shape="rect" title="Accessor for the shared RFM69 instance." alt="" coords="557,59,681,86"/>
-<area shape="rect" href="utils__rf_8h.html#af054c00af4d014f9db280e6e6e19e968" title="Initialize the shared RF module." alt="" coords="410,7,504,34"/>
-<area shape="poly" title=" " alt="" coords="556,53,502,38,503,32,561,53"/>
-<area shape="rect" href="remote__loads_8h.html#a211dca9dd78a03ea9ec6cdd620ad85bb" title="Process pending RF transmissions." alt="" coords="111,109,356,137"/>
-<area shape="poly" title=" " alt="" coords="550,90,510,100,357,118,356,113,509,95,545,91"/>
-<area shape="rect" href="utils__rf_8h.html#af4688adbf4f3ed19323b79cf2fa2272b" title="Send RF data to gateway." alt="" coords="404,59,509,86"/>
-<area shape="poly" title=" " alt="" coords="539,73,510,75,510,70,544,72"/>
-<area shape="rect" href="group__Initialization.html#gadeeaa08a0a50d8535fdf2c8a92d4aebc" title="Initializes the processing engine, including ports, load states, and ADC setup." alt="" coords="160,5,307,33"/>
-<area shape="poly" title=" " alt="" coords="391,21,308,22,307,17,396,19"/>
-<area shape="rect" href="group__GeneralProcessing.html#gade56d6fce22a518b8feff1a150461f94" title="Prints or sends telemetry data logs based on the selected output format." alt="" coords="183,57,284,85"/>
-<area shape="poly" title=" " alt="" coords="392,36,357,47,284,63,283,58,355,42,397,35"/>
-<area shape="rect" href="group__Initialization.html#ga4fc01d736fe50cf5b977f755b675f11d" title="Called once during startup." alt="" coords="5,5,63,33"/>
-<area shape="poly" title=" " alt="" coords="142,21,64,22,62,17,146,17"/>
-<area shape="rect" href="group__GeneralProcessing.html#gafe461d27b9c48d5921c00d521181f12f" title="Main processor loop." alt="" coords="9,83,59,110"/>
-<area shape="poly" title=" " alt="" coords="167,82,59,96,58,91,168,77"/>
-<area shape="poly" title=" " alt="" coords="108,108,59,102,59,97,113,105"/>
-<area shape="poly" title=" " alt="" coords="386,73,284,74,284,69,391,72"/>
+<div class="center"><img src="namespaceSharedRF_a3fff2f78948cb6c3fa9d05468e8fdd53_icgraph.png" border="0" usemap="#anamespaceSharedRF_a3fff2f78948cb6c3fa9d05468e8fdd53_icgraph" alt=""/></div>
+<map name="anamespaceSharedRF_a3fff2f78948cb6c3fa9d05468e8fdd53_icgraph" id="anamespaceSharedRF_a3fff2f78948cb6c3fa9d05468e8fdd53_icgraph">
+<area shape="rect" title="Accessor for the shared RFM69 instance." alt="" coords="761,83,884,110"/>
+<area shape="rect" href="utils__rf_8h.html#af054c00af4d014f9db280e6e6e19e968" title="Initialize the shared RF module." alt="" coords="605,56,699,84"/>
+<area shape="poly" title=" " alt="" coords="743,85,700,80,700,75,748,84"/>
+<area shape="rect" href="namespaceSharedRF.html#a1d70e03b5fab37de17affc64544a466a" title="Send a frame; a module that does not answer is marked as not initialized." alt="" coords="591,108,713,136"/>
+<area shape="poly" title=" " alt="" coords="748,108,714,115,713,110,743,108"/>
+<area shape="rect" href="group__Initialization.html#gadeeaa08a0a50d8535fdf2c8a92d4aebc" title="Initializes the processing engine, including ports, load states, and ADC setup." alt="" coords="396,5,543,33"/>
+<area shape="poly" title=" " alt="" coords="587,53,522,36,522,31,592,53"/>
+<area shape="rect" href="group__GeneralProcessing.html#gade56d6fce22a518b8feff1a150461f94" title="Prints or sends telemetry data logs based on the selected output format." alt="" coords="175,105,276,133"/>
+<area shape="poly" title=" " alt="" coords="587,76,396,98,276,114,275,109,396,93,592,75"/>
+<area shape="rect" href="group__Initialization.html#ga4fc01d736fe50cf5b977f755b675f11d" title="Called once during startup." alt="" coords="197,5,254,33"/>
+<area shape="poly" title=" " alt="" coords="379,20,255,22,254,17,383,18"/>
+<area shape="rect" href="group__GeneralProcessing.html#gafe461d27b9c48d5921c00d521181f12f" title="Main processor loop." alt="" coords="5,132,55,160"/>
+<area shape="poly" title=" " alt="" coords="160,131,56,145,55,140,160,125"/>
+<area shape="rect" href="remote__loads_8h.html#a211dca9dd78a03ea9ec6cdd620ad85bb" title="Process pending RF transmissions." alt="" coords="103,157,348,185"/>
+<area shape="poly" title=" " alt="" coords="581,139,544,148,444,160,349,168,348,163,444,155,543,143,575,140"/>
+<area shape="rect" href="utils__rf_8h.html#af4688adbf4f3ed19323b79cf2fa2272b" title="Send RF data to gateway." alt="" coords="417,107,522,134"/>
+<area shape="poly" title=" " alt="" coords="573,121,523,124,523,118,578,121"/>
+<area shape="poly" title=" " alt="" coords="97,156,55,152,55,146,101,153"/>
+<area shape="poly" title=" " alt="" coords="399,121,276,122,276,117,404,120"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a1d70e03b5fab37de17affc64544a466a" name="a1d70e03b5fab37de17affc64544a466a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d70e03b5fab37de17affc64544a466a">&#9670;&#160;</a></span>send()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SharedRF::send </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t</td>          <td class="paramname"><span class="paramname"><em>toAddress</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const uint8_t</td>          <td class="paramname"><span class="paramname"><em>bufferSize</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Send a frame; a module that does not answer is marked as not initialized. </p>
+<p>Nothing more is sent until <a class="el" href="group__GeneralProcessing.html#gade56d6fce22a518b8feff1a150461f94" title="Prints or sends telemetry data logs based on the selected output format.">sendResults()</a> has brought the module up again (it retries the initialization once per datalog period). </p>
+
+<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00142">142</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="namespaceSharedRF_a1d70e03b5fab37de17affc64544a466a_cgraph.png" border="0" usemap="#anamespaceSharedRF_a1d70e03b5fab37de17affc64544a466a_cgraph" alt=""/></div>
+<map name="anamespaceSharedRF_a1d70e03b5fab37de17affc64544a466a_cgraph" id="anamespaceSharedRF_a1d70e03b5fab37de17affc64544a466a_cgraph">
+<area shape="rect" title="Send a frame; a module that does not answer is marked as not initialized." alt="" coords="5,5,127,33"/>
+<area shape="rect" href="namespaceSharedRF.html#a3fff2f78948cb6c3fa9d05468e8fdd53" title="Accessor for the shared RFM69 instance." alt="" coords="175,5,298,33"/>
+<area shape="poly" title=" " alt="" coords="127,17,162,19,157,19,127,22"/>
+</map>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="namespaceSharedRF_a1d70e03b5fab37de17affc64544a466a_icgraph.png" border="0" usemap="#anamespaceSharedRF_a1d70e03b5fab37de17affc64544a466a_icgraph" alt=""/></div>
+<map name="anamespaceSharedRF_a1d70e03b5fab37de17affc64544a466a_icgraph" id="anamespaceSharedRF_a1d70e03b5fab37de17affc64544a466a_icgraph">
+<area shape="rect" title="Send a frame; a module that does not answer is marked as not initialized." alt="" coords="549,32,671,60"/>
+<area shape="rect" href="remote__loads_8h.html#a211dca9dd78a03ea9ec6cdd620ad85bb" title="Process pending RF transmissions." alt="" coords="103,5,348,33"/>
+<area shape="poly" title=" " alt="" coords="531,41,348,30,348,25,537,40"/>
+<area shape="rect" href="utils__rf_8h.html#af4688adbf4f3ed19323b79cf2fa2272b" title="Send RF data to gateway." alt="" coords="396,57,501,85"/>
+<area shape="poly" title=" " alt="" coords="536,58,502,66,501,60,531,58"/>
+<area shape="rect" href="group__GeneralProcessing.html#gafe461d27b9c48d5921c00d521181f12f" title="Main processor loop." alt="" coords="5,32,55,60"/>
+<area shape="poly" title=" " alt="" coords="103,38,56,45,54,40,107,34"/>
+<area shape="rect" href="group__GeneralProcessing.html#gade56d6fce22a518b8feff1a150461f94" title="Prints or sends telemetry data logs based on the selected output format." alt="" coords="175,57,276,85"/>
+<area shape="poly" title=" " alt="" coords="378,71,276,74,276,69,383,71"/>
+<area shape="poly" title=" " alt="" coords="159,65,55,52,55,46,161,60"/>
 </map>
 </div>
 
@@ -180,7 +258,7 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 <p>Track initialization state </p>
 
-<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00050">50</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00135">135</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
 
 </div>
 </div>

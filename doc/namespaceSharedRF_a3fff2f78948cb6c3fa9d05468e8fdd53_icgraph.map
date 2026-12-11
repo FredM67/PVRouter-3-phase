@@ -1,0 +1,21 @@
+<map id="SharedRF::radio" name="SharedRF::radio">
+<area shape="rect" id="Node000001" title="Accessor for the shared RFM69 instance." alt="" coords="761,83,884,110"/>
+<area shape="rect" id="Node000002" href="$utils__rf_8h.html#af054c00af4d014f9db280e6e6e19e968" title="Initialize the shared RF module." alt="" coords="605,56,699,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="743,85,700,80,700,75,748,84"/>
+<area shape="rect" id="Node000007" href="$namespaceSharedRF.html#a1d70e03b5fab37de17affc64544a466a" title="Send a frame; a module that does not answer is marked as not initialized." alt="" coords="591,108,713,136"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="748,108,714,115,713,110,743,108"/>
+<area shape="rect" id="Node000003" href="$group__Initialization.html#gadeeaa08a0a50d8535fdf2c8a92d4aebc" title="Initializes the processing engine, including ports, load states, and ADC setup." alt="" coords="396,5,543,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="587,53,522,36,522,31,592,53"/>
+<area shape="rect" id="Node000005" href="$group__GeneralProcessing.html#gade56d6fce22a518b8feff1a150461f94" title="Prints or sends telemetry data logs based on the selected output format." alt="" coords="175,105,276,133"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="587,76,396,98,276,114,275,109,396,93,592,75"/>
+<area shape="rect" id="Node000004" href="$group__Initialization.html#ga4fc01d736fe50cf5b977f755b675f11d" title="Called once during startup." alt="" coords="197,5,254,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="379,20,255,22,254,17,383,18"/>
+<area shape="rect" id="Node000006" href="$group__GeneralProcessing.html#gafe461d27b9c48d5921c00d521181f12f" title="Main processor loop." alt="" coords="5,132,55,160"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="160,131,56,145,55,140,160,125"/>
+<area shape="rect" id="Node000008" href="$remote__loads_8h.html#a211dca9dd78a03ea9ec6cdd620ad85bb" title="Process pending RF transmissions." alt="" coords="103,157,348,185"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="581,139,544,148,444,160,349,168,348,163,444,155,543,143,575,140"/>
+<area shape="rect" id="Node000009" href="$utils__rf_8h.html#af4688adbf4f3ed19323b79cf2fa2272b" title="Send RF data to gateway." alt="" coords="417,107,522,134"/>
+<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="573,121,523,124,523,118,578,121"/>
+<area shape="poly" id="edge8_Node000008_Node000006" title=" " alt="" coords="97,156,55,152,55,146,101,153"/>
+<area shape="poly" id="edge10_Node000009_Node000005" title=" " alt="" coords="399,121,276,122,276,117,404,120"/>
+</map>
