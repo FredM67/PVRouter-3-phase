@@ -4,8 +4,9 @@
 # through, or rejects a good one, shows up here instead of on someone's water heater.
 #
 # Each case in compile-fail/*.sh edits the shipped config*.h with 'replace' (calibration.h with
-# 'replace_calibration') and the helpers below, and sets 'expect' to a part of the static_assert
-# message. An empty 'expect' means the settings are good and the build must succeed.
+# 'replace_calibration', utils_rf.h with 'replace_rf_pins') and the helpers below, and sets
+# 'expect' to a part of the static_assert message. An empty 'expect' means the settings are
+# good and the build must succeed.
 #
 # 'expect' is looked for in the compiler's own error lines only (gcc: '<file>:<line>:<col>:
 # error: static assertion failed: <message>', also '#error' and ordinary errors), never in
@@ -27,7 +28,7 @@ src="$work/Mk2_3phase_RFdatalog_temp"
 mkdir -p "$src"
 (cd "$repo/Mk2_3phase_RFdatalog_temp" && tar --exclude=./.pio -cf - .) | (cd "$src" && tar -xf -)
 mkdir -p "$work/shipped"
-cp "$src"/config*.h "$src"/calibration.h "$work/shipped/"
+cp "$src"/config*.h "$src"/calibration.h "$src"/utils_rf.h "$work/shipped/"
 
 # Replaces 'old' by 'new' in the files given; 'old' must appear exactly once among them, so a
 # case can't go stale silently when the shipped settings change.
@@ -59,6 +60,11 @@ replace_calibration() {
   replace_in "$1" "$2" "$src/calibration.h"
 }
 
+# ... in utils_rf.h (the RFM69 pins, fixed by the PCB)
+replace_rf_pins() {
+  replace_in "$1" "$2" "$src/utils_rf.h"
+}
+
 dual_tariff_on() {
   replace 'DUAL_TARIFF{ false }' 'DUAL_TARIFF{ true }'
   replace 'dualTariffPin{ unused_pin }' 'dualTariffPin{ 8 }'
@@ -86,7 +92,7 @@ cases=("$@")
 failed=0
 for case in "${cases[@]}"; do
   name=$(basename "$case" .sh)
-  cp "$work/shipped"/config*.h "$work/shipped"/calibration.h "$src/"
+  cp "$work/shipped"/config*.h "$work/shipped"/calibration.h "$work/shipped"/utils_rf.h "$src/"
   expect=
   stale=0
   echo "::group::$name"

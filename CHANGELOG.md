@@ -29,6 +29,10 @@ If you keep your own `config.h`, check these points:
 - **9 dump loads, 9 relays and 9 temperature sensors at most (breaking):** the build refuses
   more, whatever the output type, and so does the configurator. The IoT output numbers them with
   one digit (`D1`..`D9`, `R1`..`R9`, `T1`..`T9`); a 10th was sent under a wrong tag ([#288]).
+- **RFM69 pins (breaking):** `RF_CS_PIN` and `RF_IRQ_PIN` leave `config_rf.h`. The router PCB
+  wires the module to D10 and D2, so they are no longer settings: they are in `utils_rf.h`, and
+  the build refuses any other value. Delete both lines from your `config_rf.h`; while they are
+  there, the build stops on *redefinition of 'constexpr const uint8_t RFConfig::RF_CS_PIN'*.
 - **Motherboard:** add `inline constexpr PcbVersion PCB_VERSION{ PcbVersion::OLD };` after
   `#include "config_types.h"`, or `NEW` for the universal 3phaseDiverter board, then recalibrate
   if you choose `NEW`.

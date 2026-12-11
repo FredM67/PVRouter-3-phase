@@ -2,7 +2,7 @@
  * @file config_rf.h
  * @brief RF module configuration for Remote Load Receiver
  * @version 1.0
- * @date 2026-10-02
+ * @date 2026-12-11
  * @author Frédéric Metrich (frederic.metrich@live.fr)
  *
  * @copyright Copyright (c) 2025-2026
@@ -46,7 +46,7 @@ inline constexpr bool IS_RFM69HW{ false }; /**< true for RFM69HW/HCW (high power
 
 // Pin configuration for RFM69 module (standard SPI pins)
 inline constexpr uint8_t RF_CS_PIN{ 10 }; /**< SPI Chip Select pin */
-inline constexpr uint8_t RF_IRQ_PIN{ 2 }; /**< Interrupt pin (must be 2 or 3 on Arduino UNO) */
+inline constexpr uint8_t RF_IRQ_PIN{ 2 }; /**< Interrupt pin: 2 (INT0), or 3 (INT1) if no load uses it */
 }
 
 #endif  // CONFIG_RF_H
