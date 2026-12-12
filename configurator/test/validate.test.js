@@ -119,7 +119,12 @@ const CASES = [
   ['err.remoteId', (m) => (m.loads[1] = remote(1)) && (m.loads[2] = remote(2)) && (m.rf.remoteIds[1] = 15)],
   ['warn.unitGap', (m) => (m.loads[2] = remote(2))],
   ['err.unitPin', (m) => (m.loads[2] = remote(1)) && (m.units[0].loadPins = [10])],
+  ['err.unitPin', (m) => (m.loads[2] = remote(1)) && (m.units[0].loadPins = [14])], // A0: analog input of the PCB
+  ['err.unitPin', (m) => (m.loads[2] = remote(1)) && (m.units[0].greenLed = 19)],
   ['err.unitDuplicate', (m) => (m.loads[2] = remote(1)) && (m.units[0].loadPins = [5])],
+  // D3 to D9: 5 free pins with the status LEDs, 7 without
+  ['err.unitTooManyLoads', (m) => (m.loads = Array.from({ length: 6 }, () => remote(1))) && (m.priorities = m.loads.map((_, i) => i))],
+  ['err.unitTooManyLoads', (m) => (m.loads = Array.from({ length: 8 }, () => remote(1))) && (m.priorities = m.loads.map((_, i) => i)) && (m.units[0].statusLeds = false)],
   [
     'err.maxLoads', // whatever the output
     (m) => {
@@ -179,6 +184,20 @@ test('temperature: a round of reads that fits the datalog period is accepted (te
   assert.ok(!ok(60, 5, 1));
   assert.ok(ok(50, 4, 2));
   assert.ok(ok(50, 6, 1, 'esp')); // the module reads the probes itself
+});
+
+test('remote units: as many loads as free pins is accepted', () => {
+  const unit = (n, change) =>
+    keys(
+      variant((m) => {
+        m.loads = Array.from({ length: n }, () => remote(1));
+        m.priorities = m.loads.map((_, i) => i);
+        change(m.units[0]);
+      })
+    );
+  // 5 loads beside the status LEDs on D5 and D7, 7 without them
+  assert.ok(!unit(5, (u) => (u.loadPins = [3, 4, 6, 8, 9])).some((k) => k.startsWith('err.unit')));
+  assert.ok(!unit(7, (u) => Object.assign(u, { statusLeds: false, loadPins: [3, 4, 5, 6, 7, 8, 9] })).some((k) => k.startsWith('err.unit')));
 });
 
 test('remote units are only checked when used', () => {

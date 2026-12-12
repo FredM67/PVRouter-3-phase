@@ -245,15 +245,21 @@
       if (r.logging && (!inRange(r.gatewayId, 1, 30) || r.gatewayId === r.routerId || ids.includes(r.gatewayId))) error('err.gatewayId', 'rf');
     }
 
-    // ---- remote units (RemoteLoadReceiver: no static_assert there) ----
+    // ---- remote units (receiver.cpp has the same checks) ----
     for (let u = 1; u <= units; ++u) {
       const unit = m.units[u - 1];
       const count = M.loadsOfUnit(m, u);
       const field = `units.${u - 1}`;
       if (!count) continue;
+      // D0/D1 serial, D2 and D10-D13 the RFM69, A0-A5 the analog inputs of the PCB
+      const ok = (p) => inRange(p, 3, 9);
+      // 7 pins (D3 to D9), 2 of them for the status LEDs when present
+      const max = 7 - (unit.statusLeds ? 2 : 0);
+      if (count > max) {
+        error('err.unitTooManyLoads', field, { unit: u, count, max });
+        continue;
+      }
       if (unit.loadPins.length < count) error('err.unitPins', field, { unit: u, count });
-      // D0/D1 serial, D2 and D10-D13 the RFM69
-      const ok = (p) => inRange(p, 3, 9) || inRange(p, 14, 19); // A0-A5 too
       const pins = unit.loadPins.slice(0, count);
       const all = [...pins, ...(unit.statusLeds ? [unit.greenLed, unit.redLed] : [])];
       all.forEach((p) => {
