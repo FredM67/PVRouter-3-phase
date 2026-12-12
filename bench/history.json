@@ -3131,6 +3131,51 @@
     "fastdivision: divu10(12345) per call": 41.01,
     "fastdivision: divmod10(12345678) per call": 130.05
    }
+  },
+  {
+   "commit": "3b736f21e9316837167d7fd19a4b004789105c5e",
+   "date": "2026-12-13T00:13:16+01:00",
+   "message": "refactor!: the RFM69 pins are fixed by the PCBs (router and remote unit), remote outputs on D3 to D9 only (#290)\n\n* refactor!: the RFM69 pins move to utils_rf.h, fixed by the router PCB\n\nRF_CS_PIN and RF_IRQ_PIN looked like settings in config_rf.h, but the router\nPCB wires the module to D10 and D2, and the reserved-pin check (mask 0x3C04)\nalready assumed those two pins: a user setting RF_IRQ_PIN to 3 got D2 reserved\nand D3 unprotected. They now live in utils_rf.h, and validation.h still refuses\nany other value, in case someone edits them there.\n\nA config_rf.h that still defines them stops the build on a redefinition; the\nCHANGELOG says to delete the two lines. The configurator no longer writes them.\n\ncompile-fail.sh restores utils_rf.h between cases (replace_rf_pins), so a case\nthat edits the pins does not leak into the next ones. New cases: 46 (IRQ pin),\n47 (CS pin), 48 (pins left in config_rf.h).\n\nThe RemoteLoadReceiver keeps its pins as settings (hand-wired board); its IRQ\ncomment now says 3 is allowed only if no load uses it (load 1 is on D3).\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n* docs: CHANGELOG links the RFM69 pins entry to its PR\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n* refactor!: the remote unit's RFM69 pins move to receiver.cpp, fixed by its PCB\n\nThe RemoteLoadReceiver PCB wires the RFM69 to D10 and D2 as the router PCB\ndoes: RF_CS_PIN and RF_IRQ_PIN leave its config_rf.h for receiver.cpp, with\nstatic_asserts refusing any other value there. A config_rf.h that still has\nthe two lines stops the build on a redefinition; the CHANGELOG entry now\ncovers the receiver too. The configurator no longer writes them.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n* feat: the remote unit refuses a load or status LED on the RFM69 pins\n\nWith the RFM69 fixed on D2 and D10 to D13, a load or a status LED there breaks\nthe radio. receiver.cpp now refuses it at compile time, as validation.h does\non the router; the configurator already refused those pins.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n* feat: the remote unit refuses outputs on the serial port or on a shared pin\n\nA load or a status LED on D0/D1 fights the serial port, and two outputs on one\npin drive each other. The configurator already refused both; receiver.cpp now\ndoes too, so a config.h edited by hand gets the same checks.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n* fix: remote unit loads and LEDs on D3 to D9 only, A0 to A5 are analog inputs\n\nThe remote unit uses the router PCB, where A0 to A5 are the analog inputs.\nThe configurator still offered them for remote loads and status LEDs, and\nthe receiver could not drive them anyway: setPinsAsOutput() and\nsetPinsState() only cover D0 to D13, so A0/A1 set the crystal pins' DDRB bits,\nA2 to A5 fell out of the 16-bit mask, and switching the load only toggled the\ninput's pull-up. receiver.cpp now refuses any output above D13, and the\nconfigurator only offers D3 to D9.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n* fix(configurator): a remote unit with more loads than free pins gets a clear error\n\nD3 to D9 leave 7 pins per remote unit, 5 with the status LEDs, but a unit\ncan have up to 8 loads. Once the pool was used up, app.js stored an\nundefined load pin: the error read \"Dundefined cannot be used\" and a saved\nfile got a null. The page now stops filling when no pin is left, and\nvalidate.js says how many loads the unit can take (err.unitTooManyLoads),\nas receiver.cpp refuses such a unit anyway (pin range and duplicates).\n\nThe CHANGELOG upgrade note also says that a saved file with a remote output\non A0 to A5 now shows an error.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+   "url": "https://github.com/FredM67/PVRouter-3-phase/commit/3b736f21e9316837167d7fd19a4b004789105c5e",
+   "sizes": {
+    "basic": {
+     "flash": 7972,
+     "ram": 414
+    },
+    "basic, remote loads": {
+     "flash": 12600,
+     "ram": 513
+    },
+    "basic, IoT": {
+     "flash": 7972,
+     "ram": 414
+    },
+    "basic, HumanReadable": {
+     "flash": 7844,
+     "ram": 396
+    }
+   },
+   "speed": {
+    "mult_asm: multS16x16_to32 per op": 44.58,
+    "mult_asm: multU16x16_to32 per op": 42.33,
+    "mult_asm: mult16x8_q8 per op": 27.16,
+    "mult_asm: ISR simulation per sample": 132.09,
+    "datalog: isqrt avg": 414,
+    "datalog: isqrt max": 420,
+    "datalog: sqrtScaled avg": 446,
+    "datalog: sqrtScaled max": 513,
+    "datalog: vrms avg": 568,
+    "datalog: vrms max": 652,
+    "datalog: watts avg": 156,
+    "datalog: watts max": 158,
+    "fastdivision: divu10 small per call": 41.02,
+    "fastdivision: divu10 medium per call": 42.02,
+    "fastdivision: divu10 large per call": 40.02,
+    "fastdivision: divmod10 small per call": 141.08,
+    "fastdivision: divmod10 large per call": 141.08,
+    "fastdivision: divu10(12345) per call": 41.01,
+    "fastdivision: divmod10(12345678) per call": 130.05
+   }
   }
  ]
 }
