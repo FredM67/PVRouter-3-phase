@@ -386,6 +386,8 @@ static_assert(check_override_remote_targets(), "******** An override pin forces 
 static_assert(!DUAL_TARIFF || targetsAreOutputs(boostSchedule), "******** A scheduled boost forces something that is neither a local load nor a relay (is relay diversion on? REMOTE_LOAD() goes up to 7). Please check scheduledBoosts in your config.h ! ********");
 static_assert(!DUAL_TARIFF || targetsAreRemoteLoads(boostSchedule), "******** A scheduled boost forces a remote load that does not exist (REMOTE_LOAD() counts from 0). Please check scheduledBoosts in your config.h ! ********");
 
+static_assert(!RF_CHIP_PRESENT || RFConfig::RF_IRQ_PIN == 2, "******** The router PCB wires RF_IRQ_PIN to D2 ! Please check utils_rf.h ! ********");
+static_assert(!RF_CHIP_PRESENT || RFConfig::RF_CS_PIN == 10, "******** The router PCB wires RF_CS_PIN to D10 ! Please check utils_rf.h ! ********");
 static_assert(!(RF_CHIP_PRESENT && ((check_pins().used & 0x3C04) != 0)), "******** Pins from RF chip are reserved ! Please check your config ! ********");
 static_assert(!(RF_CHIP_PRESENT && (SharedRF::ROUTER_NODE_ID < 1 || SharedRF::ROUTER_NODE_ID > 30)), "******** RF node ID must be between 1 and 30 ! ********");
 static_assert(!(RF_CHIP_PRESENT && (SharedRF::NETWORK_ID < 1 || SharedRF::NETWORK_ID > 250)), "******** RF network ID must be between 1 and 250 ! ********");
