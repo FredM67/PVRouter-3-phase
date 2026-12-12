@@ -27,7 +27,10 @@ board powers itself).
   - A small part of opposite sign from the L1 side (supply, grounds).
 - I1 and I2 show the same kind of leak, mostly hidden by the ADC: their bias sits mid-code, where only
   about 20 % of a signal below one step gets through. Their datalog reads 0 W.
-- About 1 W per phase is about 0.01 % of a 50 A CT's range, far below the router's working zone:
+- A second board ([Part 3](#part-3-a-second-board)) shows the same mechanisms with other sizes: I1
+  and I2 near +2×10⁻⁴ (−2 W in the datalog), I3 of opposite sign (+1 W). Across both boards the leak
+  lies between −0.5 and +3×10⁻⁴, and varies from run to run by more than its measurement error.
+- About 1 to 2 W per phase is about 0.01 % of a 50 A CT's range, far below the router's working zone:
   nothing to correct in the firmware. Reordering the conversions would not remove the carry-over (see
   [What it means for the firmware](#what-it-means-for-the-firmware)).
 
@@ -201,6 +204,56 @@ A path that would fit: TR3's secondary current (about 2 mA, in phase with V3) re
 150 Ω burden into GNDA; if it shares a track with I3's return, the voltage along it adds to I3. It
 would take about 70 mΩ of shared track. Not checked.
 
+### Cleaning the jumpers
+
+To test surface leakage between A4 and A5, the solder jumpers were cleaned with isopropyl alcohol,
+then test B was repeated (same build, same wiring):
+
+| Recording | I3 codes | Leak seen (I/V) |
+| --- | --- | --- |
+| Test B, before cleaning | 510: 70.3 %, 511: 29.7 % | +3.02×10⁻⁴ |
+| Right after the cleaning | 510: 69.7 %, 511: 30.3 % | +5.60×10⁻⁴ |
+| After drying | 510: 69.8 %, 511: 30.2 % | +3.07×10⁻⁴ |
+
+The damp alcohol leaked while it was there; once dry, the leak is back where it was. The flux around
+the jumpers is not the board part, or not the part a brush reaches.
+
+## Part 3: a second board
+
+The same tests on another rev. 6.0 board, recorded by a second person, on a desk as well: N and the
+three phase terminals bridged to one mains phase, the three CT inputs shorted, no load. The board
+was then reconfigured as a single-phase router and recorded with the single-phase CT recorder of
+PVRouter-1-phase (chain V, CT1, CT2), V against CT1 then V against CT2: N and L1, CT1 and CT2 shorted.
+Each pair was recorded in the firmware's order; the powers below use this note's f_powerCal (0.14794),
+to compare with the first board.
+
+| Recording | Current codes | Leak seen (I/V) | Datalog (predicted) |
+| --- | --- | --- | --- |
+| 3-phase V1/I1 | 509: 68.5 %, 510: 31.5 % | +1.79×10⁻⁴ | −1.7 W → −2 W |
+| 3-phase V2/I2 | 510: 53.7 %, 511: 46.3 % | +2.21×10⁻⁴ | −2.2 W → −2 W |
+| 3-phase V3/I3 | 512: 86.8 %, 511: 13.2 % | −0.53×10⁻⁴ | +0.5 W → +1 W |
+| Single-phase V/CT1 (A1, right after V) | 509: 66.8 %, 510: 33.2 % | +1.70×10⁻⁴ | −1.7 W → −2 W |
+| Single-phase V/CT2 (A3, after CT1) | 511: 63.3 %, 510: 36.7 % | +1.05×10⁻⁴ | −1.0 W → −1 W |
+
+- **The same mechanisms.** I1, I2 and CT1, converted right after their voltage while it is processed,
+  show the jumps at the zero crossings and a proportional leak of about 2×10⁻⁴; their biases sit near a
+  code boundary, so most of it shows. CT2, converted after CT1 with the CPU idle, follows the voltage
+  smoothly, with less leak: like tests B and C on the first board.
+- **I3 has the opposite sign** to the first board's: it keeps the jumps but has almost no proportional
+  part. The carry-over from V3 can only add a positive part, so a negative part outweighs it here: the
+  board path and the L1-side part differ from board to board. The four tests were not run on this board.
+- **Neighbouring voltage.** In the 3-phase recording, V2 is on pin A2, next to I1 (A1); in the
+  single-phase one, A2 is unused. Both give about the same leak on I1 (+1.79 and +1.70×10⁻⁴), so the
+  neighbouring voltage adds little.
+- **Run to run.** In a first session, the three recordings meant for V1/I1, V2/I2 and V3/I3 all turned
+  out to be V1/I1 (same biases): +2.47, +2.22 and +2.23×10⁻⁴. That spread is eight
+  times the measurement error, and the second session gave +1.79×10⁻⁴ with the same wiring. On the
+  first board the same test a day apart gave 3.02 and 3.07×10⁻⁴. Something on this bench varies from
+  run to run (other loads or noise on the mains, temperature); the recordings do not say what.
+- **A datalog reading of up to 5 W** seen on this board before these recordings, with settings not
+  noted, may come from the same leak: the watts scale with f_powerCal, so a larger CT rating, or a
+  CT input left open, gives more watts. It was not reproduced with the settings above.
+
 ## What it means for the firmware
 
 - **CPU activity.** The firmware's ADC interrupt (`processing.cpp`, `ISR(ADC_vect)`) processes each
@@ -221,8 +274,8 @@ would take about 70 mΩ of shared track. Not checked.
 ## Impact
 
 - With current flowing, the CT signal spreads the samples over many codes: every phase sees its real
-  leak, about 1 W, whatever the bias position.
-- On a 50 A CT (about 11.5 kW full scale), 1 W is about 0.01 %.
+  leak, about 1 to 3 W depending on the board and the phase, whatever the bias position.
+- On a 50 A CT (about 11.5 kW full scale), 3 W is about 0.03 %.
 - Nothing to correct in the firmware. A correction per phase would depend on the board, the chip and
   the bias position.
 
@@ -234,6 +287,10 @@ would take about 70 mΩ of shared track. Not checked.
 - **The L1-side part (−0.51×10⁻⁴):** the supply PS1 on L1, or the FTDI adapter's ground path to the PC.
   A capture from a laptop on battery would rule the PC out.
 - **I1 and I2:** the same four tests on them would separate their parts; they were not run.
+- **The run-to-run spread:** on the second board, the same recording varied from +1.79 to +2.47×10⁻⁴
+  between sessions. Recordings repeated in a row, then on another day, with the bench's other loads
+  noted, would tell whether it follows the mains, the temperature or the wiring.
+- **The second board's I3:** its negative leak could be checked with the four tests of Part 2.
 
 ## Background: the DC offset
 
