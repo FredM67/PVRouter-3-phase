@@ -37,6 +37,9 @@ If you keep your own `config.h`, check these points:
   now in `receiver.cpp`, which also refuses a load or status LED outside D3 to D9 (D0 to D2 and D10
   to D13 are taken, A0 to A5 are the analog inputs of the PCB), and two outputs on one pin. So
   does the configurator, which offered A0 to A5 for remote units: the receiver could not drive them.
+  A configurator file saved with a remote load or status LED on A0 to A5 now shows an error: move
+  it to a free pin among D3 to D9. That leaves 7 loads per remote unit at most, 5 with the status
+  LEDs.
 - **Motherboard:** add `inline constexpr PcbVersion PCB_VERSION{ PcbVersion::OLD };` after
   `#include "config_types.h"`, or `NEW` for the universal 3phaseDiverter board, then recalibrate
   if you choose `NEW`.

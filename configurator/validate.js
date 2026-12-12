@@ -251,9 +251,15 @@
       const count = M.loadsOfUnit(m, u);
       const field = `units.${u - 1}`;
       if (!count) continue;
-      if (unit.loadPins.length < count) error('err.unitPins', field, { unit: u, count });
       // D0/D1 serial, D2 and D10-D13 the RFM69, A0-A5 the analog inputs of the PCB
       const ok = (p) => inRange(p, 3, 9);
+      // 7 pins (D3 to D9), 2 of them for the status LEDs when present
+      const max = 7 - (unit.statusLeds ? 2 : 0);
+      if (count > max) {
+        error('err.unitTooManyLoads', field, { unit: u, count, max });
+        continue;
+      }
+      if (unit.loadPins.length < count) error('err.unitPins', field, { unit: u, count });
       const pins = unit.loadPins.slice(0, count);
       const all = [...pins, ...(unit.statusLeds ? [unit.greenLed, unit.redLed] : [])];
       all.forEach((p) => {

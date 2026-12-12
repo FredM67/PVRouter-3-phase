@@ -1008,7 +1008,8 @@
       Array.from({ length: count }, (_, k) => {
         const u = m.units[k];
         const n = M.loadsOfUnit(m, k + 1);
-        while (u.loadPins.length < n) u.loadPins.push(pins.find((x) => !u.loadPins.includes(x) && x !== u.greenLed && x !== u.redLed));
+        // fill the new loads with free pins; once none is left, the select shows '—' and validate.js says why
+        for (let x; u.loadPins.length < n && (x = pins.find((p) => !u.loadPins.includes(p) && p !== u.greenLed && p !== u.redLed)) !== undefined; ) u.loadPins.push(x);
         return h(
           'div',
           { class: 'sub' },
