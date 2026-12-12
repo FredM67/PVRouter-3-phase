@@ -140,7 +140,7 @@ Variables</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="classReference.html" title="The buffered TeleInfo class of the firmware, as it was (utoa() aside): the reference of the frame....">Reference</a> to the one and only RFM69 object</dd></dl>
 <p>The radio is a function-local static rather than a namespace-scope object on purpose. A namespace-scope RFM69 would have a dynamic initializer, which is emitted into <code>.init_array</code> whether or not any RF feature is enabled, and that reference alone drags the whole RFM69 driver (~2.9 kB of flash) into every build. As a function-local static it is only created if this function is actually called, so with <code>RF_CHIP_PRESENT == false</code> the linker drops it. </p>
 
-<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00129">129</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00141">141</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -205,7 +205,7 @@ Here is the caller graph for this function:</div>
 <p>Send a frame; a module that does not answer is marked as not initialized. </p>
 <p>Nothing more is sent until <a class="el" href="group__GeneralProcessing.html#gade56d6fce22a518b8feff1a150461f94" title="Prints or sends telemetry data logs based on the selected output format.">sendResults()</a> has brought the module up again (it retries the initialization once per datalog period). </p>
 
-<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00142">142</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00154">154</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -258,7 +258,7 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 <p>Track initialization state </p>
 
-<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00135">135</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00147">147</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
 
 </div>
 </div>

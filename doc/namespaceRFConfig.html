@@ -117,6 +117,7 @@ Variables</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>RF Module Configuration. </p>
+<p>The RFM69 pins, as the router PCB wires them.</p>
 <p>RF Network Topology:</p>
 <p>Router (ID=10) -----&gt; Remote <a class="el" href="namespaceLoad.html" title="Authoring and decoding helpers for the packed load map.">Load</a> Unit 1 (ID=15) [controls TRIACs] | <code>---&gt; Remote <a class="el" href="namespaceLoad.html" title="Authoring and decoding helpers for the packed load map.">Load</a> Unit 2 (ID=16) [optional] |</code>---&gt; Remote <a class="el" href="namespaceLoad.html" title="Authoring and decoding helpers for the packed load map.">Load</a> Unit 3 (ID=17) [optional] | +-------------&gt; Gateway (ID=1) [receives telemetry data]</p>
 <ul>
@@ -125,7 +126,8 @@ Variables</h2></td></tr>
 <li>REMOTE_NODE_ID[]: Addresses of the Arduinos controlling remote loads, unit 1 first</li>
 <li>GATEWAY_ID (1): Address of the telemetry receiver (optional, for data logging)</li>
 </ul>
-<p>Up to MAX_REMOTE_UNITS units are supported, each a separate Arduino, each driving up to MAX_LOADS_PER_UNIT loads. Which loads belong to which unit is declared in the load map in <a class="el" href="config_8h.html" title="Router configuration: loads, relays, control pins and features.">config.h</a>, with Load::remote(unit). The table below only has to be long enough to cover the highest unit number used there. </p>
+<p>Up to MAX_REMOTE_UNITS units are supported, each a separate Arduino, each driving up to MAX_LOADS_PER_UNIT loads. Which loads belong to which unit is declared in the load map in <a class="el" href="config_8h.html" title="Router configuration: loads, relays, control pins and features.">config.h</a>, with Load::remote(unit). The table below only has to be long enough to cover the highest unit number used there.</p>
+<p>Not a setting: the traces fix them (<a class="el" href="validation_8h.html" title="Compile-time validations.">validation.h</a> refuses any other value). A <a class="el" href="config__rf_8h.html" title="RF module configuration for RFM69.">config_rf.h</a> written before they moved here still defines them: the build stops on a redefinition, delete the two lines from your <a class="el" href="config__rf_8h.html" title="RF module configuration for RFM69.">config_rf.h</a>. </p>
 </div><h2 class="groupheader">Variable Documentation</h2>
 <a id="a4c4086ea28d64aa51843cf607685ce55" name="a4c4086ea28d64aa51843cf607685ce55"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4c4086ea28d64aa51843cf607685ce55">&#9670;&#160;</a></span>FREQUENCY</h2>
@@ -296,9 +298,9 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>SPI Chip Select pin </p>
+<p>SPI Chip Select, D10 (moved from <a class="el" href="config__rf_8h.html" title="RF module configuration for RFM69.">config_rf.h</a>: delete it there) </p>
 
-<p class="definition">Definition at line <a class="el" href="config__rf_8h_source.html#l00060">60</a> of file <a class="el" href="config__rf_8h_source.html">config_rf.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00034">34</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
 
 </div>
 </div>
@@ -321,9 +323,9 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Interrupt pin (must be 2 or 3 on Arduino UNO) </p>
+<p>Interrupt, D2 = INT0 (moved from <a class="el" href="config__rf_8h.html" title="RF module configuration for RFM69.">config_rf.h</a>: delete it there) </p>
 
-<p class="definition">Definition at line <a class="el" href="config__rf_8h_source.html#l00061">61</a> of file <a class="el" href="config__rf_8h_source.html">config_rf.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00035">35</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
 
 </div>
 </div>

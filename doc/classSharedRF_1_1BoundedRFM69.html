@@ -153,7 +153,7 @@ Static Private Attributes</h2></td></tr>
 <div class="textblock"><p>The RFM69 driver, with a send that cannot block the main loop. </p>
 <p>The library's <a class="el" href="namespaceSharedRF.html#a1d70e03b5fab37de17affc64544a466a" title="Send a frame; a module that does not answer is marked as not initialized.">send()</a> waits up to 1 s for a free channel, then waits with no limit for the "mode ready" and "packet sent" flags: a module that stops answering (loose wire, brown-out, fault) hangs the main loop there for good, and with it the override pins, the relays, the dual tariff and the datalog. <a class="el" href="#ad1957dfc35c433f6646101741845eddd" title="Send a frame without ACK, never blocking for more than a few tens of ms.">sendBounded()</a> sends the same frame, with a limit on each wait. </p>
 
-<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00043">43</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00055">55</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="ae78dd9cd1c7194c2b851b4b269f445d7" name="ae78dd9cd1c7194c2b851b4b269f445d7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae78dd9cd1c7194c2b851b4b269f445d7">&#9670;&#160;</a></span>now()</h2>
@@ -178,7 +178,7 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00098">98</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00110">110</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -239,7 +239,7 @@ Here is the caller graph for this function:</div>
 <dl class="section return"><dt>Returns</dt><dd>false when the module did not answer in time: the frame was not sent</dd></dl>
 <p>Runs in the main loop only. As the library's <a class="el" href="namespaceSharedRF.html#a1d70e03b5fab37de17affc64544a466a" title="Send a frame; a module that does not answer is marked as not initialized.">send()</a>: the frame goes out even if the channel was still busy at the end of the wait. </p>
 
-<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00058">58</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00070">70</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -290,7 +290,7 @@ Here is the call graph for this function:</div>
 
 <p>Wait for a flag of a status register, limitMs at most. </p>
 
-<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00104">104</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00116">116</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -336,7 +336,7 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 <p>wait for a free channel: one mains cycle at 50 Hz </p>
 
-<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00094">94</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00106">106</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
 
 </div>
 </div>
@@ -361,7 +361,7 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 <p>a working module is ready within 1 ms </p>
 
-<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00095">95</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00107">107</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
 
 </div>
 </div>
@@ -386,7 +386,7 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 <p>the longest frame (61 bytes) is on air for less than 11 ms </p>
 
-<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00096">96</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utils__rf_8h_source.html#l00108">108</a> of file <a class="el" href="utils__rf_8h_source.html">utils_rf.h</a>.</p>
 
 </div>
 </div>
