@@ -261,3 +261,69 @@ def test_reversed_ct_with_a_positive_shift_is_accepted(tmp_path, capsys):
     assert k < 0 and 0 < shift * 624e-6 < analyse.SHIFT_MAX_S
     assert analyse.main([str(path)]) == 0
     assert "filter needed" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "header, expected",
+    [
+        ({"router": "THREE_PHASE", "board": "OLD", "pair": "GRID"}, ("lpf_gain", "alpha")),
+        ({"router": "THREE_PHASE", "board": "NEW", "pair": "GRID"}, ("lpf_gain", "alpha")),
+        ({"router": "SINGLE_PHASE", "board": "OLD_SEG", "pair": "GRID"}, ("lpf_gainOldBoard", "alphaOldBoard")),
+        ({"router": "SINGLE_PHASE", "board": "OLD_OLED", "pair": "GRID"}, ("lpf_gainOldBoard", "alphaOldBoard")),
+        ({"router": "SINGLE_PHASE", "board": "NEW", "pair": "GRID"}, ("lpf_gainNewBoard", "alphaNewBoard")),
+        ({"router": "SINGLE_PHASE", "board": "NEW", "pair": "DIVERTED"}, None),
+        ({"router": "SINGLE_PHASE", "board": "OLD_SEG", "pair": "DIVERTED"}, None),
+        ({"router": "3-phase"}, ("lpf_gain", "alpha")),  # a recording made before the names
+        ({}, ("lpf_gain", "alpha")),
+    ],
+)
+def test_filter_settings_follow_the_header(header, expected):
+    assert analyse.filter_settings(header) == expected
+
+
+def test_calibration_lines_use_the_names():
+    text = analyse.calibration_lines(0.0011, 9.0, names=("lpf_gainOldBoard", "alphaOldBoard"))
+    assert "inline constexpr float lpf_gainOldBoard{ 9 };" in text
+    assert "inline constexpr float alphaOldBoard{ 0.0011 };" in text
+
+
+def test_ct2_verdict_is_for_information_only():
+    text = analyse.verdict([0.05, 0.06, 0.04], [0.0, 0.001, -0.001], 0.002, 8.0, names=None)
+    assert "the firmware has no CT2 filter" in text
+    assert "calibration.h" not in text and "inline constexpr" not in text
+    assert "alpha 0.002" in text and "gain 8" in text
+
+
+def test_ct2_no_filter_needed():
+    text = analyse.verdict([0.001, -0.001, 0.0], [0.001, -0.001, 0.0], 0.0, 0.0, names=None)
+    assert text.startswith("no filter needed")
+
+
+def test_single_phase_ct1_prints_its_board_names(tmp_path, capsys):
+    path = make_recording(
+        tmp_path / "ct1.ctr", seconds=SECONDS, spacing_us=312, tau_s=0.015, router="SINGLE_PHASE", board="OLD_SEG"
+    )
+    assert read_recording(path).header["pair"] == "GRID"
+    assert analyse.main([str(path)]) == 0
+    out = capsys.readouterr().out
+    assert "inline constexpr float lpf_gainOldBoard{" in out and "inline constexpr float alphaOldBoard{" in out
+
+
+def test_ct2_analyse_and_compare_print_no_calibration_lines(tmp_path, capsys):
+    layout = dict(spacing_us=312, i_delay_us=208, router="SINGLE_PHASE", board="NEW", pair="DIVERTED")
+    path_off = make_recording(tmp_path / "off.ctr", seconds=SECONDS, tau_s=0.015, **layout)
+    assert analyse.main([str(path_off)]) == 0
+    out = capsys.readouterr().out
+    assert "the firmware has no CT2 filter" in out and "inline constexpr" not in out
+    alpha, gain, _ = search_filter(read_recording(path_off))
+    path_on = make_recording(tmp_path / "on.ctr", seconds=SECONDS, tau_s=0.015, ct_filter=(alpha, gain), **layout)
+    assert analyse.main([str(path_off), "--compare", str(path_on)]) == 0
+    out = capsys.readouterr().out
+    assert "the firmware has no CT2 filter" in out and "inline constexpr" not in out
+
+
+def test_synthetic_header_uses_the_sketch_strings(tmp_path):
+    three = read_recording(make_recording(tmp_path / "a.ctr", seconds=12.0)).header
+    assert (three["router"], three["board"], three["pair"]) == ("THREE_PHASE", "OLD", "GRID")
+    single = read_recording(make_recording(tmp_path / "b.ctr", seconds=12.0, spacing_us=312)).header
+    assert single["router"] == "SINGLE_PHASE"

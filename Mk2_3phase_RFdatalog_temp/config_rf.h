@@ -3,7 +3,7 @@
  * @author Frédéric Metrich (frederic.metrich@live.fr)
  * @brief RF module configuration for RFM69
  * @version 1.0
- * @date 2026-09-23
+ * @date 2026-12-11
  *
  * @copyright Copyright (c) 2025-2026
  *
@@ -43,7 +43,7 @@ namespace RFConfig
 inline constexpr uint8_t FREQUENCY{ RF69_868MHZ };
 
 // Network configuration
-inline constexpr uint8_t NETWORK_ID{ 210 };    /**< Network ID (1-255, MUST be identical on ALL devices) */
+inline constexpr uint8_t NETWORK_ID{ 210 };    /**< Network ID (1-250, MUST be identical on ALL devices) */
 inline constexpr uint8_t ROUTER_NODE_ID{ 10 }; /**< THIS router's unique ID (1-30) */
 
 // Destination node IDs - Addresses of REMOTE devices this router talks to
@@ -55,10 +55,6 @@ inline constexpr uint8_t REMOTE_NODE_ID[]{ 15, 16, 17 };
 // Hardware configuration
 inline constexpr bool IS_RFM69HW{ false };  /**< true for RFM69HW/HCW (high power), false for RFM69W/CW */
 inline constexpr uint8_t POWER_LEVEL{ 31 }; /**< TX power level: 0-31 (31 = max power) */
-
-// Pin configuration for RFM69 module (standard SPI pins)
-inline constexpr uint8_t RF_CS_PIN{ 10 }; /**< SPI Chip Select pin */
-inline constexpr uint8_t RF_IRQ_PIN{ 2 }; /**< Interrupt pin (must be 2 or 3 on Arduino UNO) */
 }
 
 #endif  // CONFIG_RF_H

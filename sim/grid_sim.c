@@ -177,6 +177,8 @@ static struct
   int no_of_rf_drops;
   double rf_loss;                /* share of frames lost at random, in % */
   int rf_absent;                 /* the router's RFM69 does not answer */
+  double rf_absent_t0;           /* ... from this time */
+  double rf_absent_t1;           /* ... to this one */
   int rf_loss_max_run;           /* at most this many frames lost at random in a row, per node; 0: no limit */
   sensor_t sensors[DS18B20_MAX]; /* DS18B20 on the 1-Wire bus */
   int no_of_sensors;
@@ -300,7 +302,12 @@ static void parse_scenario(const char *path, int depth)
         ++scn.no_of_rf_drops;
     }
     else if (!strcmp(cmd, "rf_absent"))
+    {
       scn.rf_absent = 1;
+      scn.rf_absent_t0 = 0;
+      scn.rf_absent_t1 = HUGE_VAL;
+      ok = sscanf(args, "%lf %lf", &scn.rf_absent_t0, &scn.rf_absent_t1) != 1 && scn.rf_absent_t1 > scn.rf_absent_t0;
+    }
     else if (!strcmp(cmd, "rf_loss"))
       ok = sscanf(args, "%lf %d", &scn.rf_loss, &scn.rf_loss_max_run) >= 1 && scn.rf_loss >= 0 && scn.rf_loss <= 100 && scn.rf_loss_max_run >= 0;
     else if (!strcmp(cmd, "input"))
@@ -1354,7 +1361,7 @@ int main(int argc, char *argv[])
                               l);
   }
   rfm69_init(&rf.chip, avr, RF_CS_PORT, RF_CS_BIT, rf_frame, &rf.chip);
-  rf.chip.absent = scn.rf_absent;
+  rf.chip.absent = scn.rf_absent && scn.rf_absent_t0 <= 0;
 
   if (scn.no_of_sensors)
   {
@@ -1416,6 +1423,8 @@ int main(int argc, char *argv[])
     check_timed_expects();
     if (now() >= next_input_t)
       next_input_t = apply_inputs(now());
+    if (scn.rf_absent)
+      rf.chip.absent = now() >= scn.rf_absent_t0 && now() < scn.rf_absent_t1;
   }
   update_grid();
 

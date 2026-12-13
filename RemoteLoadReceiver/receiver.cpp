@@ -2,7 +2,7 @@
  * @file receiver.cpp
  * @brief Implementation of Remote Load Receiver functions
  * @version 2.0
- * @date 2026-11-24
+ * @date 2026-12-11
  * @author Frédéric Metrich (frederic.metrich@live.fr)
  *
  * @copyright Copyright (c) 2025-2026
@@ -43,6 +43,70 @@ void disableWatchdogAtBoot()
   MCUSR = 0;
   wdt_disable();
 }
+
+/**
+ * @brief The RFM69 pins, as the remote unit PCB wires them
+ * @details Not a setting: the traces fix them. A config_rf.h written before they moved here
+ *          still defines them: the build stops on a redefinition, delete the two lines from
+ *          your config_rf.h.
+ */
+namespace RFConfig
+{
+inline constexpr uint8_t RF_CS_PIN{ 10 }; /**< SPI Chip Select, D10 (moved from config_rf.h: delete it there) */
+inline constexpr uint8_t RF_IRQ_PIN{ 2 }; /**< Interrupt, D2 = INT0 (moved from config_rf.h: delete it there) */
+}
+
+static_assert(RFConfig::RF_IRQ_PIN == 2, "******** The remote unit PCB wires RF_IRQ_PIN to D2 ! Please check receiver.cpp ! ********");
+static_assert(RFConfig::RF_CS_PIN == 10, "******** The remote unit PCB wires RF_CS_PIN to D10 ! Please check receiver.cpp ! ********");
+
+/** @brief The pins the RFM69 uses: its IRQ and chip select, and the SPI bus (D11 to D13) */
+inline constexpr uint16_t rfPinMask{ bit(RFConfig::RF_IRQ_PIN) | bit(RFConfig::RF_CS_PIN) | bit(11) | bit(12) | bit(13) };
+
+static_assert((loadPinMask & rfPinMask) == 0, "******** A load pin is wired to the RFM69 (D2, D10 to D13) ! Please check loadPins in your config.h ! ********");
+static_assert(!STATUS_LEDS_PRESENT || ((bit(GREEN_LED_PIN) | bit(RED_LED_PIN)) & rfPinMask) == 0, "******** A status LED pin is wired to the RFM69 (D2, D10 to D13) ! Please check your config.h ! ********");
+
+/**
+ * @brief true if every output (loads, and the status LEDs when present) is on D0 to D13
+ * @details The remote unit uses the router PCB: A0 to A5 (D14 to D19) are its analog inputs.
+ *          The pin masks (setPinsAsOutput(), setPinsState()) only cover D0 to D13 anyway.
+ */
+constexpr bool outputPinsDigital()
+{
+  for (const auto pin : loadPins)
+  {
+    if (pin > 13) return false;
+  }
+  return !STATUS_LEDS_PRESENT || (GREEN_LED_PIN <= 13 && RED_LED_PIN <= 13);
+}
+
+/**
+ * @brief true if no two outputs (loads, and the status LEDs when present) share a pin
+ */
+constexpr bool outputPinsDistinct()
+{
+  uint32_t used{ 0 };
+  const uint8_t leds[]{ GREEN_LED_PIN, RED_LED_PIN };
+  for (const auto pin : loadPins)
+  {
+    if (pin < 32 && (used & (1UL << pin))) return false;
+    used |= pin < 32 ? 1UL << pin : 0;
+  }
+  if (STATUS_LEDS_PRESENT)
+  {
+    for (const auto pin : leds)
+    {
+      if (pin < 32 && (used & (1UL << pin))) return false;
+      used |= pin < 32 ? 1UL << pin : 0;
+    }
+  }
+  return true;
+}
+
+static_assert(outputPinsDigital(), "******** A0 to A5 (D14 to D19) are the analog inputs of the PCB: no load or status LED there (D3 to D9 only) ! Please check your config.h ! ********");
+
+static_assert((loadPinMask & (bit(0) | bit(1))) == 0, "******** D0 and D1 are the serial port: no load there ! Please check loadPins in your config.h ! ********");
+static_assert(!STATUS_LEDS_PRESENT || ((bit(GREEN_LED_PIN) | bit(RED_LED_PIN)) & (bit(0) | bit(1))) == 0, "******** D0 and D1 are the serial port: no status LED there ! Please check your config.h ! ********");
+static_assert(outputPinsDistinct(), "******** Two outputs (loads, status LEDs) share a pin ! Please check your config.h ! ********");
 
 // RFM69 radio instance
 RFM69 radio(RFConfig::RF_CS_PIN, RFConfig::RF_IRQ_PIN, RFConfig::IS_RFM69HW);

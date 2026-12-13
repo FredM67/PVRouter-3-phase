@@ -3,7 +3,7 @@
  * @author Frédéric Metrich (frederic.metrich@live.fr)
  * @brief Compile-time validations
  * @version 0.1
- * @date 2026-11-24
+ * @date 2026-12-11
  *
  * @copyright Copyright (c) 2023-2026
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -70,11 +70,19 @@ constexpr bool check_boost_windows()
 static_assert(!DUAL_TARIFF || check_boost_windows(), "******** A scheduled boost starts or ends outside the off-peak period, or lasts 0 minutes. Please check scheduledBoosts in your config.h ! ********");
 
 static_assert(!RELAY_DIVERSION | (60 / DATALOG_PERIOD_IN_SECONDS * DATALOG_PERIOD_IN_SECONDS == 60), "******** Wrong configuration. DATALOG_PERIOD_IN_SECONDS must be a divider of 60 ! ********");
-// the EWMA of the relays averages RELAY_FILTER_DELAY * 60 / DATALOG_PERIOD_IN_SECONDS datalogs:
-// below 5, its triple EMA would shift by a negative count (ewma_avg.hpp)
-static_assert(!RELAY_DIVERSION | (RELAY_FILTER_DELAY * 60 / DATALOG_PERIOD_IN_SECONDS >= 5), "******** RELAY_FILTER_DELAY too short for DATALOG_PERIOD_IN_SECONDS: the filter must span at least 5 datalog periods ! ********");
+// the EWMA of the relays averages D * 60 / DATALOG_PERIOD_IN_SECONDS datalogs, D being the minutes
+// that relays carries (MINUTES(RELAY_FILTER_DELAY), 10 without MINUTES()): below 5, its triple EMA
+// would shift by a negative count; above 255, the count would wrap (EWMA_average< uint8_t >,
+// ewma_avg.hpp)
+static_assert(!RELAY_DIVERSION | (relays.filterDelay() * 60 / DATALOG_PERIOD_IN_SECONDS >= 5), "******** RELAY_FILTER_DELAY too short for DATALOG_PERIOD_IN_SECONDS: the filter must span at least 5 datalog periods ! ********");
+static_assert(!RELAY_DIVERSION | (relays.filterDelay() * 60 / DATALOG_PERIOD_IN_SECONDS <= UINT8_MAX), "******** RELAY_FILTER_DELAY too long for DATALOG_PERIOD_IN_SECONDS: the filter can span at most 255 datalog periods (21 minutes at 5 s) ! Please check your config.h ! ********");
 
 static_assert(NO_OF_DUMPLOADS > 0, "Number of dump loads must be greater than 0");
+// 9 of each at most, whatever the output type: the IoT frame numbers its lines with one digit,
+// D1 to D9, R1 to R9, T1 to T9 (teleinfo.h)
+static_assert(NO_OF_DUMPLOADS <= 9, "******** 9 dump loads at most. Please check your config.h ! ********");
+static_assert(!RELAY_DIVERSION || relays.size() <= 9, "******** 9 relays at most. Please check your config.h ! ********");
+static_assert(!TEMP_SENSOR_PRESENT || temperatureSensing.size() <= 9, "******** 9 temperature sensors at most. Please check your config.h ! ********");
 static_assert(iTemperatureThreshold > 0, "Temperature threshold must be greater than 0");
 static_assert(iTemperatureThreshold <= 100, "Temperature threshold must be lower than 100");
 
@@ -378,6 +386,8 @@ static_assert(check_override_remote_targets(), "******** An override pin forces 
 static_assert(!DUAL_TARIFF || targetsAreOutputs(boostSchedule), "******** A scheduled boost forces something that is neither a local load nor a relay (is relay diversion on? REMOTE_LOAD() goes up to 7). Please check scheduledBoosts in your config.h ! ********");
 static_assert(!DUAL_TARIFF || targetsAreRemoteLoads(boostSchedule), "******** A scheduled boost forces a remote load that does not exist (REMOTE_LOAD() counts from 0). Please check scheduledBoosts in your config.h ! ********");
 
+static_assert(!RF_CHIP_PRESENT || RFConfig::RF_IRQ_PIN == 2, "******** The router PCB wires RF_IRQ_PIN to D2 ! Please check utils_rf.h ! ********");
+static_assert(!RF_CHIP_PRESENT || RFConfig::RF_CS_PIN == 10, "******** The router PCB wires RF_CS_PIN to D10 ! Please check utils_rf.h ! ********");
 static_assert(!(RF_CHIP_PRESENT && ((check_pins().used & 0x3C04) != 0)), "******** Pins from RF chip are reserved ! Please check your config ! ********");
 static_assert(!(RF_CHIP_PRESENT && (SharedRF::ROUTER_NODE_ID < 1 || SharedRF::ROUTER_NODE_ID > 30)), "******** RF node ID must be between 1 and 30 ! ********");
 static_assert(!(RF_CHIP_PRESENT && (SharedRF::NETWORK_ID < 1 || SharedRF::NETWORK_ID > 250)), "******** RF network ID must be between 1 and 250 ! ********");

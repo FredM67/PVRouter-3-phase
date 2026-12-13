@@ -1,0 +1,5 @@
+# One name and one address per person in git shortlog, git blame and other tools reading .mailmap.
+Frédéric Metrich <frederic.metrich@live.fr>
+Frédéric Metrich <frederic.metrich@live.fr> <45318189+FredM67@users.noreply.github.com>
+Frédéric Metrich <frederic.metrich@live.fr> <FredM67@users.noreply.github.com>
+Frédéric Metrich <frederic.metrich@live.fr> <frederic.metrich@siemens.com>

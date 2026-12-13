@@ -226,6 +226,22 @@ void test_watts_saturates_beyond_int16(void)
   TEST_ASSERT_EQUAL_INT16(-INT16_MAX, Datalog::watts(-FULL_SCALE, fixed.value[0], fixed.shift));
 }
 
+void test_total_watts_saturates_instead_of_wrapping(void)
+{
+  TEST_ASSERT_EQUAL_INT16(0, Datalog::addSaturated(0, 0));
+  TEST_ASSERT_EQUAL_INT16(-200, Datalog::addSaturated(300, -500));
+  TEST_ASSERT_EQUAL_INT16(32767, Datalog::addSaturated(32000, 767));
+  TEST_ASSERT_EQUAL_INT16(-32767, Datalog::addSaturated(-32000, -767));
+  // three phases at 12 kW: a plain 16-bit sum gives -29536 W
+  TEST_ASSERT_EQUAL_INT16(INT16_MAX, Datalog::addSaturated(Datalog::addSaturated(12000, 12000), 12000));
+  TEST_ASSERT_EQUAL_INT16(-INT16_MAX, Datalog::addSaturated(Datalog::addSaturated(-12000, -12000), -12000));
+  TEST_ASSERT_EQUAL_INT16(INT16_MAX, Datalog::addSaturated(INT16_MAX, INT16_MAX));
+  TEST_ASSERT_EQUAL_INT16(-INT16_MAX, Datalog::addSaturated(-INT16_MAX, -INT16_MAX));
+  TEST_ASSERT_EQUAL_INT16(-INT16_MAX, Datalog::addSaturated(-INT16_MAX, -1));  // never INT16_MIN
+  // saturated, then back: an export on one phase still counts
+  TEST_ASSERT_EQUAL_INT16(22767, Datalog::addSaturated(Datalog::addSaturated(20000, 20000), -10000));
+}
+
 void test_watts_differs_from_the_float_code_by_at_most_1_W(void)
 {
   // the float code truncated, the integer code rounds
@@ -416,6 +432,7 @@ int main(int argc, char** argv)
   RUN_TEST(test_watts_matches_the_reference_extremes);
   RUN_TEST(test_watts_is_sign_symmetric);
   RUN_TEST(test_watts_saturates_beyond_int16);
+  RUN_TEST(test_total_watts_saturates_instead_of_wrapping);
   RUN_TEST(test_watts_differs_from_the_float_code_by_at_most_1_W);
 
   RUN_TEST(test_power_shift_follows_the_sample_count);

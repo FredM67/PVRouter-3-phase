@@ -3,7 +3,7 @@
  * @author Frédéric Metrich (frederic.metrich@live.fr)
  * @brief Some utility functions for pins manipulation
  * @version 0.1
- * @date 2026-11-24
+ * @date 2026-12-11
  *
  * @copyright Copyright (c) 2023-2026
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -18,7 +18,7 @@
 #include "utils_bits.h"
 
 #if defined(__DOXYGEN__)
-inline constexpr void togglePin(uint8_t pin);
+inline void togglePin(uint8_t pin);
 
 inline constexpr void setPinON(uint8_t pin);
 
@@ -33,7 +33,7 @@ inline void setPinsAsOutput();
 template< uint16_t pins >
 inline void setPinsAsInputPullup();
 #else
-inline constexpr void togglePin(uint8_t pin) __attribute__((always_inline));
+inline void togglePin(uint8_t pin) __attribute__((always_inline));
 
 inline constexpr void setPinON(uint8_t pin) __attribute__((always_inline));
 
@@ -52,20 +52,25 @@ inline void setPinsAsInputPullup() __attribute__((always_inline));
 /**
  * @brief Toggle the specified pin
  *
+ * @details Writing a 1 to a bit of PINx toggles that bit of PORTx, and a 0 leaves the others
+ *          alone (ATmega328P datasheet, "Toggling the Pin"): one write, no read of the port, so
+ *          it is safe from loop() while the ADC ISR writes the load pins of the same port.
+ *          A plain assignment, not `PINx |= mask`: read-modify-written, that would write back a
+ *          1 for every pin that reads HIGH, and toggle them all.
  */
-void constexpr togglePin(const uint8_t pin)
+inline void togglePin(const uint8_t pin)
 {
   if (pin < 8)
   {
-    bit_set(PIND, pin);
+    PIND = static_cast< uint8_t >(1U << pin);
   }
   else if (pin < 14)
   {
-    bit_set(PINB, pin - 8);
+    PINB = static_cast< uint8_t >(1U << (pin - 8));
   }
   else
   {
-    bit_set(PINC, pin - 14);
+    PINC = static_cast< uint8_t >(1U << (pin - 14));
   }
 }
 

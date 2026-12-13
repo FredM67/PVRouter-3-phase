@@ -3,7 +3,7 @@
  * @author Frédéric Metrich (frederic.metrich@live.fr)
  * @brief Support for remotely controlled loads via RF using RFM69
  * @version 3.0
- * @date 2026-11-21
+ * @date 2026-12-11
  *
  * @copyright Copyright (c) 2025-2026
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -44,10 +44,9 @@
  *          This prevents blocking the ISR with RF communication delays.
  *
  *          Nothing is sent while the RF module is not initialized (missing, unpowered or
- *          badly wired at startup): the library would wait up to 1 s for a free channel on
- *          each send, then possibly forever for the "packet sent" flag, which a module that
- *          does not answer never raises. The payloads stay pending, and go out once
- *          sendResults() has brought the module up (it retries once per datalog period).
+ *          badly wired at startup, or one that stopped answering during a send, see
+ *          SharedRF::send()). The payloads stay pending, and go out once sendResults()
+ *          has brought the module up (it retries once per datalog period).
  *
  * @note Declared here but only usable once @c remoteLoads is declared (end of config.h);
  *       it is a template-free inline function, so that is resolved at the call site.
@@ -64,7 +63,7 @@ inline void processRemoteLoadTransmissions()
     remoteLoads.sendPending(RFConfig::REMOTE_NODE_ID, [](uint8_t nodeId, uint8_t payload)
                             {
                               // fire and forget - no ACK, so the main loop is never blocked waiting on a reply
-                              SharedRF::radio().send(nodeId, &payload, sizeof(payload), false);
+                              SharedRF::send(nodeId, &payload, sizeof(payload));
                             });
   }
 }

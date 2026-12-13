@@ -15,7 +15,7 @@
  * - **Watchdog**: Toggles a pin to indicate system activity.
  *
  * @version 0.1
- * @date 2026-11-24
+ * @date 2026-12-11
  *
  * @copyright Copyright (c) 2023-2026
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -106,7 +106,9 @@ OverrideMasks getDualTariffForcingBitmask(const bool bOffPeak, const int16_t cur
  * - Remote bitmask controls remote loads (bit n = remote load n).
  * - Then applies dual tariff forcing using bitwise OR operation (local and remote).
  * - OR operation ensures external overrides take precedence (1|x = 1).
- * - Function is called atomically to prevent race conditions with ISR.
+ * - Returns private copies: the caller writes them to the shared variables. Those writes are not
+ *   atomic (the local mask is 16 bits): the ISR may see a mask half-updated for one mains cycle
+ *   when an override changes pins on both ports, which is harmless.
  *
  * @ingroup GeneralProcessing
  */
@@ -242,7 +244,7 @@ void proceedRotation()
  * - Detects transitions between off-peak and on-peak periods using the dual tariff pin.
  * - Triggers automatic priority rotation when entering off-peak period.
  * - Logs transitions between tariff periods for debugging purposes.
- * - Load forcing logic (including temperature conditions) is handled atomically in getOverrideBitmask().
+ * - Load forcing logic (including temperature conditions) is handled in getOverrideBitmask().
  *
  * @ingroup GeneralProcessing
  */
@@ -287,7 +289,7 @@ bool proceedDualTariffLogic()
  *   `proceedDualTariffLogic` rotates when off-peak starts instead.
  * - The rotation pin is read every second, forced or not: a press during forcing is dropped,
  *   not carried over to its end.
- * - Override logic (external pins + dual tariff forcing) is handled atomically in getOverrideBitmask().
+ * - Override logic (external pins + dual tariff forcing) is handled in getOverrideBitmask().
  *
  * @ingroup GeneralProcessing
  */
@@ -347,7 +349,9 @@ void setup()
   initializeProcessing();
 
   // The control inputs are then read once per second: read them now, before the first load decision
-  Shared::b_diversionEnabled = !isRouterOff() && isDiversionEnabled();
+  const bool bRouterOff{ isRouterOff() };
+  const bool bDiversionPinEnabled{ isDiversionEnabled() };
+  Shared::b_diversionEnabled = !bRouterOff && bDiversionPinEnabled;
 
   logLoadPriorities();
 
@@ -378,7 +382,7 @@ void setup()
  * - Computes the power for each phase using the accumulated power data and calibration factors.
  * - Calculates the RMS voltage for each phase using the accumulated voltage squared data.
  * - Integer arithmetic only (datalog_math.h): the calibration factors are fixed-point constants.
- * - Updates the total power by summing the power of all phases.
+ * - Updates the total power by summing the power of all phases, saturated to +-32767 W.
  *
  * @ingroup GeneralProcessing
  */
@@ -388,7 +392,7 @@ void updatePowerAndVoltageData()
   static constexpr auto powerCal PROGMEM{ Datalog::powerCalibration(f_powerCal) };
   static constexpr auto voltageCal PROGMEM{ Datalog::voltageCalibration(Datalog::vrmsFactor(DATALOG_PERIOD_IN_SECONDS), f_voltageCal) };
 
-  tx_data.power = 0;
+  int16_t totalPower{ 0 };
   uint8_t phase{ NO_OF_PHASES };
   do
   {
@@ -399,11 +403,14 @@ void updatePowerAndVoltageData()
     tx_data.power_L[phase] = Datalog::watts(Datalog::averagePower< DATALOG_POWER_SHIFT >(-Shared::copyOf_sumP_atSupplyPoint[phase], sampleSets),
                                             pgm_read_word(&powerCal.value[phase]), powerCal.shift);
 
-    tx_data.power += tx_data.power_L[phase];
+    // three phases may exceed the 16 bits of tx_data.power: saturated, a plain sum would change sign
+    totalPower = Datalog::addSaturated(totalPower, tx_data.power_L[phase]);
 
     tx_data.Vrms_L_x100[phase] = Datalog::vrms(Shared::copyOf_sum_Vsquared[phase] / sampleSets,
                                                pgm_read_word(&voltageCal.value[phase]), voltageCal.shift);
   } while (phase);
+
+  tx_data.power = totalPower;
 }
 
 /**
@@ -524,10 +531,12 @@ void handlePerSecondTasks(bool &bOffPeak, int16_t &iTemperature_x100)
   }
 
   // Router OFF: no forcing and no diversion, so every load and relay is OFF
+  // both pins are read every second, even with the router OFF (pin_edges.h)
   const bool bRouterOff{ isRouterOff() };
-  const bool bDiversionEnabled{ !bRouterOff && isDiversionEnabled() };
+  const bool bDiversionPinEnabled{ isDiversionEnabled() };
+  const bool bDiversionEnabled{ !bRouterOff && bDiversionPinEnabled };
 
-  // Get complete override bitmasks atomically (external pins + dual tariff forcing)
+  // The complete override bitmasks (external pins + dual tariff forcing), in private copies
   const OverrideMasks privateOverrideMasks{ bRouterOff ? OverrideMasks{ 0, 0 } : getOverrideBitmask(bOffPeak, iTemperature_x100) };
 
   if constexpr (RELAY_DIVERSION)

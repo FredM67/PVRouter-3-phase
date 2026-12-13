@@ -22,9 +22,10 @@
     MAX_REMOTE_UNITS: 3,
     MAX_LOADS_PER_UNIT: 8,
     MAX_REMOTE_LOADS: 8,
-    MAX_IOT_LOADS: 9, // TeleInfo tags D1..D9: a 10th load would need a 2-digit index
-    MAX_IOT_RELAYS: 9,
-    MAX_IOT_SENSORS: 9,
+    // validation.h, whatever the output: the TeleInfo tags D1..D9, R1..R9, T1..T9 have one digit
+    MAX_LOADS: 9,
+    MAX_RELAYS: 9,
+    MAX_SENSORS: 9,
   };
 
   // Router pins

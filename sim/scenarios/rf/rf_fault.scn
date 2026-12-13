@@ -1,0 +1,18 @@
+# The router's RFM69 stops answering for 3 s in the middle of the run (loose wire,
+# brown-out): the send in progress gives up instead of waiting for ever, the main
+# loop keeps running (the override pin, read by the main loop, still forces the
+# local loads), and the frames go out again once the module is back and the
+# router has initialized it again (one try per datalog period).
+include common.scn
+duration 30
+rf_absent 10 13
+input 4 0 11    # override pin pulled low at 11 s, while the module is silent
+
+at 0 -200 -200 -200
+
+expect 9 pin 5 off
+expect 12 pin 5 on
+expect 12 pin 6 on
+expect 12 remote 15 0 off
+expect 29 remote 15 0 on
+expect 29 remote 16 0 on

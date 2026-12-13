@@ -3,7 +3,7 @@
  * @author Frédéric Metrich (frederic.metrich@live.fr)
  * @brief Integer arithmetic of the datalog: power and RMS voltage per phase
  * @version 0.1
- * @date 2026-11-24
+ * @date 2026-12-11
  *
  * @copyright Copyright (c) 2026-2026
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -59,6 +59,25 @@ inline int16_t watts(const int32_t averagePower, const uint16_t calFixed, const 
 
   const auto result{ static_cast< int16_t >(rounded) };
   return negative ? static_cast< int16_t >(-result) : result;
+}
+
+/**
+ * @brief The sum of two powers in watts, saturated as watts() is.
+ *
+ * @details Each phase is within +-32767 W, but their sum is not: beyond 32.7 kW, a plain 16-bit
+ *          sum would wrap around and change sign (a large import read as an export, by the
+ *          datalog and by the relays).
+ *
+ * @return a + b, saturated to +-32767 W.
+ */
+inline int16_t addSaturated(const int16_t a, const int16_t b)
+{
+  int16_t sum;
+  if (__builtin_add_overflow(a, b, &sum))
+  {
+    return b < 0 ? -INT16_MAX : INT16_MAX;  // an overflow: both of the same sign
+  }
+  return sum < -INT16_MAX ? -INT16_MAX : sum;
 }
 
 /**

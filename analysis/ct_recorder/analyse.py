@@ -531,27 +531,67 @@ def _shortest(value, same):
     return np.format_float_positional(value, trim="-")
 
 
-def calibration_lines(alpha, gain, coefficients=None):
-    """The calibration.h lines (Mk2_3phase_RFdatalog_temp) giving these coefficients (default: of alpha, gain)."""
+# The firmware's names of the CT filter settings, by (router, board, pair) as the sketch writes them in the header.
+# A header without them (a recording made before) gets the 3-phase names. None: the firmware has no filter there.
+THREE_PHASE_SETTINGS = ("lpf_gain", "alpha")
+_SETTINGS = {
+    ("SINGLE_PHASE", "OLD_SEG", "GRID"): ("lpf_gainOldBoard", "alphaOldBoard"),
+    ("SINGLE_PHASE", "OLD_OLED", "GRID"): ("lpf_gainOldBoard", "alphaOldBoard"),
+    ("SINGLE_PHASE", "NEW", "GRID"): ("lpf_gainNewBoard", "alphaNewBoard"),
+    ("SINGLE_PHASE", "OLD_SEG", "DIVERTED"): None,
+    ("SINGLE_PHASE", "OLD_OLED", "DIVERTED"): None,
+    ("SINGLE_PHASE", "NEW", "DIVERTED"): None,
+}
+NO_CT2_FILTER = "the firmware has no CT2 filter"
+
+
+def filter_settings(header):
+    """(gain name, alpha name) of the recorded firmware's CT filter, or None for the single-phase CT2 (no filter)."""
+    key = (header.get("router"), header.get("board"), header.get("pair"))
+    return _SETTINGS.get(key, THREE_PHASE_SETTINGS)
+
+
+def _filter_texts(alpha, gain, coefficients=None):
+    """(gain text, alpha text): the shortest decimal texts the firmware turns into the same coefficients."""
     target = tuple(coefficients if coefficients is not None else coefficients_of(gain, alpha))
     gain_text = _shortest(gain, lambda g: coefficients_of(g, alpha)[4:] == target[4:])
     alpha_text = _shortest(alpha, lambda a: tuple(coefficients_of(float(gain_text), a)) == target)
+    return gain_text, alpha_text
+
+
+def calibration_lines(alpha, gain, coefficients=None, names=THREE_PHASE_SETTINGS):
+    """The calibration.h lines, with the firmware's names, giving these coefficients (default: of alpha, gain)."""
+    gain_text, alpha_text = _filter_texts(alpha, gain, coefficients)
+    gain_name, alpha_name = names
     return (
-        f"inline constexpr float lpf_gain{{ {gain_text} }}; /**< setting this to 0 disables this extra processing */\n"
-        f"inline constexpr float alpha{{ {alpha_text} }};"
+        f"inline constexpr float {gain_name}{{ {gain_text} }}; /**< setting this to 0 disables this extra processing */\n"
+        f"inline constexpr float {alpha_name}{{ {alpha_text} }};"
     )
 
 
-def verdict(errors_off, errors_on, alpha=None, gain=None, groups_off=None, groups_on=None, coefficients=None):
+def verdict(
+    errors_off,
+    errors_on,
+    alpha=None,
+    gain=None,
+    groups_off=None,
+    groups_on=None,
+    coefficients=None,
+    names=THREE_PHASE_SETTINGS,
+):
     """ "no filter needed" when the filter's RMS improvement is below the spread over the repeated bursts;
-    otherwise the calibration.h lines for alpha and gain."""
+    otherwise the calibration.h lines for alpha and gain, with the firmware's names. names None (the single-phase
+    CT2, which the firmware does not filter): the filter is given for information, without calibration.h lines."""
     rms_off, rms_on = _rms(errors_off), _rms(errors_on)
     spread = max(_spread(errors_off, groups_off), _spread(errors_on, groups_on))
     improvement = rms_off - rms_on
     figures = f"RMS {100 * rms_off:.3f} % without, {100 * rms_on:.3f} % with, spread {100 * spread:.3f} %"
     if not gain or improvement < spread:
         return f"no filter needed (the filter's improvement is within the spread over the repeated bursts: {figures})"
-    return f"filter needed ({figures}); for calibration.h:\n" + calibration_lines(alpha, gain, coefficients)
+    if names is None:
+        gain_text, alpha_text = _filter_texts(alpha, gain, coefficients)
+        return f"a filter would help ({figures}), for information: alpha {alpha_text}, gain {gain_text}; {NO_CT2_FILTER}"
+    return f"filter needed ({figures}); for calibration.h:\n" + calibration_lines(alpha, gain, coefficients, names)
 
 
 def _describe(rec, path):
@@ -684,7 +724,8 @@ def analyse(path, plots=None):
         )
     lines.append(f"RMS: no filter {100 * _rms(errors_off):.3f} %, with the filter {100 * _rms(errors_on):.3f} %")
     groups = [b.on_cycles for b in ctx.used]
-    lines.append("Verdict: " + verdict(errors_off, errors_on, alpha, gain, groups, groups))
+    names = filter_settings(rec.header)
+    lines.append("Verdict: " + verdict(errors_off, errors_on, alpha, gain, groups, groups, names=names))
     outputs = [("raw", raw)]
     if gain:
         outputs.append((f"filtered (alpha {alpha:.4g}, gain {gain:.4g})", best))
@@ -724,6 +765,7 @@ def compare(path_off, path_on, plots=None):
         [b.on_cycles for b in ctx_off.used],
         [b.on_cycles for b in ctx_on.used],
         rec_on.coefficients,
+        names=filter_settings(rec_on.header),
     )
     lines.append("Verdict: " + verdict_text)
     print("\n".join(lines))

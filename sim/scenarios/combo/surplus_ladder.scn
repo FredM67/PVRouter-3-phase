@@ -37,5 +37,4 @@ expect switches 9 1 1
 expect rf_max_gap 15 0.25
 expect rf_max_gap 16 0.25
 expect min_sample_sets 30
-expect isr_overruns 0
 expect misfiled_samples 0

@@ -118,8 +118,9 @@
       if (!relays.length) error('err.noRelay', 'relays');
       if (60 % m.datalogPeriod !== 0) error('err.datalogDivides60', 'datalogPeriod');
       if (!inRange(m.relays.filterDelay, 1, 10)) error('err.filterDelay', 'relays');
-      // the EWMA must span at least 5 datalogs (validation.h)
+      // the EWMA must span 5 to 255 datalogs (validation.h): its count is 8 bits
       else if (Math.floor((m.relays.filterDelay * 60) / m.datalogPeriod) < 5) error('err.filterTooShort', 'relays');
+      else if (Math.floor((m.relays.filterDelay * 60) / m.datalogPeriod) > 255) error('err.filterTooLong', 'relays');
       relays.forEach((r, i) => {
         const field = `relays.${i}`;
         if (!isRouterPin(r.pin)) error('err.relayPin', field, { relay: i + 1 });
@@ -244,15 +245,21 @@
       if (r.logging && (!inRange(r.gatewayId, 1, 30) || r.gatewayId === r.routerId || ids.includes(r.gatewayId))) error('err.gatewayId', 'rf');
     }
 
-    // ---- remote units (RemoteLoadReceiver: no static_assert there) ----
+    // ---- remote units (receiver.cpp has the same checks) ----
     for (let u = 1; u <= units; ++u) {
       const unit = m.units[u - 1];
       const count = M.loadsOfUnit(m, u);
       const field = `units.${u - 1}`;
       if (!count) continue;
+      // D0/D1 serial, D2 and D10-D13 the RFM69, A0-A5 the analog inputs of the PCB
+      const ok = (p) => inRange(p, 3, 9);
+      // 7 pins (D3 to D9), 2 of them for the status LEDs when present
+      const max = 7 - (unit.statusLeds ? 2 : 0);
+      if (count > max) {
+        error('err.unitTooManyLoads', field, { unit: u, count, max });
+        continue;
+      }
       if (unit.loadPins.length < count) error('err.unitPins', field, { unit: u, count });
-      // D0/D1 serial, D2 and D10-D13 the RFM69
-      const ok = (p) => inRange(p, 3, 9) || inRange(p, 14, 19); // A0-A5 too
       const pins = unit.loadPins.slice(0, count);
       const all = [...pins, ...(unit.statusLeds ? [unit.greenLed, unit.redLed] : [])];
       all.forEach((p) => {
@@ -261,12 +268,10 @@
       if (new Set(all).size !== all.length) error('err.unitDuplicate', field, { unit: u });
     }
 
-    // ---- IoT output: one-digit TeleInfo indexes ----
-    if (M.serialOutputOf(m) === 'IoT') {
-      if (n > M.LIMITS.MAX_IOT_LOADS) error('err.iotLoads', 'loads', { max: M.LIMITS.MAX_IOT_LOADS });
-      if (relays.length > M.LIMITS.MAX_IOT_RELAYS) error('err.iotRelays', 'relays', { max: M.LIMITS.MAX_IOT_RELAYS });
-      if (M.tempSensorPresent(m) && m.temperature.sensors.length > M.LIMITS.MAX_IOT_SENSORS) error('err.iotSensors', 'temperature', { max: M.LIMITS.MAX_IOT_SENSORS });
-    }
+    // ---- at most 9 of each, whatever the output (validation.h) ----
+    if (n > M.LIMITS.MAX_LOADS) error('err.maxLoads', 'loads', { max: M.LIMITS.MAX_LOADS });
+    if (relays.length > M.LIMITS.MAX_RELAYS) error('err.maxRelays', 'relays', { max: M.LIMITS.MAX_RELAYS });
+    if (M.tempSensorPresent(m) && m.temperature.sensors.length > M.LIMITS.MAX_SENSORS) error('err.maxSensors', 'temperature', { max: M.LIMITS.MAX_SENSORS });
 
     // ---- mk2Wifi ----
     if (m.mk2wifi.enabled) {

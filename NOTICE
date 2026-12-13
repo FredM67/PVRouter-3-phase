@@ -16,8 +16,8 @@ remoteUnit_fasterControl_1.ino. He published his sketches on the OpenEnergyMonit
 (summary page: www.openenergymonitor.org/emon/node/1757) and on www.mk2pvrouter.co.uk,
 for others to build PV routers with, without any license statement.
 
-obsolete/ and dev/RST_375us_dev, dev/RST_3phase_free_dev, dev/RawSamplesTool_6chan,
-dev/Transformer_Checker and dev/blink_dig4 hold sketches of his, kept for reference.
+obsolete/ (with the raw sample tools RST_375us_dev and RST_3phase_free_dev),
+dev/RawSamplesTool_6chan and dev/Transformer_Checker hold sketches of his, kept for reference.
 
 The changes made since 2019 are by Frédéric Metrich and the contributors listed on
 GitHub, under GPL-3.0-or-later.

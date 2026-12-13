@@ -355,8 +355,8 @@
         'loadCount',
         num(
           () => n,
-          (v) => M.resizeLoads(m, Math.max(1, Math.min(12, v || 1))),
-          { min: 1, max: 12 }
+          (v) => M.resizeLoads(m, Math.max(1, Math.min(M.LIMITS.MAX_LOADS, v || 1))),
+          { min: 1, max: M.LIMITS.MAX_LOADS }
         )
       ),
       rows,
@@ -393,8 +393,8 @@
               'relayCount',
               num(
                 () => r.list.length,
-                (v) => M.resizeRelays(m, Math.max(1, Math.min(M.LIMITS.MAX_IOT_RELAYS, v || 1))),
-                { min: 1, max: M.LIMITS.MAX_IOT_RELAYS }
+                (v) => M.resizeRelays(m, Math.max(1, Math.min(M.LIMITS.MAX_RELAYS, v || 1))),
+                { min: 1, max: M.LIMITS.MAX_RELAYS }
               )
             ),
             r.list.map((x, i) =>
@@ -999,7 +999,7 @@
   function units(p) {
     const count = M.remoteUnitsUsed(m);
     if (!count) return null;
-    const pins = [3, 4, 5, 6, 7, 8, 9, 14, 15, 16, 17, 18, 19];
+    const pins = [3, 4, 5, 6, 7, 8, 9];
     return section(
       'units',
       'sec.units',
@@ -1008,7 +1008,8 @@
       Array.from({ length: count }, (_, k) => {
         const u = m.units[k];
         const n = M.loadsOfUnit(m, k + 1);
-        while (u.loadPins.length < n) u.loadPins.push(pins.find((x) => !u.loadPins.includes(x) && x !== u.greenLed && x !== u.redLed));
+        // fill the new loads with free pins; once none is left, the select shows '—' and validate.js says why
+        for (let x; u.loadPins.length < n && (x = pins.find((p) => !u.loadPins.includes(p) && p !== u.greenLed && p !== u.redLed)) !== undefined; ) u.loadPins.push(x);
         return h(
           'div',
           { class: 'sub' },

@@ -26,6 +26,20 @@ If you keep your own `config.h`, check these points:
 
   `LOAD()`, `RELAY()` and `ALL_LOADS()` are written as before; a group and single targets can
   now share a list: `{ ALL_LOCAL_LOADS(), RELAY(0) }` ([#238]).
+- **9 dump loads, 9 relays and 9 temperature sensors at most (breaking):** the build refuses
+  more, whatever the output type, and so does the configurator. The IoT output numbers them with
+  one digit (`D1`..`D9`, `R1`..`R9`, `T1`..`T9`); a 10th was sent under a wrong tag ([#288]).
+- **RFM69 pins (breaking):** `RF_CS_PIN` and `RF_IRQ_PIN` leave `config_rf.h`. The router PCB
+  wires the module to D10 and D2, so they are no longer settings: they are in `utils_rf.h`, and
+  the build refuses any other value. Delete both lines from your `config_rf.h`; while they are
+  there, the build stops on *redefinition of 'constexpr const uint8_t RFConfig::RF_CS_PIN'* ([#290]).
+  The same goes for `RemoteLoadReceiver/config_rf.h`: its PCB wires the module to the same pins,
+  now in `receiver.cpp`, which also refuses a load or status LED outside D3 to D9 (D0 to D2 and D10
+  to D13 are taken, A0 to A5 are the analog inputs of the PCB), and two outputs on one pin. So
+  does the configurator, which offered A0 to A5 for remote units: the receiver could not drive them.
+  A configurator file saved with a remote load or status LED on A0 to A5 now shows an error: move
+  it to a free pin among D3 to D9. That leaves 7 loads per remote unit at most, 5 with the status
+  LEDs.
 - **Motherboard:** add `inline constexpr PcbVersion PCB_VERSION{ PcbVersion::OLD };` after
   `#include "config_types.h"`, or `NEW` for the universal 3phaseDiverter board, then recalibrate
   if you choose `NEW`.
@@ -90,6 +104,9 @@ If you keep your own `config.h`, check these points:
   by 16 when the period needs it (from 10 s on), as the voltage already was, and scaled back up
   for the average. A period over 30 s stops the build with *Data log duration is too
   long*; the configurator refuses it too ([#259]).
+- **Relay filter:** at most 255 datalog periods, 21 minutes at the default 5 s. A longer one
+  built, but with a much shorter filter (its count wrapped in 8 bits); it now stops the build with
+  *RELAY_FILTER_DELAY too long for DATALOG_PERIOD_IN_SECONDS*, and the configurator refuses it too.
 
 No change needed for: `f_phaseCal`, which keeps its meaning ([#127], [#163]),
 and load pin lists such as `{ 5, 6, 7 }`, which are still
@@ -195,6 +212,26 @@ valid load maps ([#160]).
 
 ### Fixed
 
+- **Relay filter longer than 255 datalog periods:** the build refuses it. The relay filter counts
+  `RELAY_FILTER_DELAY * 60 / DATALOG_PERIOD_IN_SECONDS` datalog periods in 8 bits: 22 minutes or
+  more at 5 s built silently with a much shorter filter (25 minutes gave 44 periods, under
+  4 minutes). Both bounds (5 and 255 periods) now apply to the delay that `relays` carries, also
+  when it differs from `RELAY_FILTER_DELAY` or is the default 10 minutes; the configurator
+  refuses a filter over 255 periods too (5 minutes or more with a 1 s datalog period).
+
+- **Total power above 32.7 kW:** the datalog's total power wrapped to a negative value when the
+  three phases added up to more than 32767 W; it now stays at ±32767 W, as each phase does
+  ([#288]).
+- **`togglePin()`** changes its pin in one instruction (a write to `PINx`): toggling from the main
+  loop could undo a load pin switched by the ADC interrupt in between, on the router and on the
+  remote unit ([#288]).
+
+- **Start-up banner:** the calibration of each phase is printed as `calibration.h` has it, under
+  its names there: `f_ctRating`, `f_powerCalPerAmp` and `f_voltageCalNewBoard` on the new board,
+  `f_powerCalOldBoard` and `f_voltageCalOldBoard` on the old one, the voltage with 6 decimals
+  instead of 5. The banner printed `f_powerCal`, which the router computes (on the new board, from
+  the CT rating), and which could not be compared with `calibration.h`.
+
 - **IoT output:** the voltage of each phase (`V1` to `V3`) and the count of seconds without
   diverted energy (`N`) go out unsigned. `V` was read as a signed number, negative above 327.67 V;
   `N` turned negative after 9.1 hours without diverted energy.
@@ -234,6 +271,12 @@ valid load maps ([#160]).
 - **`rf` build** failed on a missing library ([#154]).
 - **`RemoteLoadReceiver`:** a hang could leave a load stuck ON (now a 1 s hardware watchdog), the
   status LED kept blinking on a hung board, and malformed frames were not rejected ([#177]).
+- **RF module that stops answering:** a send no longer waits for ever. The library waits with no
+  limit for the module's "mode ready" and "packet sent" flags: an RFM69 failing during the run
+  (loose wire, brown-out) froze the main loop, and with it the override pins, the relays, the dual
+  tariff and the datalog. Each wait now has a limit (20 ms for a free channel instead of 1 s, 10 ms
+  and 50 ms for the flags); after a timeout nothing is sent until the module has been initialized
+  again, tried once per datalog period ([#289]).
 
 ### Performance
 
@@ -277,6 +320,10 @@ valid load maps ([#160]).
 
 ### Development
 
+- **Code graph:** `graphify-out/graph.json`, a [graphify](https://docs.graphify.com/cookbooks/shared-team-graph)
+  graph of the code (functions, files, calls, includes), built locally without an LLM. The pre-commit
+  hook rebuilds it on commits that change code, and skips when graphify is not installed; a merge
+  driver merges it instead of a conflict. Setup in `scripts/README.md`.
 - **GitHub Pages** ([fredm67.github.io/PVRouter-3-phase](https://fredm67.github.io/PVRouter-3-phase/)):
   a landing page to the code documentation (now in `doc/`) and the **firmware size history**,
   the flash and RAM of every build configuration on two charts, recorded on each push to `dev`.
@@ -364,3 +411,6 @@ valid load maps ([#160]).
 [#241]: https://github.com/FredM67/PVRouter-3-phase/pull/241
 [#242]: https://github.com/FredM67/PVRouter-3-phase/pull/242
 [#259]: https://github.com/FredM67/PVRouter-3-phase/pull/259
+[#288]: https://github.com/FredM67/PVRouter-3-phase/pull/288
+[#289]: https://github.com/FredM67/PVRouter-3-phase/pull/289
+[#290]: https://github.com/FredM67/PVRouter-3-phase/pull/290

@@ -68,6 +68,7 @@ const CASES = [
   ['err.relayPin', (m) => (m.relays.enabled = true)],
   ['err.datalogDivides60', (m) => (m.relays.enabled = true) && (m.datalogPeriod = 7)],
   ['err.filterTooShort', (m) => (m.relays.enabled = true) && (m.relays.filterDelay = 1) && (m.datalogPeriod = 15)],
+  ['err.filterTooLong', (m) => (m.relays.enabled = true) && (m.relays.filterDelay = 5) && (m.datalogPeriod = 1)], // 300 datalogs
   ['err.relaySurplus', (m) => (m.relays.enabled = true) && (m.relays.list[0].surplus = 0)],
   ['err.relayMinTime', (m) => (m.relays.enabled = true) && (m.relays.list[0].minOn = 2000)],
   ['err.overridePin', (m) => (m.overrides.list[0].pin = null)],
@@ -118,11 +119,16 @@ const CASES = [
   ['err.remoteId', (m) => (m.loads[1] = remote(1)) && (m.loads[2] = remote(2)) && (m.rf.remoteIds[1] = 15)],
   ['warn.unitGap', (m) => (m.loads[2] = remote(2))],
   ['err.unitPin', (m) => (m.loads[2] = remote(1)) && (m.units[0].loadPins = [10])],
+  ['err.unitPin', (m) => (m.loads[2] = remote(1)) && (m.units[0].loadPins = [14])], // A0: analog input of the PCB
+  ['err.unitPin', (m) => (m.loads[2] = remote(1)) && (m.units[0].greenLed = 19)],
   ['err.unitDuplicate', (m) => (m.loads[2] = remote(1)) && (m.units[0].loadPins = [5])],
+  // D3 to D9: 5 free pins with the status LEDs, 7 without
+  ['err.unitTooManyLoads', (m) => (m.loads = Array.from({ length: 6 }, () => remote(1))) && (m.priorities = m.loads.map((_, i) => i))],
+  ['err.unitTooManyLoads', (m) => (m.loads = Array.from({ length: 8 }, () => remote(1))) && (m.priorities = m.loads.map((_, i) => i)) && (m.units[0].statusLeds = false)],
   [
-    'err.iotLoads',
+    'err.maxLoads', // whatever the output
     (m) => {
-      m.serialOutput = 'IoT';
+      m.serialOutput = 'JSON';
       m.loads = [2, 3, 4, 5, 6, 7, 8, 9, 11, 12].map((pin) => ({ type: 'local', pin }));
       m.priorities = m.loads.map((_, i) => i);
       m.overrides.enabled = false;
@@ -178,6 +184,20 @@ test('temperature: a round of reads that fits the datalog period is accepted (te
   assert.ok(!ok(60, 5, 1));
   assert.ok(ok(50, 4, 2));
   assert.ok(ok(50, 6, 1, 'esp')); // the module reads the probes itself
+});
+
+test('remote units: as many loads as free pins is accepted', () => {
+  const unit = (n, change) =>
+    keys(
+      variant((m) => {
+        m.loads = Array.from({ length: n }, () => remote(1));
+        m.priorities = m.loads.map((_, i) => i);
+        change(m.units[0]);
+      })
+    );
+  // 5 loads beside the status LEDs on D5 and D7, 7 without them
+  assert.ok(!unit(5, (u) => (u.loadPins = [3, 4, 6, 8, 9])).some((k) => k.startsWith('err.unit')));
+  assert.ok(!unit(7, (u) => Object.assign(u, { statusLeds: false, loadPins: [3, 4, 5, 6, 7, 8, 9] })).some((k) => k.startsWith('err.unit')));
 });
 
 test('remote units are only checked when used', () => {

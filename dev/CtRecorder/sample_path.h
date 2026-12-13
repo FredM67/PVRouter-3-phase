@@ -3,7 +3,7 @@
  * @file sample_path.h
  * @brief The router firmware's voltage path for one phase: DC offset, polarity, cycle start.
  *
- * Pure C++ (no Arduino). Mirrors Mk2_3phase_RFdatalog_temp/processing.cpp, for one phase and in the
+ * Pure C++ (no Arduino). Mirrors the router firmware's processing.cpp, for one phase and in the
  * order of processVoltageRawSample(): polarity, confirmation, half-cycle events, then the integrator.
  * Samples are the left-aligned ADC value (ADCW with ADLAR: the 10-bit result << 6).
  */
