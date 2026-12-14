@@ -71,6 +71,27 @@ Regardless of which method you choose, the pre-commit hook performs:
      when the commit changes code (C/C++, Python, JavaScript, shell, YAML, JSON)
    - Skips when graphify is not installed, or with `GRAPHIFY_SKIP_HOOK=1`
 
+4. **Agent skills**
+   - When the commit touches a skill, refreshes `.claude/skills/` and `.github/skills/` from
+     `.agents/skills/` ([below](#agent-skills))
+
+## Agent skills
+
+The skills of the AI agents (`SKILL.md` files) live in `.agents/skills/`: edit them there. Claude Code
+reads `.claude/skills/` and GitHub Copilot `.github/skills/`, so `scripts/sync-agent-skills.sh` makes
+both plain copies of `.agents/skills/`. Copies rather than symlinks: a symlink becomes a text file in
+a ZIP download or in a Windows clone without symlink support, and the agent then finds no skill.
+
+```bash
+sh scripts/sync-agent-skills.sh           # refresh the copies (the pre-commit hook does it)
+sh scripts/sync-agent-skills.sh --check   # refresh them, fail if they differed from the index (CI)
+```
+
+With the pre-commit framework, a commit that refreshes the copies stops once ("files were modified
+by this hook"): stage them and commit again. The plain hook stages them itself. The `agent-skills`
+CI job fails when a copy differs from `.agents/skills/`. The script overwrites files in place and never
+removes the folders: an editor or an agent often holds `.claude/skills/` open, and Windows then refuses.
+
 ## Code graph (graphify, optional)
 
 `graphify-out/graph.json` is a [graphify](https://docs.graphify.com/cookbooks/shared-team-graph) graph of

@@ -29,6 +29,13 @@ elif command -v clang-format-15 &> /dev/null; then
   CLANG_FORMAT="clang-format-15"
 fi
 
+# Step 0: keep .claude/skills/ and .github/skills/ copies of .agents/skills/ (see scripts/README.md)
+if git diff --cached --name-only | grep -qE '^\.(agents|claude|github)/skills/'; then
+  sh scripts/sync-agent-skills.sh || exit 1
+  git add -A .claude/skills .github/skills
+  echo "Refreshed the copies of .agents/skills/"
+fi
+
 # Get all staged C++ source files (added, copied, or modified)
 STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(cpp|h)$')
 

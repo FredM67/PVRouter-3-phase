@@ -1,0 +1,34 @@
+permissions:
+  contents: read
+name: Agent skills
+
+# .claude/skills/ and .github/skills/ are copies of .agents/skills/ (scripts/sync-agent-skills.sh)
+on:
+  pull_request:
+    paths:
+      - ".agents/skills/**"
+      - ".claude/skills/**"
+      - ".github/skills/**"
+      - "scripts/sync-agent-skills.sh"
+      - ".github/workflows/agent-skills.yml"
+  push:
+    branches: [ main, dev ]
+    paths:
+      - ".agents/skills/**"
+      - ".claude/skills/**"
+      - ".github/skills/**"
+      - "scripts/sync-agent-skills.sh"
+      - ".github/workflows/agent-skills.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  copies:
+    name: Skill copies match .agents/skills
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Refresh the copies, fail if they were out of date
+        run: sh scripts/sync-agent-skills.sh --check

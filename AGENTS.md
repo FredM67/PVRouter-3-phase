@@ -13,6 +13,7 @@ guide: [`Mk2_3phase_RFdatalog_temp/AGENTS.md`](Mk2_3phase_RFdatalog_temp/AGENTS.
 | `sim/` | `grid_sim`: the unmodified firmware in simavr on a simulated grid, with scenarios and CI targets ([README](sim/README.md)) |
 | `scripts/ci/` | CI helpers: `compile-fail.sh` (settings that must be refused by a `static_assert`), benchmark reports |
 | `scripts/` | Git hooks (pre-commit framework or plain hooks, [README](scripts/README.md)) |
+| `.agents/skills/` | Skills of the AI agents: edit them here. `.claude/skills/` and `.github/skills/` are copies made by `scripts/sync-agent-skills.sh` (pre-commit hook, `agent-skills` CI job), not symlinks, so that a ZIP download or a Windows clone keeps them ([README](scripts/README.md#agent-skills)) |
 | `graphify-out/graph.json` | graphify code graph, rebuilt by the pre-commit hook; the rest of `graphify-out/` is local ([README](scripts/README.md#code-graph-graphify-optional)) |
 | `configurator/` | Browser configurator that writes `config.h` (plain JS, Node tests) |
 | `analysis/`, `dev/` | Measurement analysis and development sketches; not part of the build |
@@ -56,7 +57,7 @@ no gcc and no simavr.
 - **Real time:** the ADC interrupt has 1664 CPU cycles per call. ADMUX is written last in the
   ISR, for the conversion after next; no busy-wait and no allocation in the ISR. Any
   ISR change is measured in the simulator (`ADC ISR max`, `ADMUX delay`, `misfiled samples`),
-  against dev, as the `isr-change` skill (`.claude/skills/isr-change/`) describes.
+  against dev, as the `isr-change` skill (`.agents/skills/isr-change/`) describes.
   An ISR change must not add flash, lengthen the slowest call or bring the ADMUX write closer
   to its limits (`admux_delay_min 128` stays). Gains on the average call alone are not wanted:
   `loop()` is not short of CPU. Already measured and turned down: a `switch` per phase in the
@@ -76,5 +77,5 @@ no gcc and no simavr.
 - **Single-phase parity:** `Mk2_1phase_RFdatalog_temp` of PVRouter-1-phase derives from this
   firmware, with the same setting names, meaning and syntax; keep them aligned, and say in the PR
   when a change is not ported (or not portable) to the other repository. The same goes for
-  everything else added here (skills in `.claude/`, scripts, CI, tools, docs): open the matching
+  everything else added here (skills in `.agents/skills/`, scripts, CI, tools, docs): open the matching
   PVRouter-1-phase PR in the same pass, adapted to its paths, and link the two PRs.

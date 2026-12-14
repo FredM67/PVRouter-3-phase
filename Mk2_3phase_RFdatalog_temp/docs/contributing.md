@@ -50,7 +50,7 @@ Install **OneWire** and **RFM69** (LowPowerLab) with the Library Manager, then o
 - No busy-wait, no allocation, no serial output in the ISR.
 - Any ISR change is measured in the grid simulator (`ADC ISR max`, `ADMUX delay`,
   `misfiled samples`; [sim/README.md](../../sim/README.md)), with the procedure of
-  [.claude/skills/isr-change](../../.claude/skills/isr-change/SKILL.md). The current figures are in
+  [.agents/skills/isr-change](../../.agents/skills/isr-change/SKILL.md). The current figures are in
   [performance.md](performance.md).
 
 ### Settings

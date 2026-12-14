@@ -320,6 +320,10 @@ valid load maps ([#160]).
 
 ### Development
 
+- **AI agents:** the guides are `AGENTS.md` (read by Codex, Copilot, Cursor...), which `CLAUDE.md` and
+  `GEMINI.md` import ([#292]). The skills live in `.agents/skills/`; `.claude/skills/` and
+  `.github/skills/` are plain copies refreshed by `scripts/sync-agent-skills.sh` (pre-commit hook,
+  `agent-skills` CI job), not symlinks, which a ZIP download or a Windows clone would lose.
 - **Code graph:** `graphify-out/graph.json`, a [graphify](https://docs.graphify.com/cookbooks/shared-team-graph)
   graph of the code (functions, files, calls, includes), built locally without an LLM. The pre-commit
   hook rebuilds it on commits that change code, and skips when graphify is not installed; a merge
@@ -414,3 +418,4 @@ valid load maps ([#160]).
 [#288]: https://github.com/FredM67/PVRouter-3-phase/pull/288
 [#289]: https://github.com/FredM67/PVRouter-3-phase/pull/289
 [#290]: https://github.com/FredM67/PVRouter-3-phase/pull/290
+[#292]: https://github.com/FredM67/PVRouter-3-phase/pull/292
