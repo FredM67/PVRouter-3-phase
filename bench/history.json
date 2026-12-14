@@ -3176,6 +3176,51 @@
     "fastdivision: divu10(12345) per call": 41.01,
     "fastdivision: divmod10(12345678) per call": 130.05
    }
+  },
+  {
+   "commit": "1d9e293274fe8e842c7a08bb43c240569acdcf8b",
+   "date": "2026-12-14T07:45:53+01:00",
+   "message": "chore: agent skills in .agents/skills, copied to .claude/skills and .github/skills (#293)\n\nThe skills move to .agents/skills/, the tool-neutral place ESPHome uses. Claude\nCode reads .claude/skills/ and GitHub Copilot .github/skills/: ESPHome points\nboth at .agents/skills/ with symlinks, but a symlink becomes a text file in a\nZIP download or in a Windows clone without symlink support, and the agent then\nfinds no skill, without a word.\n\nSo both are plain copies, refreshed by scripts/sync-agent-skills.sh: the\npre-commit hook (framework and plain) runs it when a commit touches a skill,\nand the agent-skills CI job fails when a copy differs. The script overwrites\nfiles in place and never removes the folders, which an editor or an agent\noften holds open on Windows.\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+   "url": "https://github.com/FredM67/PVRouter-3-phase/commit/1d9e293274fe8e842c7a08bb43c240569acdcf8b",
+   "sizes": {
+    "basic": {
+     "flash": 7972,
+     "ram": 414
+    },
+    "basic, remote loads": {
+     "flash": 12600,
+     "ram": 513
+    },
+    "basic, IoT": {
+     "flash": 7972,
+     "ram": 414
+    },
+    "basic, HumanReadable": {
+     "flash": 7844,
+     "ram": 396
+    }
+   },
+   "speed": {
+    "mult_asm: multS16x16_to32 per op": 44.58,
+    "mult_asm: multU16x16_to32 per op": 42.33,
+    "mult_asm: mult16x8_q8 per op": 27.16,
+    "mult_asm: ISR simulation per sample": 132.09,
+    "datalog: isqrt avg": 414,
+    "datalog: isqrt max": 420,
+    "datalog: sqrtScaled avg": 446,
+    "datalog: sqrtScaled max": 513,
+    "datalog: vrms avg": 568,
+    "datalog: vrms max": 652,
+    "datalog: watts avg": 156,
+    "datalog: watts max": 158,
+    "fastdivision: divu10 small per call": 41.02,
+    "fastdivision: divu10 medium per call": 42.02,
+    "fastdivision: divu10 large per call": 40.02,
+    "fastdivision: divmod10 small per call": 141.08,
+    "fastdivision: divmod10 large per call": 141.08,
+    "fastdivision: divu10(12345) per call": 41.01,
+    "fastdivision: divmod10(12345678) per call": 130.05
+   }
   }
  ]
 }
