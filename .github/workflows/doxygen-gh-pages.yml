@@ -11,7 +11,8 @@ on:
 
 # The steps of DenverCoder1/doxygen-github-pages-action, written out, to deploy to doc/ of
 # gh-pages: the landing page and the firmware size history (bench/) are written by the
-# pages job of build.yml. The deploy cleans doc/ only (target-folder).
+# pages job of build.yml. The deploy replaces doc/ only. Plain git, as the pages job does:
+# no third-party action in the job that can write to the repository.
 jobs:
   deploy:
     permissions:
@@ -42,10 +43,22 @@ jobs:
           doxygen Doxyfile
           touch docs/html/.nojekyll
 
-      - name: Deploy to GitHub Pages
-        # pinned: this step can push to gh-pages; Dependabot updates the SHA and the comment
-        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
+      - uses: actions/checkout@v7
         with:
-          branch: gh-pages
-          folder: docs/html
-          target-folder: doc
+          ref: gh-pages
+          path: site
+
+      - name: Deploy to GitHub Pages
+        working-directory: site
+        run: |
+          mkdir -p doc
+          rsync -a --delete ../docs/html/ doc/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A doc
+          if git diff --cached --quiet; then
+            echo "Nothing to publish"
+          else
+            git commit -q -m "Doxygen documentation for ${GITHUB_SHA::8}"
+            git push origin HEAD:gh-pages
+          fi
