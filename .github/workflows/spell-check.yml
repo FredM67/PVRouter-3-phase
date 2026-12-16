@@ -22,10 +22,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      # codespell itself, the version the codespell action ran, without the action's
-      # Docker image (built from Docker Hub on every run)
+      # codespell itself, the latest release (warnings only: a newer dictionary cannot
+      # break the build), without the action's Docker image (built from Docker Hub on
+      # every run)
       - name: Install codespell
-        run: pipx install codespell==2.4.3
+        run: pipx install codespell && codespell --version
 
       # Warnings only, as before: exit 65 means typos were found and is accepted, any other
       # error (a missing file, a bad option) fails the job. The problem matcher turns the
