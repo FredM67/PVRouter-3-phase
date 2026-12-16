@@ -3266,6 +3266,51 @@
     "fastdivision: divu10(12345) per call": 41.01,
     "fastdivision: divmod10(12345678) per call": 130.05
    }
+  },
+  {
+   "commit": "3eb31259e23cbfa3516a2bb0d6b46215e658d93b",
+   "date": "2026-12-16T22:46:49+01:00",
+   "message": "ci: codespell and clang-format without third-party Docker actions (#296)\n\n* ci: codespell and clang-format without third-party Docker actions\n\ncodespell-project/actions-codespell rebuilt a Docker image from Docker Hub on\nevery run (the spell check failed today on a Docker Hub login error), and\njidicula/clang-format-action pulled its own clang-format image. Both now run\nthe tool directly, installed with pipx:\n- codespell 2.4.3, the version the action ran, with the same options and a\n  problem matcher (.github/codespell-matcher.json) for the annotations. Still\n  warnings only, but only exit 65 (typos found) is accepted: a missing word\n  list or a bad option now fails the job instead of passing silently.\n- clang-format 18.1.8, the version of the pre-commit hook, on the same files\n  (the action's regex) with the same options.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n* ci: codespell at its latest release\n\nWarnings only, so a newer dictionary changes the warnings, never the result.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+   "url": "https://github.com/FredM67/PVRouter-3-phase/commit/3eb31259e23cbfa3516a2bb0d6b46215e658d93b",
+   "sizes": {
+    "basic": {
+     "flash": 7972,
+     "ram": 414
+    },
+    "basic, remote loads": {
+     "flash": 12600,
+     "ram": 513
+    },
+    "basic, IoT": {
+     "flash": 7972,
+     "ram": 414
+    },
+    "basic, HumanReadable": {
+     "flash": 7844,
+     "ram": 396
+    }
+   },
+   "speed": {
+    "datalog: isqrt avg": 414,
+    "datalog: isqrt max": 420,
+    "datalog: sqrtScaled avg": 446,
+    "datalog: sqrtScaled max": 513,
+    "datalog: vrms avg": 568,
+    "datalog: vrms max": 652,
+    "datalog: watts avg": 156,
+    "datalog: watts max": 158,
+    "mult_asm: multS16x16_to32 per op": 44.58,
+    "mult_asm: multU16x16_to32 per op": 42.33,
+    "mult_asm: mult16x8_q8 per op": 27.16,
+    "mult_asm: ISR simulation per sample": 132.09,
+    "fastdivision: divu10 small per call": 41.02,
+    "fastdivision: divu10 medium per call": 42.02,
+    "fastdivision: divu10 large per call": 40.02,
+    "fastdivision: divmod10 small per call": 141.08,
+    "fastdivision: divmod10 large per call": 141.08,
+    "fastdivision: divu10(12345) per call": 41.01,
+    "fastdivision: divmod10(12345678) per call": 130.05
+   }
   }
  ]
 }
