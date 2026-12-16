@@ -43,7 +43,8 @@ jobs:
           touch docs/html/.nojekyll
 
       - name: Deploy to GitHub Pages
-        uses: JamesIves/github-pages-deploy-action@v4
+        # pinned: this step can push to gh-pages; Dependabot updates the SHA and the comment
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
         with:
           branch: gh-pages
           folder: docs/html
