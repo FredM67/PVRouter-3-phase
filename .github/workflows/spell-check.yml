@@ -22,12 +22,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      # See: https://github.com/codespell-project/actions-codespell/blob/master/README.md
+      # codespell itself, the latest release (warnings only: a newer dictionary cannot
+      # break the build), without the action's Docker image (built from Docker Hub on
+      # every run)
+      - name: Install codespell
+        run: pipx install codespell && codespell --version
+
+      # Warnings only, as before: exit 65 means typos were found and is accepted, any other
+      # error (a missing file, a bad option) fails the job. The problem matcher turns the
+      # typos into annotations.
+      # In the event of a false positive, add the word in all lower case to
+      # extras/codespell-ignore-words-list.txt
       - name: Spell check
-        uses: codespell-project/actions-codespell@v2.4.3
-        with:
-          check_filenames: true
-          check_hidden: true
-          only_warn: 1
-          # In the event of a false positive, add the word in all lower case to this file:
-          ignore_words_file: extras/codespell-ignore-words-list.txt
+        run: |
+          echo "::add-matcher::$GITHUB_WORKSPACE/.github/codespell-matcher.json"
+          codespell --count --check-filenames --check-hidden --skip ./.git \
+            --ignore-words extras/codespell-ignore-words-list.txt . || [ $? -eq 65 ]
+          echo "::remove-matcher owner=codespell::"

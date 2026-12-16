@@ -27,9 +27,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
-    - name: Run clang-format style check for C/C++/Protobuf programs.
-      uses: jidicula/clang-format-action@v4.18.0
-      with:
-        clang-format-version: '18'
-        check-path: 'Mk2_3phase_RFdatalog_temp'
-        fallback-style: 'Mozilla' # optional
+    # clang-format 18.1.8, the version of the pre-commit hook, without the action's Docker
+    # image; the same files (C/C++/.ino) and the same options as the action ran
+    - name: Install clang-format
+      run: pipx install clang-format==18.1.8
+
+    - name: Check the formatting
+      run: |
+        clang-format --version
+        find Mk2_3phase_RFdatalog_temp -name .git -prune -o -regextype posix-egrep \
+          -regex '^.*\.((((c|C)(c|pp|xx|\+\+)?$)|((h|H)h?(pp|xx|\+\+)?$))|(ino|pde|proto|cu))$' -print0 \
+          | xargs -0 clang-format --dry-run --Werror --style=file --fallback-style=Mozilla
